@@ -3,12 +3,14 @@
 .PARAMETER Action  Snapshot : hash every non-test .al file before the stub-writer runs -> .tdd/pre-stub.json
                    Check    : compile, find new/changed non-test .al files, verify they hold no behaviour.
                               On VALID_STUB the stub files are frozen -> .tdd/frozen-stub.json (RED phase guard)
+                   FreezeProvided : (`stub: provided`, needs -Requirement) the stub files restored from stubs\<Req>\ are
+                              validated exactly like a generated stub and frozen for the RED phase
                    Unfreeze : delete frozen-stub.json (run before GREEN so the implementer may fill the stub in)
 .VERDICTS  VALID_STUB | NO_STUB_FILES | STUB_COMPILE_ERROR | STUB_HAS_BEHAVIOUR
            Behaviour = control flow (if/case/loops), assignments, record/UI calls. Allowed: declarations and
            bodies that are empty or only `exit(<literal>)`.
 #>
-param([Parameter(Mandatory)][ValidateSet('Snapshot', 'Check', 'Unfreeze')][string]$Action)
+param([Parameter(Mandatory)][ValidateSet('Snapshot', 'Check', 'Unfreeze', 'FreezeProvided')][string]$Action, [string]$Requirement)
 . "$PSScriptRoot\common.ps1"
 
 $pre    = Join-Path $TddDir 'pre-stub.json'
@@ -28,13 +30,23 @@ if ($Action -eq 'Snapshot') {
     "Snapshot of $($map.Count) production file(s)."; exit 0
 }
 
-# Check
-if (-not (Test-Path $pre)) { throw 'No snapshot. Run -Action Snapshot before the stub-writer.' }
-$before = Get-Content $pre -Raw | ConvertFrom-Json
-$stubFiles = @(Get-ProductionFiles | Where-Object {
-    $old = $before.PSObject.Properties[$_.FullName]
-    (-not $old) -or $old.Value -ne (Get-FileHash $_.FullName -Algorithm SHA256).Hash
-})
+# Check / FreezeProvided
+if ($Action -eq 'FreezeProvided') {
+    if (-not $Requirement) { throw '-Requirement is required for FreezeProvided.' }
+    $stubRoot = Join-Path $RepoRoot "stubs\$Requirement"
+    $stubFiles = @(Get-ChildItem $stubRoot -Recurse -File -Filter '*.stub' | ForEach-Object {
+        $dest = Join-Path $RepoRoot (($_.FullName.Substring($stubRoot.Length).TrimStart([char]92)) -replace '\.stub$', '')
+        if (Test-Path $dest) { Get-Item $dest }
+    })
+}
+else {
+    if (-not (Test-Path $pre)) { throw 'No snapshot. Run -Action Snapshot before the stub-writer.' }
+    $before = Get-Content $pre -Raw | ConvertFrom-Json
+    $stubFiles = @(Get-ProductionFiles | Where-Object {
+        $old = $before.PSObject.Properties[$_.FullName]
+        (-not $old) -or $old.Value -ne (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+    })
+}
 
 # Strip comments and string literals so error texts and comments never count as behaviour.
 $strip = { param($t) ($t -replace '(?s)/\*.*?\*/', '' -replace '//[^\r\n]*', '' -replace "'[^'\r\n]*(?:''[^'\r\n]*)*'", "''") }

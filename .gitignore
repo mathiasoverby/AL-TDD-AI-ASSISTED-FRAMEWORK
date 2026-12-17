@@ -6,3 +6,7 @@
 .altestrunner/
 .vscode/.alcache/
 scripts/local.credentials.psd1
+
+# Experiment runs: raw tool output (claude -p result, xunit, compile results, snapshots) and console logs stay local
+runs/**/raw/
+runs/_logs/

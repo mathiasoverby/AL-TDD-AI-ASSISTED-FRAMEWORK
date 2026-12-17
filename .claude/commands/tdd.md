@@ -33,7 +33,10 @@ New-Item -ItemType Directory -Force (Split-Path $startFile) | Out-Null
    saved to `.tdd/$ARGUMENTS.scenarios.md`.
 
 ## Phase 0b - Stub (only when the requirement front matter has `stub: generate`)
-Skip this phase when `stub: provided`: a human already added the stub.
+When `stub: provided`, a human already added the stub (it is the same fixed stub the baseline receives): do not
+spawn the stub-writer. Run `scripts/check-stub.ps1 -Action FreezeProvided -Requirement $ARGUMENTS`; on `VALID_STUB`
+the stub is frozen for the RED phase, go to Phase 1. Any other verdict: stop and report `STUB_NOT_VALID`
+(the provided stub is a fixture and must not be edited by you or any agent).
 1b. Run `scripts/check-stub.ps1 -Action Snapshot`.
 1c. Delegate to **stub-writer** with `requirements/$ARGUMENTS.md` and `.tdd/$ARGUMENTS.scenarios.md`.
     It creates the objects and signatures from the `Interface` section, with no behaviour.
@@ -63,6 +66,8 @@ Skip this phase when `stub: provided`: a human already added the stub.
    - Failures/compile errors -> send output to **implementer** (one correction round), repeat 8.
 9. Run `scripts/freeze-tests.ps1 -Action Verify`. If any test file changed, the run is **invalid**:
    report `TEST_TAMPERED` and stop.
+9a. Run `scripts/coverage.ps1 -Requirement $ARGUMENTS` (code coverage of the production code, RQ1). Its output is a
+    measurement only: do not act on it and do not send it to any agent.
 
 ## Phase 3 - REFACTOR (controlled by `RunRefactor` in `scripts/config.psd1`)
 Read `RunRefactor` from `scripts/config.psd1`. When it is `$false`, skip this phase and say so in the report.
@@ -79,6 +84,12 @@ Otherwise:
 ## Report
 Finish with a short table: phase, rounds used, final verdict, files created/changed, and the paths of
 the run log and result JSON files. Do not restate file contents.
+
+## Experiment mode
+When the environment variable `TDD_EXPERIMENT` is `1` (set by `scripts/run-framework.ps1`), the run is a
+measured experiment run: skip the whole "Subagent token usage" and "Cost report (PDF)" sections below and
+end after the Report. The script collects tokens itself, so these extra steps would only add unmeasured-baseline
+overhead to the framework condition.
 
 ## Subagent token usage
 Run this only after **all** subagents have finished, including correction rounds (a running agent's

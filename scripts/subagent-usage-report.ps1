@@ -17,6 +17,7 @@ param(
     [int]      $UnitCount  = 0,                         # optional: work units done (entries, files, ...)
     [string]   $UnitLabel  = 'items processed',
     [string]   $PdfPath    = '',
+    [string]   $JsonPath   = '',                        # optional: write raw token classes + USD as JSON
     [string]   $SessionId  = $env:CLAUDE_CODE_SESSION_ID
 )
 
@@ -126,6 +127,20 @@ foreach ($g in @($agents | ForEach-Object { $_.group } | Select-Object -Unique))
 }
 $total    = & $sum $agents
 $unpriced = @($priceOf.Keys | Where-Object { -not $priceOf[$_] })
+
+# Optional machine-readable dump (raw token classes + USD per group), used by run-framework.ps1 for the experiment archive.
+if ($JsonPath) {
+    $strip = { param($g) $o = [ordered]@{}; foreach ($k in $g.Keys) { $o[$k] = $g[$k] }; $o }
+    $dump = [ordered]@{
+        priceDate = $PriceDate
+        groups    = [ordered]@{}
+        total     = & $strip $total
+        agents    = @($agents | ForEach-Object { $x = & $strip $_; $x.models = @($_.models.Keys); $x })
+    }
+    foreach ($g in $groups.Keys) { $dump.groups[$g] = & $strip $groups[$g] }
+    New-Item -ItemType Directory -Force (Split-Path ([IO.Path]::GetFullPath($JsonPath))) | Out-Null
+    $dump | ConvertTo-Json -Depth 6 | Set-Content -Path $JsonPath -Encoding UTF8
+}
 
 # --- 3. Chat table (default) ---------------------------------------------------------------------
 if (-not $PdfPath) {

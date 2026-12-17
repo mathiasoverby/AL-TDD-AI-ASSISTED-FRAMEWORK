@@ -49,6 +49,11 @@ codeunit 50200 "My Feature Test"
 - UI interaction needs handlers: `[HandlerFunctions('MyMessageHandler')]` on the test and a matching
   `[MessageHandler]` / `[ConfirmHandler]` / `[PageHandler]` procedure. An unhandled message or confirm fails the test.
 - Compare error/message text exactly as in the requirement; do not paraphrase.
+- `asserterror` rolls back the whole transaction of the test. Assert state before the `asserterror`; after it only call
+  `Assert.ExpectedError`. Do not assert record counts after an `asserterror`.
+- Do not insert the same fixed key unguarded in more than one test of a codeunit (`if not Rec.Get(...) then Insert`,
+  or unique keys).
+- Do not call `Commit()` in a test.
 
 ## Compile prerequisites
 - `app.json` must depend on the test libraries used (Library Assert / Tests-TestLibraries). Read `app.json`

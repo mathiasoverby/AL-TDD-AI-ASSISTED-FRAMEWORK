@@ -14,9 +14,10 @@ A test is a valid red only if all hold:
 - `WRONG_REASON` - it fails, but for another reason. Typical causes: missing setup data, missing dependency,
   wrong assumption about a field, an error raised before the code under test is reached. Fix the *test*
   setup so execution reaches the stub and fails on the assertion/expected error from the requirement.
-- `PASSED_UNEXPECTEDLY` - a test passes against the stub. The assertion is too weak or checks something
-  the stub already does. Strengthen it to the requirement's observable outcome. Never "fix" this by
-  editing the stub.
+- `PASSED_UNEXPECTEDLY` - a test passes against the stub: it asserts something that is already true without the
+  feature (an unchanged/empty value, an insert that succeeds, a different key accepted). Do not delete it. Add or change an
+  assertion to an outcome only the required behaviour produces; for "nothing happens" scenarios create the state that must
+  change first. Never "fix" this by editing the stub.
 - Do not make a test fail artificially (e.g. `Error('x')`). The failure must come from the missing behaviour.
 
 ## Stubs

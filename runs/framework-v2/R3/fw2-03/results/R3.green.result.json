@@ -1,0 +1,54 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  18,
+    "passed":  11,
+    "failed":  7,
+    "passedTests":  [
+                        "Qualification Style Test:MidPeriodIsStandard",
+                        "Qualification Style Test:OpenEndedWellAfterFromIsStandard",
+                        "Qualification Style Test:DateEqualsFromDateIsStandard",
+                        "Qualification Style Test:DateEqualsToDateIsStandard",
+                        "Qualification Style Test:OpenEndedDateEqualsFromDateIsStandard",
+                        "Qualification Style Test:DayAfterToDateIsAttention",
+                        "Qualification Style Test:DayBeforeFromDateIsAttention",
+                        "Qualification Style Test:OpenEndedDayBeforeFromDateIsAttention",
+                        "Qualification Style Test:NoRecordIsUnfavorable",
+                        "Qualification Style Test:OtherCodeOnlyIsUnfavorable",
+                        "Qualification Style Test:OtherEmployeeRecordIsUnfavorable"
+                    ],
+    "failures":  [
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDateInSecondIsStandard",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0320\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDateInSecondIsStandard line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDateInFirstIsStandard",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0330\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDateInFirstIsStandard line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDateInGapIsAttention",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0340\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDateInGapIsAttention line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDayAfterFirstEndIsAttention",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0350\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDayAfterFirstEndIsAttention line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDateEqualsSecondFromIsStandard",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0360\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDateEqualsSecondFromIsStandard line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:TwoPeriodsDateAfterBothIsAttention",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0370\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).TwoPeriodsDateAfterBothIsAttention line 8 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Qualification Style Test:ExpiredCodeXIsNotAffectedByValidCodeY",
+                         "message":  "The record in table Employee Qualification already exists. Identification fields and values: Employee No.=\u0027E0380\u0027,Line No.=\u00270\u0027\"Qualification Style\"(CodeUnit 50130).GetInitialsStyle line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).AssertStyle line 4 - TDD Sandbox by BDL version 1.0.0.0 \"Qualification Style Test\"(CodeUnit 50203).ExpiredCodeXIsNotAffectedByValidCodeY line 11 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

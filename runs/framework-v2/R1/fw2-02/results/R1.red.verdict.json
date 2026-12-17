@@ -1,0 +1,41 @@
+﻿{
+    "requirement":  "R1",
+    "verdict":  "VALID_RED",
+    "expected":  "(Assert\\.\\w+ failed|An error was expected inside an ASSERTERROR statement)",
+    "failures":  [
+                     {
+                         "name":  "Job Card Department Test:SetDepartmentCreatesDefaultDimension",
+                         "message":  "Assert.IsTrue failed. Default dimension should exist\"Library Assert\"(CodeUnit 130002).IsTrue line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).SetDepartmentCreatesDefaultDimension line 17 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:ChangeDepartmentReplacesValue",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cADM\u003e (Text). Actual:\u003cSALES\u003e (Text). Dimension value should be ADM.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).ChangeDepartmentReplacesValue line 20 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:ClearDepartmentRemovesDefaultDimension",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c0\u003e (Integer). Actual:\u003c1\u003e (Integer). No department default dimension expected.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).ClearDepartmentRemovesDefaultDimension line 18 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:CardShowsExistingDepartment",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cSALES\u003e (Text). Actual:\u003c\u003e (Text). Department should show SALES.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).CardShowsExistingDepartment line 16 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:ClearDepartmentDoesNotAffectOtherProject",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c0\u003e (Integer). Actual:\u003c1\u003e (Integer). First project should have no department.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).ClearDepartmentDoesNotAffectOtherProject line 21 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:ChangeDepartmentKeepsOtherDimensions",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cADM\u003e (Text). Actual:\u003cSALES\u003e (Text). Department should be ADM.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).ChangeDepartmentKeepsOtherDimensions line 22 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Test:DepartmentSetOnCardShowsAfterReopen",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cSALES\u003e (Text). Actual:\u003c\u003e (Text). Department should show SALES after reopen.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Job Card Department Test\"(CodeUnit 50201).DepartmentSetOnCardShowsAfterReopen line 17 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "unexpectedPasses":  [
+
+                         ],
+    "compileErrors":  [
+
+                      ]
+}

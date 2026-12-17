@@ -1,0 +1,239 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50203 "Qualification Style Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+
+    [Test]
+    procedure ValidRecordGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date inside the period gives Standard
+        D := BaseDate();
+        AddQual('R3-T01', 'Q1', 10000, D - 10, D + 10);
+        Assert.AreEqual('Standard', GetStyle('R3-T01', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure OpenEndedRecordGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Open-ended record is valid on the date
+        D := BaseDate();
+        AddQual('R3-T02', 'Q1', 10000, D - 10, 0D);
+        Assert.AreEqual('Standard', GetStyle('R3-T02', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure OpenEndedRecordFarFutureGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Open-ended record is valid far in the future
+        D := BaseDate();
+        AddQual('R3-T03', 'Q1', 10000, D - 10, 0D);
+        Assert.AreEqual('Standard', GetStyle('R3-T03', 'Q1', D + 10000), 'Style');
+    end;
+
+    [Test]
+    procedure DateEqualsFromDateGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date equal to From Date gives Standard
+        D := BaseDate();
+        AddQual('R3-T04', 'Q1', 10000, D, D + 10);
+        Assert.AreEqual('Standard', GetStyle('R3-T04', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure DateEqualsToDateGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date equal to To Date gives Standard
+        D := BaseDate();
+        AddQual('R3-T05', 'Q1', 10000, D - 10, D);
+        Assert.AreEqual('Standard', GetStyle('R3-T05', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure SingleDayRecordGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Single day period is valid on that day
+        D := BaseDate();
+        AddQual('R3-T06', 'Q1', 10000, D, D);
+        Assert.AreEqual('Standard', GetStyle('R3-T06', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure DayAfterToDateGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Day after To Date gives Attention
+        D := BaseDate();
+        AddQual('R3-T07', 'Q1', 10000, D - 10, D);
+        Assert.AreEqual('Attention', GetStyle('R3-T07', 'Q1', D + 1), 'Style');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Day before From Date gives Attention
+        D := BaseDate();
+        AddQual('R3-T08', 'Q1', 10000, D, D + 10);
+        Assert.AreEqual('Attention', GetStyle('R3-T08', 'Q1', D - 1), 'Style');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateOpenEndedGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Day before From Date of open-ended record gives Attention
+        D := BaseDate();
+        AddQual('R3-T09', 'Q1', 10000, D, 0D);
+        Assert.AreEqual('Attention', GetStyle('R3-T09', 'Q1', D - 1), 'Style');
+    end;
+
+    [Test]
+    procedure NoRecordGivesUnfavorable()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] No record for the code gives Unfavorable
+        D := BaseDate();
+        Assert.AreEqual('Unfavorable', GetStyle('R3-T10', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure OtherQualificationCodeGivesUnfavorable()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Record for a different code does not count
+        D := BaseDate();
+        AddQual('R3-T11', 'Q2', 10000, D - 10, D + 10);
+        Assert.AreEqual('Unfavorable', GetStyle('R3-T11', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordGivesUnfavorable()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Another employee's valid record does not count
+        D := BaseDate();
+        AddQual('R3-T12B', 'Q1', 10000, D - 10, D + 10);
+        Assert.AreEqual('Unfavorable', GetStyle('R3-T12A', 'Q1', D), 'Style');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInLaterGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date in the later of two periods gives Standard
+        D := BaseDate();
+        AddQual('R3-T13', 'Q1', 10000, D - 30, D - 20);
+        AddQual('R3-T13', 'Q1', 20000, D, D + 10);
+        Assert.AreEqual('Standard', GetStyle('R3-T13', 'Q1', D + 5), 'Style');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInEarlierGivesStandard()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date in the earlier of two periods gives Standard
+        D := BaseDate();
+        AddQual('R3-T14', 'Q1', 10000, D - 30, D - 20);
+        AddQual('R3-T14', 'Q1', 20000, D, D + 10);
+        Assert.AreEqual('Standard', GetStyle('R3-T14', 'Q1', D - 25), 'Style');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Date between two periods gives Attention
+        D := BaseDate();
+        AddQual('R3-T15', 'Q1', 10000, D - 30, D - 20);
+        AddQual('R3-T15', 'Q1', 20000, D, D + 10);
+        Assert.AreEqual('Attention', GetStyle('R3-T15', 'Q1', D - 10), 'Style');
+    end;
+
+    [Test]
+    procedure DayAfterFirstPeriodGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Day after first period ends, before second starts, gives Attention
+        D := BaseDate();
+        AddQual('R3-T16', 'Q1', 10000, D - 30, D - 20);
+        AddQual('R3-T16', 'Q1', 20000, D, D + 10);
+        Assert.AreEqual('Attention', GetStyle('R3-T16', 'Q1', D - 19), 'Style');
+    end;
+
+    [Test]
+    procedure GapBeforeOpenEndedPeriodGivesAttention()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Gap between a period and a later open-ended period gives Attention
+        D := BaseDate();
+        AddQual('R3-T17', 'Q1', 10000, D - 30, D - 20);
+        AddQual('R3-T17', 'Q1', 20000, D, 0D);
+        Assert.AreEqual('Attention', GetStyle('R3-T17', 'Q1', D - 10), 'Style');
+    end;
+
+    [Test]
+    procedure ValidForOtherCodeGivesUnfavorableForThisCode()
+    var
+        D: Date;
+    begin
+        // [SCENARIO] Valid record for code A does not affect code B
+        D := BaseDate();
+        AddQual('R3-T18', 'Q1', 10000, D - 10, D + 10);
+        Assert.AreEqual('Standard', GetStyle('R3-T18', 'Q1', D), 'Style for code with record');
+        Assert.AreEqual('Unfavorable', GetStyle('R3-T18', 'Q2', D), 'Style for code without record');
+    end;
+
+    local procedure BaseDate(): Date
+    begin
+        exit(20300615D);
+    end;
+
+    local procedure GetStyle(EmployeeNo: Code[20]; QualificationCode: Code[10]; OnDate: Date): Text
+    var
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        exit(QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, OnDate));
+    end;
+
+    local procedure AddQual(EmployeeNo: Code[20]; QualificationCode: Code[10]; LineNo: Integer; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+        // Inserted directly: the style depends only on these fields, no relation check on Insert
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := LineNo;
+        EmployeeQualification."Qualification Code" := QualificationCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert();
+    end;
+}

@@ -1,0 +1,51 @@
+codeunit 50150 "Job Task Suggested Account"
+{
+    SingleInstance = true;
+
+    var
+        TemplateJobNoTxt: Label 'TEMPLATE', Locked = true;
+        IsSuggesting: Boolean;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateTask: Record "Job Task";
+        JobNo: Code[20];
+        JobTaskNo: Code[20];
+    begin
+        if IsSuggesting then
+            exit;
+        if not IsJobGLAccountLine(Rec) then
+            exit;
+        if not TemplateTask.Get(TemplateJobNoTxt, Rec."Job Task No.") then
+            exit;
+        if TemplateTask."Suggested G/L Account No." = '' then
+            exit;
+
+        JobNo := Rec."Job No.";
+        JobTaskNo := Rec."Job Task No.";
+
+        // Validating "No." may reset job fields; the guard prevents re-entry.
+        IsSuggesting := true;
+        Rec.Validate("No.", TemplateTask."Suggested G/L Account No.");
+        IsSuggesting := false;
+
+        RestoreJobFields(Rec, JobNo, JobTaskNo);
+    end;
+
+    local procedure IsJobGLAccountLine(PurchaseLine: Record "Purchase Line"): Boolean
+    begin
+        exit(
+          (PurchaseLine.Type = PurchaseLine.Type::"G/L Account") and
+          (PurchaseLine."Job No." <> '') and
+          (PurchaseLine."Job Task No." <> ''));
+    end;
+
+    local procedure RestoreJobFields(var PurchaseLine: Record "Purchase Line"; JobNo: Code[20]; JobTaskNo: Code[20])
+    begin
+        if PurchaseLine."Job No." <> JobNo then
+            PurchaseLine."Job No." := JobNo;
+        if PurchaseLine."Job Task No." <> JobTaskNo then
+            PurchaseLine."Job Task No." := JobTaskNo;
+    end;
+}

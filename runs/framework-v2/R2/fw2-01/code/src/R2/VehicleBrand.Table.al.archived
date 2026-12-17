@@ -1,0 +1,40 @@
+table 50110 "Vehicle Brand"
+{
+    Caption = 'Vehicle Brand';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(2; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    trigger OnInsert()
+    var
+        OtherBrand: Record "Vehicle Brand";
+    begin
+        OtherBrand.SetFilter("Code", '<>%1', "Code");
+        if OtherBrand.FindSet() then
+            repeat
+                if UpperCase(OtherBrand.Name) = UpperCase(Name) then
+                    Error(BrandAlreadyExistsErr, Name);
+            until OtherBrand.Next() = 0;
+    end;
+
+    var
+        BrandAlreadyExistsErr: Label 'Brand %1 already exists.', Locked = true;
+}

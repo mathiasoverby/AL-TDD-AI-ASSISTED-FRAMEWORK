@@ -1,0 +1,29 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  13,
+    "passed":  13,
+    "failed":  0,
+    "passedTests":  [
+                        "Vehicle Lookups Test:BrandModelVariantValidatedInOrderAreStored",
+                        "Vehicle Lookups Test:ChangingBrandClearsModelAndVariant",
+                        "Vehicle Lookups Test:ChangingModelClearsVariantOnly",
+                        "Vehicle Lookups Test:ModelOfOtherBrandIsRejected",
+                        "Vehicle Lookups Test:NonExistingModelIsRejected",
+                        "Vehicle Lookups Test:SameModelCodeUnderOtherBrandIsAcceptedForOwnBrand",
+                        "Vehicle Lookups Test:ClearingModelClearsVariant",
+                        "Vehicle Lookups Test:VariantOfOtherModelSameBrandIsRejected",
+                        "Vehicle Lookups Test:VariantOfOtherBrandIsRejected",
+                        "Vehicle Lookups Test:VariantOfOwnModelIsAccepted",
+                        "Vehicle Lookups Test:BrandNameDifferentCasingIsRejected",
+                        "Vehicle Lookups Test:BrandNameLowerCaseIsRejected",
+                        "Vehicle Lookups Test:BrandWithDifferentNameIsAccepted"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,24 @@
+{"step":"start","round":0,"verdict":"ok","ts":"2026-11-21T19:22:10.9728849Z"}
+{"step":"analyse","round":1,"verdict":"done","ts":"2026-11-21T19:22:40.3480183Z"}
+{"ts":"2026-11-21T19:22:45.6573245Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T19:22:45.7277258Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-21T19:23:37.3517012Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T19:24:21.8336096Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-21T19:24:21.9652177Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"step":"red","round":1,"verdict":"VALID_RED","ts":"2026-11-21T19:24:25.7432511Z"}
+{"ts":"2026-11-21T19:24:26.1685763Z","step":"freeze","round":0,"verdict":"OK:1files"}
+{"ts":"2026-11-21T19:24:26.2079320Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"step":"freeze","round":1,"verdict":"ok","ts":"2026-11-21T19:24:26.2105703Z"}
+{"ts":"2026-11-21T19:24:58.4680596Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T19:25:49.1748621Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"step":"green","round":1,"verdict":"ALL_PASS","ts":"2026-11-21T19:25:53.3626484Z"}
+{"ts":"2026-11-21T19:25:53.6586763Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"step":"verify","round":1,"verdict":"exit=","ts":"2026-11-21T19:25:53.6680953Z"}
+{"ts":"2026-11-21T19:25:54.2216619Z","step":"coverage","round":0,"verdict":"92%"}
+{"ts":"2026-11-21T19:25:54.2732490Z","step":"refactor-snapshot","round":0,"verdict":"1 files"}
+{"ts":"2026-11-21T19:26:23.4540954Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T19:27:17.4225585Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-21T19:27:17.6648240Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"step":"refactor","round":1,"verdict":"verify_exit=0","ts":"2026-11-21T19:27:17.6764044Z"}
+{"ts":"2026-11-21T19:27:17.9558307Z","step":"refactor-diff","round":0,"verdict":"43 changed lines"}
+{"step":"refactor","round":1,"verdict":"KEPT","ts":"2026-11-21T19:27:21.8676813Z"}

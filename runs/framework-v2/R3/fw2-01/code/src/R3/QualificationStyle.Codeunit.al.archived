@@ -1,0 +1,29 @@
+codeunit 50130 "Qualification Style"
+{
+    procedure GetInitialsStyle(EmployeeNo: Code[20]; QualificationCode: Code[10]; OnDate: Date): Text
+    var
+        EmployeeQualification: Record "Employee Qualification";
+        UnfavorableStyleTxt: Label 'Unfavorable', Locked = true;
+        StandardStyleTxt: Label 'Standard', Locked = true;
+        AttentionStyleTxt: Label 'Attention', Locked = true;
+    begin
+        EmployeeQualification.SetRange("Employee No.", EmployeeNo);
+        EmployeeQualification.SetRange("Qualification Code", QualificationCode);
+        if not EmployeeQualification.FindSet() then
+            exit(UnfavorableStyleTxt);
+
+        repeat
+            if IsValidOnDate(EmployeeQualification, OnDate) then
+                exit(StandardStyleTxt);
+        until EmployeeQualification.Next() = 0;
+
+        exit(AttentionStyleTxt);
+    end;
+
+    local procedure IsValidOnDate(EmployeeQualification: Record "Employee Qualification"; OnDate: Date): Boolean
+    begin
+        if EmployeeQualification."From Date" > OnDate then
+            exit(false);
+        exit((EmployeeQualification."To Date" = 0D) or (OnDate <= EmployeeQualification."To Date"));
+    end;
+}

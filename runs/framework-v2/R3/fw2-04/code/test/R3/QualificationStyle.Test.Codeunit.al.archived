@@ -1,0 +1,165 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50203 "Qualification Style Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+
+    [Test]
+    procedure DateInsideClosedPeriodIsStandard()
+    begin
+        // [SCENARIO] Date inside a closed period gives Standard
+        AddQual('R3-E01', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Standard', GetStyle('R3-E01', 'R3Q1', 20250615D), 'Inside closed period');
+    end;
+
+    [Test]
+    procedure DateInsideOpenEndedPeriodIsStandard()
+    begin
+        AddQual('R3-E02', 'R3Q1', 20250101D, 0D);
+        Assert.AreEqual('Standard', GetStyle('R3-E02', 'R3Q1', 20300615D), 'Inside open-ended period');
+    end;
+
+    [Test]
+    procedure DateEqualToFromDateIsStandard()
+    begin
+        AddQual('R3-E03', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Standard', GetStyle('R3-E03', 'R3Q1', 20250101D), 'On From Date');
+    end;
+
+    [Test]
+    procedure DateEqualToToDateIsStandard()
+    begin
+        AddQual('R3-E04', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Standard', GetStyle('R3-E04', 'R3Q1', 20251231D), 'On To Date');
+    end;
+
+    [Test]
+    procedure DayAfterToDateIsAttention()
+    begin
+        AddQual('R3-E05', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Attention', GetStyle('R3-E05', 'R3Q1', 20260101D), 'Day after To Date');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateIsAttention()
+    begin
+        AddQual('R3-E06', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Attention', GetStyle('R3-E06', 'R3Q1', 20241231D), 'Day before From Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDayBeforeFromDateIsAttention()
+    begin
+        AddQual('R3-E07', 'R3Q1', 20250101D, 0D);
+        Assert.AreEqual('Attention', GetStyle('R3-E07', 'R3Q1', 20241231D), 'Open-ended, day before From');
+    end;
+
+    [Test]
+    procedure OpenEndedOnFromDateIsStandard()
+    begin
+        AddQual('R3-E08', 'R3Q1', 20250101D, 0D);
+        Assert.AreEqual('Standard', GetStyle('R3-E08', 'R3Q1', 20250101D), 'Open-ended, on From');
+    end;
+
+    [Test]
+    procedure NoRecordsIsUnfavorable()
+    begin
+        Assert.AreEqual('Unfavorable', GetStyle('R3-E09', 'R3Q1', 20250615D), 'No records');
+    end;
+
+    [Test]
+    procedure OnlyOtherCodeRecordsIsUnfavorable()
+    begin
+        AddQual('R3-E10', 'R3Q2', 20250101D, 20251231D);
+        Assert.AreEqual('Unfavorable', GetStyle('R3-E10', 'R3Q1', 20250615D), 'Only other code');
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordDoesNotLeak()
+    begin
+        AddQual('R3-E11A', 'R3Q1', 20250101D, 20251231D);
+        Assert.AreEqual('Unfavorable', GetStyle('R3-E11B', 'R3Q1', 20250615D), 'Other employee');
+        // Guard against a trivial implementation: the holder is Standard
+        Assert.AreEqual('Standard', GetStyle('R3-E11A', 'R3Q1', 20250615D), 'Holder employee');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInSecondIsStandard()
+    begin
+        AddQual('R3-E12', 'R3Q1', 20240101D, 20241231D);
+        AddQual('R3-E12', 'R3Q1', 20260101D, 20261231D);
+        Assert.AreEqual('Standard', GetStyle('R3-E12', 'R3Q1', 20260615D), 'In second period');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInFirstIsStandard()
+    begin
+        AddQual('R3-E13', 'R3Q1', 20240101D, 20241231D);
+        AddQual('R3-E13', 'R3Q1', 20260101D, 20261231D);
+        Assert.AreEqual('Standard', GetStyle('R3-E13', 'R3Q1', 20240615D), 'In first period');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapIsAttention()
+    begin
+        AddQual('R3-E14', 'R3Q1', 20240101D, 20241231D);
+        AddQual('R3-E14', 'R3Q1', 20260101D, 20261231D);
+        Assert.AreEqual('Attention', GetStyle('R3-E14', 'R3Q1', 20250615D), 'In gap');
+    end;
+
+    [Test]
+    procedure TwoPeriodsGapEdgesAreAttention()
+    begin
+        AddQual('R3-E15', 'R3Q1', 20240101D, 20241231D);
+        AddQual('R3-E15', 'R3Q1', 20260101D, 20261231D);
+        Assert.AreEqual('Attention', GetStyle('R3-E15', 'R3Q1', 20250101D), 'Day after first To');
+        Assert.AreEqual('Attention', GetStyle('R3-E15', 'R3Q1', 20251231D), 'Day before second From');
+    end;
+
+    [Test]
+    procedure ClosedPastPeriodAndLaterOpenPeriodIsStandard()
+    begin
+        AddQual('R3-E16', 'R3Q1', 20200101D, 20201231D);
+        AddQual('R3-E16', 'R3Q1', 20240101D, 0D);
+        Assert.AreEqual('Standard', GetStyle('R3-E16', 'R3Q1', 20250615D), 'In open period after closed one');
+    end;
+
+    [Test]
+    procedure OnlyQueriedCodeCountsWhenOwnCodeExpired()
+    begin
+        AddQual('R3-E17', 'R3Q1', 20200101D, 20201231D);
+        AddQual('R3-E17', 'R3Q2', 20240101D, 0D);
+        Assert.AreEqual('Attention', GetStyle('R3-E17', 'R3Q1', 20250615D), 'Own code expired');
+    end;
+
+    local procedure AddQual(EmployeeNo: Code[20]; QualCode: Code[10]; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+        NextLineNo: Integer;
+    begin
+        EmployeeQualification.SetRange("Employee No.", EmployeeNo);
+        if EmployeeQualification.FindLast() then
+            NextLineNo := EmployeeQualification."Line No." + 10000
+        else
+            NextLineNo := 10000;
+        EmployeeQualification.Reset();
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := NextLineNo;
+        EmployeeQualification."Qualification Code" := QualCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert(false);
+    end;
+
+    local procedure GetStyle(EmployeeNo: Code[20]; QualCode: Code[10]; OnDate: Date): Text
+    var
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        exit(QualificationStyle.GetInitialsStyle(EmployeeNo, QualCode, OnDate));
+    end;
+}

@@ -1,0 +1,16 @@
+﻿{
+    "requirement":  "R1",
+    "objects":  [
+                    "50100"
+                ],
+    "codeLines":  25,
+    "coveredLines":  23,
+    "percent":  92,
+    "perObject":  [
+                      {
+                          "objectId":  "50100",
+                          "codeLines":  25,
+                          "coveredLines":  23
+                      }
+                  ]
+}

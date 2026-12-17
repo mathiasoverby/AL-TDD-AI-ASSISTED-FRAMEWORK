@@ -1,0 +1,23 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  7,
+    "passed":  7,
+    "failed":  0,
+    "passedTests":  [
+                        "Job Task Suggested Acct Test:SuggestedAccountIsSetOnEmptyLine",
+                        "Job Task Suggested Acct Test:SuggestedAccountReplacesExistingNo",
+                        "Job Task Suggested Acct Test:TaskSelectsTheSuggestedAccount",
+                        "Job Task Suggested Acct Test:EmptySuggestionLeavesNoUnchanged",
+                        "Job Task Suggested Acct Test:TaskMissingInTemplateLeavesNoUnchanged",
+                        "Job Task Suggested Acct Test:NonGLAccountLineLeavesNoUnchanged",
+                        "Job Task Suggested Acct Test:JobWithoutTaskLeavesNoUnchanged"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

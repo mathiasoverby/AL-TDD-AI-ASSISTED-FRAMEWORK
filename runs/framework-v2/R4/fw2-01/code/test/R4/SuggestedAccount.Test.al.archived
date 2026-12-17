@@ -1,0 +1,267 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50204 "Suggested Account Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryJob: Codeunit "Library - Job";
+        LibraryERM: Codeunit "Library - ERM";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryInventory: Codeunit "Library - Inventory";
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+        TaskT100Tok: Label 'T100', Locked = true;
+        TaskT200Tok: Label 'T200', Locked = true;
+        TaskT300Tok: Label 'T300', Locked = true;
+
+    [Test]
+    procedure EmptyLineGetsSuggestedAccountFromTemplateTask()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+    begin
+        // [SCENARIO] Entering project and task on an empty G/L line suggests the template task's account
+        // [GIVEN] TEMPLATE task T100 with suggested account, another job with T100, an empty G/L line
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        CreateGLLine(PurchLine, '');
+        // [WHEN] entering job and task
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        // [THEN] No. is the suggested account
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'No. should be the suggested account');
+    end;
+
+    [Test]
+    procedure ExistingAccountIsOverwrittenBySuggestedAccount()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+        OtherAccNo: Code[20];
+    begin
+        // [SCENARIO] An already entered account is replaced by the suggestion
+        // [GIVEN] TEMPLATE task T100 with suggested account and a line with another account
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        OtherAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        CreateGLLine(PurchLine, OtherAccNo);
+        // [WHEN] entering job and task
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        // [THEN] No. is replaced
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'No. should be overwritten by the suggested account');
+    end;
+
+    [Test]
+    procedure TaskEnteredBeforeJobStillGetsSuggestedAccount()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+    begin
+        // [SCENARIO] Suggestion does not depend on the entry order of job and task
+        // [GIVEN] TEMPLATE task T100 with suggested account, another job with T100, an empty G/L line
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        CreateGLLine(PurchLine, '');
+        // [WHEN] task is set first, then job is validated, then the task is entered again
+        PurchLine."Job Task No." := TaskT100Tok;
+        PurchLine.Validate("Job No.", Job."No.");
+        PurchLine.Validate("Job Task No.", TaskT100Tok);
+        // [THEN] No. is the suggested account
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'No. should be the suggested account');
+    end;
+
+    [Test]
+    procedure TemplateTaskWithoutSuggestionKeepsAccount()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+        ExistingAccNo: Code[20];
+    begin
+        // [SCENARIO] A template task without suggestion leaves No. untouched
+        // [GIVEN] T100 with a suggestion (proves the feature is active), T200 without
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        ExistingAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        SetupTemplateTask(TaskT200Tok, '');
+        CreateJobWithTask(Job, TaskT100Tok);
+        AddTask(Job, TaskT200Tok);
+        CreateGLLine(PurchLine, ExistingAccNo);
+        // [WHEN] entering T200, then T100 on a fresh line
+        EnterJobAndTask(PurchLine, Job."No.", TaskT200Tok);
+        // [THEN] No. unchanged for T200
+        Assert.AreEqual(ExistingAccNo, PurchLine."No.", 'No. should be unchanged when nothing is suggested');
+        // [THEN] but T100 does produce the suggestion
+        CreateGLLine(PurchLine, ExistingAccNo);
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'T100 should suggest its account');
+    end;
+
+    [Test]
+    procedure TaskMissingInTemplateKeepsAccount()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+        ExistingAccNo: Code[20];
+    begin
+        // [SCENARIO] A task that does not exist in TEMPLATE leaves No. untouched
+        // [GIVEN] T100 with a suggestion, job task T300 not in TEMPLATE
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        ExistingAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        AddTask(Job, TaskT300Tok);
+        CreateGLLine(PurchLine, ExistingAccNo);
+        // [WHEN] entering T300
+        EnterJobAndTask(PurchLine, Job."No.", TaskT300Tok);
+        // [THEN] No. unchanged
+        Assert.AreEqual(ExistingAccNo, PurchLine."No.", 'No. should be unchanged for unknown template task');
+        // [THEN] T100 does produce the suggestion
+        CreateGLLine(PurchLine, ExistingAccNo);
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'T100 should suggest its account');
+    end;
+
+    [Test]
+    procedure ItemLineIsNotChangedBySuggestion()
+    var
+        Job: Record Job;
+        Item: Record Item;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+        GLLine: Record "Purchase Line";
+    begin
+        // [SCENARIO] Suggestion applies to G/L Account lines only
+        // [GIVEN] T100 with suggestion and an item line
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        LibraryInventory.CreateItem(Item);
+        CreateLine(PurchLine, PurchLine.Type::Item, Item."No.");
+        // [WHEN] entering job and task
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        // [THEN] No. is still the item
+        Assert.AreEqual(Item."No.", PurchLine."No.", 'Item line should be unchanged');
+        // [THEN] a G/L line does get the suggestion
+        CreateGLLine(GLLine, '');
+        EnterJobAndTask(GLLine, Job."No.", TaskT100Tok);
+        Assert.AreEqual(SuggestedAccNo, GLLine."No.", 'G/L line should get the suggestion');
+    end;
+
+    [Test]
+    procedure SuggestionIsIndependentOfNonTemplateJob()
+    var
+        Job1: Record Job;
+        Job2: Record Job;
+        PurchLine: Record "Purchase Line";
+        SuggestedAccNo: Code[20];
+    begin
+        // [SCENARIO] Any non-template job gets the same suggestion
+        // [GIVEN] TEMPLATE T100 and two other jobs each with T100
+        SuggestedAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, SuggestedAccNo);
+        CreateJobWithTask(Job1, TaskT100Tok);
+        CreateJobWithTask(Job2, TaskT100Tok);
+        CreateGLLine(PurchLine, '');
+        // [WHEN] entering the second job and T100
+        EnterJobAndTask(PurchLine, Job2."No.", TaskT100Tok);
+        // [THEN] No. is the suggested account
+        Assert.AreEqual(SuggestedAccNo, PurchLine."No.", 'No. should be the suggested account for job 2');
+    end;
+
+    [Test]
+    procedure ChangedTemplateSuggestionIsUsed()
+    var
+        Job: Record Job;
+        PurchLine: Record "Purchase Line";
+        FirstAccNo: Code[20];
+        SecondAccNo: Code[20];
+    begin
+        // [SCENARIO] The current suggestion value is read, not a cached one
+        // [GIVEN] T100 suggestion changed from first to second account
+        FirstAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SecondAccNo := LibraryERM.CreateGLAccountWithPurchSetup();
+        SetupTemplateTask(TaskT100Tok, FirstAccNo);
+        SetupTemplateTask(TaskT100Tok, SecondAccNo);
+        CreateJobWithTask(Job, TaskT100Tok);
+        CreateGLLine(PurchLine, '');
+        // [WHEN] entering job and task
+        EnterJobAndTask(PurchLine, Job."No.", TaskT100Tok);
+        // [THEN] No. is the second account
+        Assert.AreEqual(SecondAccNo, PurchLine."No.", 'No. should be the current suggested account');
+    end;
+
+    local procedure SetupTemplateTask(TaskNo: Code[20]; SuggestedAccNo: Code[20])
+    var
+        Job: Record Job;
+        JobTask: Record "Job Task";
+    begin
+        if not Job.Get(TemplateJobNoTok) then begin
+            LibraryJob.CreateJob(Job);
+            Job.Rename(TemplateJobNoTok);
+        end;
+        if not JobTask.Get(Job."No.", TaskNo) then begin
+            JobTask.Init();
+            JobTask."Job No." := Job."No.";
+            JobTask."Job Task No." := TaskNo;
+            JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+            JobTask.Insert(true);
+        end;
+        JobTask."Suggested G/L Account No." := SuggestedAccNo;
+        JobTask.Modify(true);
+    end;
+
+    local procedure CreateJobWithTask(var Job: Record Job; TaskNo: Code[20])
+    begin
+        LibraryJob.CreateJob(Job);
+        AddTask(Job, TaskNo);
+    end;
+
+    local procedure AddTask(Job: Record Job; TaskNo: Code[20])
+    var
+        JobTask: Record "Job Task";
+    begin
+        JobTask.Init();
+        JobTask."Job No." := Job."No.";
+        JobTask."Job Task No." := TaskNo;
+        JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+        JobTask.Insert(true);
+    end;
+
+    local procedure CreateGLLine(var PurchLine: Record "Purchase Line"; AccNo: Code[20])
+    begin
+        CreateLine(PurchLine, PurchLine.Type::"G/L Account", AccNo);
+    end;
+
+    local procedure CreateLine(var PurchLine: Record "Purchase Line"; LineType: Enum "Purchase Line Type"; No: Code[20])
+    var
+        Vendor: Record Vendor;
+        PurchHeader: Record "Purchase Header";
+    begin
+        LibraryPurchase.CreateVendor(Vendor);
+        LibraryPurchase.CreatePurchHeader(PurchHeader, PurchHeader."Document Type"::Invoice, Vendor."No.");
+        PurchLine.Init();
+        PurchLine."Document Type" := PurchHeader."Document Type";
+        PurchLine."Document No." := PurchHeader."No.";
+        PurchLine."Line No." := 10000;
+        PurchLine.Insert(true);
+        PurchLine.Validate(Type, LineType);
+        if No <> '' then
+            PurchLine.Validate("No.", No);
+        PurchLine.Modify(true);
+    end;
+
+    local procedure EnterJobAndTask(var PurchLine: Record "Purchase Line"; JobNo: Code[20]; TaskNo: Code[20])
+    begin
+        PurchLine.Validate("Job No.", JobNo);
+        PurchLine.Validate("Job Task No.", TaskNo);
+    end;
+}

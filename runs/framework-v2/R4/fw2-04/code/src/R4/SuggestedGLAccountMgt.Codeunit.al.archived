@@ -1,0 +1,32 @@
+codeunit 50150 "Suggested GL Account Mgt"
+{
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnJobTaskNo(var Rec: Record "Purchase Line")
+    var
+        TemplateTask: Record "Job Task";
+    begin
+        if Rec.Type <> Rec.Type::"G/L Account" then
+            exit;
+        if (Rec."Job No." = '') or (Rec."Job Task No." = '') then
+            exit;
+        if not TemplateTask.Get(TemplateJobNo(), Rec."Job Task No.") then
+            exit;
+        if TemplateTask."Suggested G/L Account No." = '' then
+            exit;
+        if Rec."No." = TemplateTask."Suggested G/L Account No." then
+            exit;
+        if IsSuggesting then
+            exit;
+        IsSuggesting := true;
+        Rec.Validate("No.", TemplateTask."Suggested G/L Account No.");
+        IsSuggesting := false;
+    end;
+
+    local procedure TemplateJobNo(): Code[20]
+    begin
+        exit('TEMPLATE');
+    end;
+
+    var
+        IsSuggesting: Boolean;
+}

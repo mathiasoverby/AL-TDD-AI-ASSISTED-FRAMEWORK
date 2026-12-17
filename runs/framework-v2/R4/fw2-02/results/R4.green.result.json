@@ -1,0 +1,19 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  3,
+    "passed":  3,
+    "failed":  0,
+    "passedTests":  [
+                        "Suggested GL Account Test:ProjectAndTaskEntrySuggestsAccount",
+                        "Suggested GL Account Test:ProjectAndTaskEntryOverwritesExistingAccount",
+                        "Suggested GL Account Test:ChangingTaskSuggestsAccountOfNewTask"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

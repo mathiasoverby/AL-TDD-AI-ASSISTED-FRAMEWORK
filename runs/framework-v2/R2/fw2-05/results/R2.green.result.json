@@ -1,0 +1,24 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  8,
+    "passed":  8,
+    "failed":  0,
+    "passedTests":  [
+                        "Vehicle Lookups Test:ValidateBrandModelVariantStoresAllAndChangingBrandClearsModelAndVariant",
+                        "Vehicle Lookups Test:ChangingModelClearsVariantKeepsBrand",
+                        "Vehicle Lookups Test:ClearingBrandClearsModelAndVariant",
+                        "Vehicle Lookups Test:ModelOfOtherBrandIsRejected",
+                        "Vehicle Lookups Test:VariantOfOtherModelIsRejected",
+                        "Vehicle Lookups Test:VariantOfOtherBrandAndModelIsRejected",
+                        "Vehicle Lookups Test:BrandWithSameNameInOtherCasingIsRejected",
+                        "Vehicle Lookups Test:BrandNameDuplicateErrorEchoesInsertedName"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

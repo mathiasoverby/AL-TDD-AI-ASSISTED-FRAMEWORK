@@ -1,0 +1,280 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50203 "Qualification Style Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryHR: Codeunit "Library - Human Resource";
+        LibraryUtility: Codeunit "Library - Utility";
+
+    [Test]
+    procedure MidPeriodIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        // [SCENARIO] Date inside a closed period gives Standard
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(30, 6, 2025));
+    end;
+
+    [Test]
+    procedure OpenEndedWellAfterFromIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        // [SCENARIO] Empty To Date is open-ended
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), 0D);
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(1, 1, 2030));
+    end;
+
+    [Test]
+    procedure DateEqualsFromDateIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(1, 1, 2025));
+    end;
+
+    [Test]
+    procedure DateEqualsToDateIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(31, 12, 2025));
+    end;
+
+    [Test]
+    procedure OpenEndedDateEqualsFromDateIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), 0D);
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(1, 1, 2025));
+    end;
+
+    [Test]
+    procedure DayAfterToDateIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(1, 1, 2026));
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(31, 12, 2024));
+    end;
+
+    [Test]
+    procedure OpenEndedDayBeforeFromDateIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), 0D);
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(31, 12, 2024));
+    end;
+
+    [Test]
+    procedure NoRecordIsUnfavorable()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AssertStyle('Unfavorable', EmployeeNo, QualCode, DMY2Date(30, 6, 2025));
+    end;
+
+    [Test]
+    procedure OtherCodeOnlyIsUnfavorable()
+    var
+        EmployeeNo: Code[20];
+        CodeA: Code[10];
+        CodeB: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        CodeA := CreateQualification();
+        CodeB := CreateQualification();
+        AddPeriod(EmployeeNo, CodeA, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Unfavorable', EmployeeNo, CodeB, DMY2Date(30, 6, 2025));
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordIsUnfavorable()
+    var
+        EmployeeA: Code[20];
+        EmployeeB: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeA := CreateEmployee();
+        EmployeeB := CreateEmployee();
+        QualCode := CreateQualification();
+        AddPeriod(EmployeeA, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Unfavorable', EmployeeB, QualCode, DMY2Date(30, 6, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInSecondIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(15, 8, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInFirstIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(15, 2, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(15, 5, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDayAfterFirstEndIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(1, 4, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateEqualsSecondFromIsStandard()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Standard', EmployeeNo, QualCode, DMY2Date(1, 7, 2025));
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateAfterBothIsAttention()
+    var
+        EmployeeNo: Code[20];
+        QualCode: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        QualCode := CreateQualification();
+        AddTwoPeriods(EmployeeNo, QualCode);
+        AssertStyle('Attention', EmployeeNo, QualCode, DMY2Date(1, 10, 2025));
+    end;
+
+    [Test]
+    procedure ExpiredCodeXIsNotAffectedByValidCodeY()
+    var
+        EmployeeNo: Code[20];
+        CodeX: Code[10];
+        CodeY: Code[10];
+    begin
+        EmployeeNo := CreateEmployee();
+        CodeX := CreateQualification();
+        CodeY := CreateQualification();
+        AddPeriod(EmployeeNo, CodeX, DMY2Date(1, 1, 2024), DMY2Date(31, 12, 2024));
+        AddPeriod(EmployeeNo, CodeY, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AssertStyle('Attention', EmployeeNo, CodeX, DMY2Date(30, 6, 2025));
+    end;
+
+    local procedure AssertStyle(Expected: Text; EmployeeNo: Code[20]; QualCode: Code[10]; OnDate: Date)
+    var
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        Assert.AreEqual(Expected, QualificationStyle.GetInitialsStyle(EmployeeNo, QualCode, OnDate),
+            'Unexpected initials style');
+    end;
+
+    local procedure CreateEmployee(): Code[20]
+    var
+        Employee: Record Employee;
+    begin
+        LibraryHR.CreateEmployee(Employee);
+        exit(Employee."No.");
+    end;
+
+    local procedure CreateQualification(): Code[10]
+    var
+        Qualification: Record Qualification;
+    begin
+        Qualification.Init();
+        Qualification.Code := LibraryUtility.GenerateRandomCode(Qualification.FieldNo(Code), Database::Qualification);
+        Qualification.Insert();
+        exit(Qualification.Code);
+    end;
+
+    local procedure AddPeriod(EmployeeNo: Code[20]; QualCode: Code[10]; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Qualification Code" := QualCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert();
+    end;
+
+    local procedure AddTwoPeriods(EmployeeNo: Code[20]; QualCode: Code[10])
+    begin
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 1, 2025), DMY2Date(31, 3, 2025));
+        AddPeriod(EmployeeNo, QualCode, DMY2Date(1, 7, 2025), DMY2Date(30, 9, 2025));
+    end;
+}

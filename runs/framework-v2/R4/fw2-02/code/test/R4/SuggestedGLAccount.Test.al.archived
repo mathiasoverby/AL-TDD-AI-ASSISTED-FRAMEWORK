@@ -1,0 +1,157 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50204 "Suggested GL Account Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryJob: Codeunit "Library - Job";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibrarySales: Codeunit "Library - Sales";
+        LibraryERM: Codeunit "Library - ERM";
+        TemplateTok: Label 'TEMPLATE', Locked = true;
+        Task100Tok: Label 'T100', Locked = true;
+        Task200Tok: Label 'T200', Locked = true;
+        Task300Tok: Label 'T300', Locked = true;
+        Task999Tok: Label 'T999', Locked = true;
+        Account6100Tok: Label '6100', Locked = true;
+        Account6200Tok: Label '6200', Locked = true;
+        Account7200Tok: Label '7200', Locked = true;
+
+    [Test]
+    procedure ProjectAndTaskEntrySuggestsAccount()
+    var
+        Job: Record Job;
+        PurchaseLine: Record "Purchase Line";
+    begin
+        // [SCENARIO] Entering project and task suggests the G/L account of the template task
+        // [GIVEN] template task T100 with account 6100, another project with T100, and an empty G/L line
+        EnsureTemplateTask(Task100Tok, Account6100Tok);
+        CreateJobWithTask(Job, Task100Tok);
+        CreatePurchaseLine(PurchaseLine);
+        // [WHEN] project and task are entered
+        EnterJobAndTask(PurchaseLine, Job."No.", Task100Tok);
+        // [THEN] No. is 6100
+        Assert.AreEqual(Account6100Tok, PurchaseLine."No.", 'No. should be suggested from the template task');
+    end;
+
+    [Test]
+    procedure ProjectAndTaskEntryOverwritesExistingAccount()
+    var
+        Job: Record Job;
+        PurchaseLine: Record "Purchase Line";
+    begin
+        // [SCENARIO] An existing G/L account on the line is replaced by the suggestion
+        // [GIVEN] template task T100 with account 6100 and a line with No. 7200
+        EnsureTemplateTask(Task100Tok, Account6100Tok);
+        EnsureGLAccount(Account7200Tok);
+        CreateJobWithTask(Job, Task100Tok);
+        CreatePurchaseLine(PurchaseLine);
+        PurchaseLine.Validate("No.", Account7200Tok);
+        PurchaseLine.Modify(true);
+        // [WHEN] project and task are entered
+        EnterJobAndTask(PurchaseLine, Job."No.", Task100Tok);
+        // [THEN] No. is 6100
+        Assert.AreEqual(Account6100Tok, PurchaseLine."No.", 'No. should be replaced by the suggestion');
+    end;
+
+    [Test]
+    procedure ChangingTaskSuggestsAccountOfNewTask()
+    var
+        Job: Record Job;
+        PurchaseLine: Record "Purchase Line";
+    begin
+        // [SCENARIO] Changing the task re-suggests the account
+        // [GIVEN] template tasks T100 = 6100 and T200 = 6200, a line entered with T100
+        EnsureTemplateTask(Task100Tok, Account6100Tok);
+        EnsureTemplateTask(Task200Tok, Account6200Tok);
+        CreateJobWithTask(Job, Task100Tok);
+        AddTask(Job, Task200Tok);
+        CreatePurchaseLine(PurchaseLine);
+        EnterJobAndTask(PurchaseLine, Job."No.", Task100Tok);
+        Assert.AreEqual(Account6100Tok, PurchaseLine."No.", 'No. should be 6100 after the first task');
+        // [WHEN] the task is changed to T200
+        PurchaseLine.Validate("Job Task No.", Task200Tok);
+        // [THEN] No. is 6200
+        Assert.AreEqual(Account6200Tok, PurchaseLine."No.", 'No. should follow the new task');
+    end;
+
+    local procedure EnsureTemplateTask(TaskNo: Code[20]; AccountNo: Code[20])
+    var
+        Job: Record Job;
+        JobTask: Record "Job Task";
+        Customer: Record Customer;
+    begin
+        if not Job.Get(TemplateTok) then begin
+            Job.Init();
+            Job."No." := TemplateTok;
+            Job.Insert(true);
+        end;
+        if Job."Bill-to Customer No." = '' then begin
+            LibrarySales.CreateCustomer(Customer);
+            Job.Validate("Bill-to Customer No.", Customer."No.");
+            Job.Modify(true);
+        end;
+        if AccountNo <> '' then
+            EnsureGLAccount(AccountNo);
+        if not JobTask.Get(TemplateTok, TaskNo) then begin
+            JobTask.Init();
+            JobTask."Job No." := TemplateTok;
+            JobTask."Job Task No." := TaskNo;
+            JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+            JobTask.Insert(true);
+        end;
+        JobTask."Suggested G/L Account No." := AccountNo;
+        JobTask.Modify(true);
+    end;
+
+    local procedure CreateJobWithTask(var Job: Record Job; TaskNo: Code[20])
+    begin
+        LibraryJob.CreateJob(Job);
+        AddTask(Job, TaskNo);
+    end;
+
+    local procedure AddTask(Job: Record Job; TaskNo: Code[20])
+    var
+        JobTask: Record "Job Task";
+    begin
+        JobTask.Init();
+        JobTask."Job No." := Job."No.";
+        JobTask."Job Task No." := TaskNo;
+        JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+        JobTask.Insert(true);
+    end;
+
+    local procedure CreatePurchaseLine(var PurchaseLine: Record "Purchase Line")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        Vendor: Record Vendor;
+    begin
+        LibraryPurchase.CreateVendor(Vendor);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Invoice, Vendor."No.");
+        PurchaseLine.Init();
+        PurchaseLine.Validate("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.Validate("Document No.", PurchaseHeader."No.");
+        PurchaseLine.Validate("Line No.", 10000);
+        PurchaseLine.Validate(Type, PurchaseLine.Type::"G/L Account");
+        PurchaseLine.Insert(true);
+    end;
+
+    local procedure EnterJobAndTask(var PurchaseLine: Record "Purchase Line"; JobNo: Code[20]; TaskNo: Code[20])
+    begin
+        PurchaseLine.Validate("Job No.", JobNo);
+        PurchaseLine.Validate("Job Task No.", TaskNo);
+    end;
+
+    local procedure EnsureGLAccount(AccountNo: Code[20])
+    var
+        GLAccount: Record "G/L Account";
+    begin
+        if GLAccount.Get(AccountNo) then
+            exit;
+        GLAccount.Get(LibraryERM.CreateGLAccountWithPurchSetup());
+        GLAccount.Rename(AccountNo);
+    end;
+}

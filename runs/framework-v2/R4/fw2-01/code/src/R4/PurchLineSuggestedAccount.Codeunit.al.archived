@@ -1,0 +1,47 @@
+codeunit 50150 "Purch Line Suggested Account"
+{
+    SingleInstance = true;
+
+    var
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+        IsSuggesting: Boolean;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateJobTask: Record "Job Task";
+        JobNo: Code[20];
+        JobTaskNo: Code[20];
+    begin
+        if IsSuggesting then
+            exit;
+        if not IsEligibleLine(Rec) then
+            exit;
+        if not TemplateJobTask.Get(TemplateJobNoTok, Rec."Job Task No.") then
+            exit;
+        if TemplateJobTask."Suggested G/L Account No." = '' then
+            exit;
+
+        JobNo := Rec."Job No.";
+        JobTaskNo := Rec."Job Task No.";
+        IsSuggesting := true;
+        Rec.Validate("No.", TemplateJobTask."Suggested G/L Account No.");
+        IsSuggesting := false;
+        RestoreJobReference(Rec, JobNo, JobTaskNo);
+    end;
+
+    local procedure IsEligibleLine(PurchaseLine: Record "Purchase Line"): Boolean
+    begin
+        if PurchaseLine.Type <> PurchaseLine.Type::"G/L Account" then
+            exit(false);
+        exit((PurchaseLine."Job No." <> '') and (PurchaseLine."Job Task No." <> ''));
+    end;
+
+    local procedure RestoreJobReference(var PurchaseLine: Record "Purchase Line"; JobNo: Code[20]; JobTaskNo: Code[20])
+    begin
+        if PurchaseLine."Job No." <> JobNo then
+            PurchaseLine."Job No." := JobNo;
+        if PurchaseLine."Job Task No." <> JobTaskNo then
+            PurchaseLine."Job Task No." := JobTaskNo;
+    end;
+}

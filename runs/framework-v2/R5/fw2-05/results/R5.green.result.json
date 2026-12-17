@@ -1,0 +1,24 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  8,
+    "passed":  8,
+    "failed":  0,
+    "passedTests":  [
+                        "Ownership Status Date Test:SettingStatusSetsDateToToday",
+                        "Ownership Status Date Test:SettingStatusPersistsDateToday",
+                        "Ownership Status Date Test:ChangingStatusResetsOldDateToToday",
+                        "Ownership Status Date Test:ManualPastDateIsKeptAfterStatusSet",
+                        "Ownership Status Date Test:ClearingDateKeepsItEmptyAndStatusUnchanged",
+                        "Ownership Status Date Test:ClearingStatusSetsDateToToday",
+                        "Ownership Status Date Test:UnknownStatusIsRejected",
+                        "Ownership Status Date Test:ChangingTypeDoesNotTouchStatusDate"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

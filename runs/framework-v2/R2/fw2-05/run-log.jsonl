@@ -1,0 +1,24 @@
+﻿{"ts":"2026-11-21T21:25:05.5421673Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:25:05.6035415Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-21T21:25:47.9947786Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:26:22.1436685Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-21T21:26:22.1741185Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-21T21:26:24.5094662Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-21T21:26:27.2700879Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-21T21:26:27.2857674Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:26:55.6659086Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:27:26.2459905Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-21T21:27:29.0319335Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:27:29.5015800Z","step":"coverage","round":0,"verdict":"86.7%"}
+{"ts":"2026-11-21T21:27:29.5402597Z","step":"refactor-snapshot","round":0,"verdict":"6 files"}
+{"ts":"2026-11-21T21:27:51.8329926Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:28:20.0558744Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-21T21:28:20.1250753Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-21T21:28:20.2404970Z","step":"refactor-diff","round":0,"verdict":"13 changed lines"}
+{"step":"analyse","round":1,"verdict":"DONE","ts":"2026-11-21T21:28:24.7625317Z"}
+{"step":"freeze-stub","round":1,"verdict":"VALID_STUB","ts":"2026-11-21T21:28:24.8185959Z"}
+{"step":"red","round":1,"verdict":"VALID_RED","ts":"2026-11-21T21:28:24.8206191Z"}
+{"step":"green","round":1,"verdict":"ALL_PASS","ts":"2026-11-21T21:28:24.8206191Z"}
+{"step":"verify-tests","round":1,"verdict":"UNCHANGED","ts":"2026-11-21T21:28:24.8226538Z"}
+{"step":"coverage","round":1,"verdict":"86.7%","ts":"2026-11-21T21:28:24.8226538Z"}
+{"step":"refactor","round":1,"verdict":"KEPT","ts":"2026-11-21T21:28:24.8226538Z"}

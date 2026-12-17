@@ -1,0 +1,22 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  6,
+    "passed":  6,
+    "failed":  0,
+    "passedTests":  [
+                        "Ownership Status Date Test:StatusSetOnNewFixedAssetSetsDateToToday",
+                        "Ownership Status Date Test:StatusSetIsPersistedWithDateToday",
+                        "Ownership Status Date Test:StatusChangeFromPastDateResetsDateToToday",
+                        "Ownership Status Date Test:ManualPastDateOverrideIsKept",
+                        "Ownership Status Date Test:ClearingStatusDateKeepsItEmptyAndStatusUnchanged",
+                        "Ownership Status Date Test:ChangingOwnershipTypeLeavesStatusDateUnchanged"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

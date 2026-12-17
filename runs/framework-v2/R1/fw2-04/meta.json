@@ -1,0 +1,10 @@
+﻿{
+    "requirement":  "R1",
+    "runId":  "fw2-04",
+    "condition":  "framework-v2",
+    "sessionId":  "ee27467d-9e0d-4663-9539-76a8f313e529",
+    "start":  "2026-11-21T20:51:44.1628925Z",
+    "end":  "2026-11-21T20:58:10.0935982Z",
+    "seconds":  386,
+    "model":  "claude-sonnet-5-5"
+}

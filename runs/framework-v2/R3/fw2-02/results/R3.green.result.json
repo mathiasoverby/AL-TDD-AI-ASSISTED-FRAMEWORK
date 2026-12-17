@@ -1,0 +1,33 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  17,
+    "passed":  17,
+    "failed":  0,
+    "passedTests":  [
+                        "Qualification Style Test:DateMidPeriodGivesStandard",
+                        "Qualification Style Test:OpenEndedLaterDateGivesStandard",
+                        "Qualification Style Test:DateEqualsFromDateGivesStandard",
+                        "Qualification Style Test:DateEqualsToDateGivesStandard",
+                        "Qualification Style Test:OpenEndedDateEqualsFromDateGivesStandard",
+                        "Qualification Style Test:DayAfterToDateGivesAttention",
+                        "Qualification Style Test:DayBeforeFromDateGivesAttention",
+                        "Qualification Style Test:OpenEndedDayBeforeFromDateGivesAttention",
+                        "Qualification Style Test:NoRecordsGivesUnfavorable",
+                        "Qualification Style Test:OtherCodeOnlyGivesUnfavorable",
+                        "Qualification Style Test:OtherEmployeeRecordIsIgnored",
+                        "Qualification Style Test:TwoPeriodsDateInFirstGivesStandard",
+                        "Qualification Style Test:TwoPeriodsDateInSecondGivesStandard",
+                        "Qualification Style Test:TwoPeriodsDateInGapGivesAttention",
+                        "Qualification Style Test:TwoPeriodsDateOutsideGivesAttention",
+                        "Qualification Style Test:ExpiredAndOpenEndedValidGivesStandard",
+                        "Qualification Style Test:OtherEmployeeValidDoesNotMaskExpiredRecord"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

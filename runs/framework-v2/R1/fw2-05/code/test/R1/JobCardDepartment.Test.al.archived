@@ -1,0 +1,276 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50201 "Job Card Department Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryDimension: Codeunit "Library - Dimension";
+        LibraryJob: Codeunit "Library - Job";
+        DeptDimCode: Code[20];
+
+    [Test]
+    procedure SetDepartmentOnJobWithoutDepartmentCreatesDefaultDimension()
+    var
+        Job: Record Job;
+    begin
+        // [SCENARIO] AC1 Setting Department creates the default dimension
+        Initialize();
+        // [GIVEN] a job without department
+        LibraryJob.CreateJob(Job);
+        // [WHEN] Department is set to SALES on the card
+        SetDepartmentOnCard(Job, 'SALES');
+        // [THEN] exactly one Department default dimension with value SALES
+        Assert.AreEqual(1, DeptCount(Job."No."), 'Default dimension count');
+        Assert.AreEqual('SALES', DeptValue(Job."No."), 'Default dimension value');
+    end;
+
+    [Test]
+    procedure ChangeDepartmentReplacesValue()
+    var
+        Job: Record Job;
+    begin
+        // [SCENARIO] AC2 Changing Department keeps exactly one default dimension with new value
+        Initialize();
+        // [GIVEN] a job with Department SALES
+        LibraryJob.CreateJob(Job);
+        CreateDeptDefaultDim(Job."No.", 'SALES');
+        // [WHEN] Department is changed to ADM
+        SetDepartmentOnCard(Job, 'ADM');
+        // [THEN] exactly one Department default dimension, value ADM
+        Assert.AreEqual(1, DeptCount(Job."No."), 'Default dimension count');
+        Assert.AreEqual('ADM', DeptValue(Job."No."), 'Default dimension value');
+    end;
+
+    [Test]
+    procedure ClearDepartmentRemovesDefaultDimension()
+    var
+        Job: Record Job;
+    begin
+        // [SCENARIO] AC3 Clearing Department removes the default dimension
+        Initialize();
+        // [GIVEN] a job with Department SALES
+        LibraryJob.CreateJob(Job);
+        CreateDeptDefaultDim(Job."No.", 'SALES');
+        // [WHEN] Department is cleared
+        SetDepartmentOnCard(Job, '');
+        // [THEN] no Department default dimension
+        Assert.AreEqual(0, DeptCount(Job."No."), 'Default dimension count');
+    end;
+
+    [Test]
+    procedure CardShowsExistingDepartment()
+    var
+        Job: Record Job;
+        JobCard: TestPage "Job Card";
+    begin
+        // [SCENARIO] AC4 Card shows the department from the default dimension
+        Initialize();
+        // [GIVEN] a job with Department SALES
+        LibraryJob.CreateJob(Job);
+        CreateDeptDefaultDim(Job."No.", 'SALES');
+        // [WHEN] the card is opened
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        // [THEN] Department shows SALES
+        Assert.AreEqual('SALES', Format(JobCard.Department.Value), 'Department on card');
+        JobCard.Close();
+    end;
+
+    [Test]
+    procedure ChangeAndClearDepartmentLeaveOtherDimensionsUntouched()
+    var
+        Job: Record Job;
+        OtherDim: Record Dimension;
+        OtherVal: Record "Dimension Value";
+        DefaultDim: Record "Default Dimension";
+    begin
+        // [SCENARIO] Other default dimensions are not affected
+        Initialize();
+        // [GIVEN] a job with Department SALES and another default dimension
+        LibraryJob.CreateJob(Job);
+        CreateDeptDefaultDim(Job."No.", 'SALES');
+        LibraryDimension.CreateDimension(OtherDim);
+        LibraryDimension.CreateDimensionValue(OtherVal, OtherDim.Code);
+        LibraryDimension.CreateDefaultDimension(DefaultDim, Database::Job, Job."No.", OtherDim.Code, OtherVal.Code);
+        // [WHEN] Department is changed to ADM and then cleared
+        SetDepartmentOnCard(Job, 'ADM');
+        Assert.AreEqual('ADM', DeptValue(Job."No."), 'Department changed');
+        SetDepartmentOnCard(Job, '');
+        // [THEN] the other default dimension is unchanged and department is gone
+        Assert.AreEqual(0, DeptCount(Job."No."), 'Department cleared');
+        DefaultDim.Reset();
+        DefaultDim.SetRange("Table ID", Database::Job);
+        DefaultDim.SetRange("No.", Job."No.");
+        DefaultDim.SetRange("Dimension Code", OtherDim.Code);
+        Assert.AreEqual(1, DefaultDim.Count(), 'Other dimension count');
+        DefaultDim.FindFirst();
+        Assert.AreEqual(OtherVal.Code, DefaultDim."Dimension Value Code", 'Other dimension value');
+    end;
+
+    [Test]
+    procedure ClearDepartmentWhenNoneThenSetWorks()
+    var
+        Job: Record Job;
+    begin
+        // [SCENARIO] Clearing an empty department raises no error and later set still works
+        Initialize();
+        // [GIVEN] a job without department
+        LibraryJob.CreateJob(Job);
+        // [WHEN] Department is cleared, then set to SALES
+        SetDepartmentOnCard(Job, '');
+        Assert.AreEqual(0, DeptCount(Job."No."), 'No department after clear');
+        SetDepartmentOnCard(Job, 'SALES');
+        // [THEN] exactly one Department default dimension SALES
+        Assert.AreEqual(1, DeptCount(Job."No."), 'Default dimension count');
+        Assert.AreEqual('SALES', DeptValue(Job."No."), 'Default dimension value');
+    end;
+
+    [Test]
+    procedure SetSameDepartmentKeepsSingleDefaultDimension()
+    var
+        Job: Record Job;
+    begin
+        // [SCENARIO] Setting the same value again leaves exactly one record
+        Initialize();
+        // [GIVEN] a job without department that gets SALES, then SALES again
+        LibraryJob.CreateJob(Job);
+        SetDepartmentOnCard(Job, 'SALES');
+        SetDepartmentOnCard(Job, 'SALES');
+        // [THEN] exactly one default dimension with SALES
+        Assert.AreEqual(1, DeptCount(Job."No."), 'Default dimension count');
+        Assert.AreEqual('SALES', DeptValue(Job."No."), 'Default dimension value');
+    end;
+
+    [Test]
+    procedure SetDepartmentOnOneJobDoesNotAffectAnother()
+    var
+        JobA: Record Job;
+        JobB: Record Job;
+    begin
+        // [SCENARIO] Department changes are scoped to the job
+        Initialize();
+        // [GIVEN] job A with SALES and job B without department
+        LibraryJob.CreateJob(JobA);
+        CreateDeptDefaultDim(JobA."No.", 'SALES');
+        LibraryJob.CreateJob(JobB);
+        // [WHEN] Department ADM is set on B
+        SetDepartmentOnCard(JobB, 'ADM');
+        // [THEN] B has ADM, A still has SALES
+        Assert.AreEqual('ADM', DeptValue(JobB."No."), 'Job B value');
+        Assert.AreEqual(1, DeptCount(JobA."No."), 'Job A count');
+        Assert.AreEqual('SALES', DeptValue(JobA."No."), 'Job A value');
+    end;
+
+    [Test]
+    procedure CardShowsEmptyDepartmentOnlyForJobWithoutOne()
+    var
+        JobA: Record Job;
+        JobB: Record Job;
+        JobCard: TestPage "Job Card";
+    begin
+        // [SCENARIO] Department is empty for a job without department dimension, filled for another
+        Initialize();
+        // [GIVEN] job A with SALES and job B without
+        LibraryJob.CreateJob(JobA);
+        CreateDeptDefaultDim(JobA."No.", 'SALES');
+        LibraryJob.CreateJob(JobB);
+        // [WHEN] the card is opened on each
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(JobB);
+        // [THEN] B shows empty, A shows SALES
+        Assert.AreEqual('', Format(JobCard.Department.Value), 'Job B department');
+        JobCard.GoToRecord(JobA);
+        Assert.AreEqual('SALES', Format(JobCard.Department.Value), 'Job A department');
+        JobCard.Close();
+    end;
+
+    [Test]
+    procedure DepartmentSurvivesCloseAndReopenOfCard()
+    var
+        Job: Record Job;
+        JobCard: TestPage "Job Card";
+    begin
+        // [SCENARIO] Department set on the card is shown after reopening
+        Initialize();
+        // [GIVEN] a job without department, Department set to SALES and card closed
+        LibraryJob.CreateJob(Job);
+        SetDepartmentOnCard(Job, 'SALES');
+        // [WHEN] the card is reopened
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        // [THEN] Department shows SALES
+        Assert.AreEqual('SALES', Format(JobCard.Department.Value), 'Department after reopen');
+        JobCard.Close();
+    end;
+
+    local procedure Initialize()
+    var
+        GLSetup: Record "General Ledger Setup";
+        Dimension: Record Dimension;
+    begin
+        GLSetup.Get();
+        if GLSetup."Global Dimension 1 Code" = '' then begin
+            LibraryDimension.CreateDimension(Dimension);
+            GLSetup."Global Dimension 1 Code" := Dimension.Code;
+            GLSetup.Modify();
+        end;
+        DeptDimCode := GLSetup."Global Dimension 1 Code";
+        EnsureDimensionValue('SALES');
+        EnsureDimensionValue('ADM');
+    end;
+
+    local procedure EnsureDimensionValue(ValueCode: Code[20])
+    var
+        DimensionValue: Record "Dimension Value";
+    begin
+        if DimensionValue.Get(DeptDimCode, ValueCode) then
+            exit;
+        DimensionValue.Init();
+        DimensionValue."Dimension Code" := DeptDimCode;
+        DimensionValue.Code := ValueCode;
+        DimensionValue.Name := ValueCode;
+        DimensionValue.Insert();
+    end;
+
+    local procedure CreateDeptDefaultDim(JobNo: Code[20]; ValueCode: Code[20])
+    var
+        DefaultDim: Record "Default Dimension";
+    begin
+        LibraryDimension.CreateDefaultDimension(DefaultDim, Database::Job, JobNo, DeptDimCode, ValueCode);
+    end;
+
+    local procedure SetDepartmentOnCard(Job: Record Job; NewValue: Code[20])
+    var
+        JobCard: TestPage "Job Card";
+    begin
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        JobCard.Department.SetValue(NewValue);
+        JobCard.Close();
+    end;
+
+    local procedure DeptCount(JobNo: Code[20]): Integer
+    var
+        DefaultDim: Record "Default Dimension";
+    begin
+        DefaultDim.SetRange("Table ID", Database::Job);
+        DefaultDim.SetRange("No.", JobNo);
+        DefaultDim.SetRange("Dimension Code", DeptDimCode);
+        exit(DefaultDim.Count());
+    end;
+
+    local procedure DeptValue(JobNo: Code[20]): Code[20]
+    var
+        DefaultDim: Record "Default Dimension";
+    begin
+        DefaultDim.SetRange("Table ID", Database::Job);
+        DefaultDim.SetRange("No.", JobNo);
+        DefaultDim.SetRange("Dimension Code", DeptDimCode);
+        if DefaultDim.FindFirst() then
+            exit(DefaultDim."Dimension Value Code");
+        exit('');
+    end;
+}

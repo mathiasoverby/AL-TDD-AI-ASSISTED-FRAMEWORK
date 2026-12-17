@@ -1,0 +1,31 @@
+using Microsoft.Projects.Project.Job;
+using Microsoft.Purchases.Document;
+
+codeunit 50150 "Job Task Suggested Account"
+{
+    SingleInstance = true;
+
+    var
+        TemplateJobNoTxt: Label 'TEMPLATE', Locked = true;
+        IsSuggesting: Boolean;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    var
+        TemplateTask: Record "Job Task";
+    begin
+        if IsSuggesting then
+            exit;
+        if Rec.Type <> Rec.Type::"G/L Account" then
+            exit;
+        if (Rec."Job No." = '') or (Rec."Job Task No." = '') then
+            exit;
+        if not TemplateTask.Get(TemplateJobNoTxt, Rec."Job Task No.") then
+            exit;
+        if TemplateTask."Suggested G/L Account No." = '' then
+            exit;
+        IsSuggesting := true;
+        Rec.Validate("No.", TemplateTask."Suggested G/L Account No.");
+        IsSuggesting := false;
+    end;
+}

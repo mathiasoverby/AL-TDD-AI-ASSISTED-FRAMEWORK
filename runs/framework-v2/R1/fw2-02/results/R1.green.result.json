@@ -1,0 +1,23 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  7,
+    "passed":  7,
+    "failed":  0,
+    "passedTests":  [
+                        "Job Card Department Test:SetDepartmentCreatesDefaultDimension",
+                        "Job Card Department Test:ChangeDepartmentReplacesValue",
+                        "Job Card Department Test:ClearDepartmentRemovesDefaultDimension",
+                        "Job Card Department Test:CardShowsExistingDepartment",
+                        "Job Card Department Test:ClearDepartmentDoesNotAffectOtherProject",
+                        "Job Card Department Test:ChangeDepartmentKeepsOtherDimensions",
+                        "Job Card Department Test:DepartmentSetOnCardShowsAfterReopen"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,24 @@
+{"step":"start","round":0,"verdict":"ok","ts":"2026-11-10T21:41:25.2611733Z"}
+{"step":"analyse","round":1,"verdict":"done","ts":"2026-11-10T21:41:56.4281872Z"}
+{"ts":"2026-11-10T21:42:00.0104941Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:42:00.0764978Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-10T21:42:56.4635263Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:43:24.8562918Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:43:24.8854054Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T21:43:28.5863795Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T21:43:31.3352225Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"step":"red","round":1,"verdict":"PASSED_UNEXPECTEDLY","ts":"2026-11-10T21:44:04.4554919Z"}
+{"ts":"2026-11-10T21:44:08.2995607Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:44:33.7443478Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:44:33.7616788Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"step":"red","round":2,"verdict":"\"verdict\":  \"VALID_RED\",","ts":"2026-11-10T21:44:33.7767861Z"}
+{"step":"red","round":2,"verdict":"VALID_RED","ts":"2026-11-10T21:44:36.1500448Z"}
+{"ts":"2026-11-10T21:44:36.4124125Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-10T21:44:36.4388377Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:45:06.1934547Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:45:30.7217932Z","step":"run-tests.green","round":0,"verdict":"FAILURES"}
+{"step":"green","round":1,"verdict":"FAIL 8/9","ts":"2026-11-10T21:45:41.4861422Z"}
+{"ts":"2026-11-10T21:45:45.8867668Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:46:09.9233957Z","step":"run-tests.green","round":0,"verdict":"FAILURES"}
+{"step":"green","round":2,"verdict":"FAIL 8/9 (test defect, stopped)","ts":"2026-11-10T21:46:20.7165057Z"}
+{"ts":"2026-11-10T21:46:20.9001478Z","step":"verify-frozen","round":0,"verdict":"OK"}

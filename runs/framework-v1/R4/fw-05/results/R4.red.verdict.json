@@ -1,0 +1,29 @@
+﻿{
+    "requirement":  "R4",
+    "verdict":  "VALID_RED",
+    "expected":  "(Assert\\.\\w+ failed|An error was expected inside an ASSERTERROR statement)",
+    "failures":  [
+                     {
+                         "name":  "R4 Suggested Account Tests:SuggestedAccountIsSetOnProjectAndTaskEntry",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1GU00000000000000000\u003e (Text). Actual:\u003c\u003e (Text). No. should be the suggested G/L account..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Suggested Account Tests\"(CodeUnit 50204).SuggestedAccountIsSetOnProjectAndTaskEntry line 17 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R4 Suggested Account Tests:SuggestedAccountOverwritesExistingAccount",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1GU00000000000000000\u003e (Text). Actual:\u003c1GU00000001000000000\u003e (Text). No. should be replaced by the suggested G/L account..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Suggested Account Tests\"(CodeUnit 50204).SuggestedAccountOverwritesExistingAccount line 19 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R4 Suggested Account Tests:SuggestedAccountIsSetWhenTaskIsValidatedAfterProject",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1GU00000000000000000\u003e (Text). Actual:\u003c\u003e (Text). No. should be the suggested G/L account after both fields are entered..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Suggested Account Tests\"(CodeUnit 50204).SuggestedAccountIsSetWhenTaskIsValidatedAfterProject line 18 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R4 Suggested Account Tests:SuggestedAccountDependsOnTask",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1GU00000001000000000\u003e (Text). Actual:\u003c\u003e (Text). No. should be the account suggested for T200..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Suggested Account Tests\"(CodeUnit 50204).SuggestedAccountDependsOnTask line 21 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "unexpectedPasses":  [
+
+                         ],
+    "compileErrors":  [
+
+                      ]
+}

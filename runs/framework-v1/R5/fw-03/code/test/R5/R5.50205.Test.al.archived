@@ -1,0 +1,131 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50205 "R5 Ownership Status Date Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+
+    [Test]
+    procedure SettingStatusSetsDateToToday()
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        // [SCENARIO] Setting the status on a fresh fixed asset sets the date to today
+        // [GIVEN] a fixed asset with empty status and date
+        CreateStatuses();
+        CreateFixedAsset(FixedAsset, 'R5-T1');
+
+        // [WHEN] status is set to OWNED
+        FixedAsset.Validate("Ownership Status Code", 'OWNED');
+
+        // [THEN] date is today
+        Assert.AreEqual(Today, FixedAsset."Ownership Status Date", 'Ownership Status Date should be today');
+    end;
+
+    [Test]
+    procedure ChangingStatusResetsPastDateToToday()
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        // [SCENARIO] Changing the status from OWNED to LEASED sets the date to today
+        // [GIVEN] a fixed asset with status OWNED and a date in the past
+        CreateStatuses();
+        CreateFixedAsset(FixedAsset, 'R5-T2');
+        FixedAsset."Ownership Status Code" := 'OWNED';
+        FixedAsset."Ownership Status Date" := Today - 30;
+
+        // [WHEN] status is changed to LEASED
+        FixedAsset.Validate("Ownership Status Code", 'LEASED');
+
+        // [THEN] date is today and status is LEASED
+        Assert.AreEqual(Today, FixedAsset."Ownership Status Date", 'Ownership Status Date should be today');
+        Assert.AreEqual('LEASED', FixedAsset."Ownership Status Code", 'Status should be LEASED');
+    end;
+
+    [Test]
+    procedure ManualPastDateIsKeptAfterStatusSet()
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        // [SCENARIO] A past date entered manually after the status was set is kept
+        // [GIVEN] a status that was just set (date is today)
+        CreateStatuses();
+        CreateFixedAsset(FixedAsset, 'R5-T3');
+        FixedAsset.Validate("Ownership Status Code", 'OWNED');
+        Assert.AreEqual(Today, FixedAsset."Ownership Status Date", 'Precondition: date should be today after setting status');
+
+        // [WHEN] the date is set to a past date
+        FixedAsset.Validate("Ownership Status Date", Today - 10);
+
+        // [THEN] the date is kept and the status is unchanged
+        Assert.AreEqual(Today - 10, FixedAsset."Ownership Status Date", 'Manual date should be kept');
+        Assert.AreEqual('OWNED', FixedAsset."Ownership Status Code", 'Status should be unchanged');
+    end;
+
+    [Test]
+    procedure ClearingDateKeepsItEmptyAndStatusUnchanged()
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        // [SCENARIO] Clearing the date leaves it empty and the status unchanged
+        // [GIVEN] a fixed asset with status OWNED and a date
+        CreateStatuses();
+        CreateFixedAsset(FixedAsset, 'R5-T4');
+        FixedAsset.Validate("Ownership Status Code", 'OWNED');
+        Assert.AreEqual(Today, FixedAsset."Ownership Status Date", 'Precondition: date should be today after setting status');
+
+        // [WHEN] the date is cleared
+        FixedAsset.Validate("Ownership Status Date", 0D);
+
+        // [THEN] date stays empty and status unchanged
+        Assert.AreEqual(0D, FixedAsset."Ownership Status Date", 'Date should stay empty');
+        Assert.AreEqual('OWNED', FixedAsset."Ownership Status Code", 'Status should be unchanged');
+    end;
+
+    [Test]
+    procedure StatusChangeOverwritesManualDate()
+    var
+        FixedAsset: Record "Fixed Asset";
+    begin
+        // [SCENARIO] A status change after a manual date override sets the date to today
+        // [GIVEN] a status OWNED with the date manually overridden to the past
+        CreateStatuses();
+        CreateFixedAsset(FixedAsset, 'R5-T5');
+        FixedAsset.Validate("Ownership Status Code", 'OWNED');
+        FixedAsset.Validate("Ownership Status Date", Today - 10);
+
+        // [WHEN] the status changes to LEASED
+        FixedAsset.Validate("Ownership Status Code", 'LEASED');
+
+        // [THEN] date is today
+        Assert.AreEqual(Today, FixedAsset."Ownership Status Date", 'Status change should overwrite the manual date');
+    end;
+
+    local procedure CreateStatuses()
+    begin
+        CreateStatus('OWNED');
+        CreateStatus('LEASED');
+    end;
+
+    local procedure CreateStatus(StatusCode: Code[10])
+    var
+        OwnershipStatus: Record "Ownership Status";
+    begin
+        if OwnershipStatus.Get(StatusCode) then
+            exit;
+        OwnershipStatus.Init();
+        OwnershipStatus.Code := StatusCode;
+        OwnershipStatus.Description := StatusCode;
+        OwnershipStatus.Insert();
+    end;
+
+    local procedure CreateFixedAsset(var FixedAsset: Record "Fixed Asset"; FANo: Code[20])
+    begin
+        FixedAsset.Init();
+        FixedAsset."No." := FANo;
+        FixedAsset.Insert(false);
+    end;
+}

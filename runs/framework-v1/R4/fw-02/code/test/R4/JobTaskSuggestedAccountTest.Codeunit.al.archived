@@ -1,0 +1,157 @@
+codeunit 50204 "Job Task Sugg. Account Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryJob: Codeunit "Library - Job";
+        LibraryERM: Codeunit "Library - ERM";
+        LibraryPurchase: Codeunit "Library - Purchase";
+
+    [Test]
+    procedure SuggestedAccountIsSetOnEmptyLine()
+    var
+        PurchaseLine: Record "Purchase Line";
+        Job: Record Job;
+        SuggestedAcc: Code[20];
+    begin
+        // [SCENARIO] Project and task entry suggests the G/L account of the template task
+        // [GIVEN] TEMPLATE task T100 with suggested account, line of type G/L Account with empty No.
+        EnsureNoTemplate();
+        SuggestedAcc := LibraryERM.CreateGLAccountWithPurchSetup();
+        CreateTemplateTask('T100', SuggestedAcc);
+        CreateJobWithTask(Job, 'T100');
+        CreateLine(PurchaseLine, PurchaseLine.Type::"G/L Account", '');
+        // [WHEN] Job No. and Job Task No. are validated
+        EnterJobAndTask(PurchaseLine, Job."No.", 'T100');
+        // [THEN] No. is the suggested account
+        Assert.AreEqual(SuggestedAcc, PurchaseLine."No.", 'No. should be the suggested G/L account');
+    end;
+
+    [Test]
+    procedure SuggestedAccountOverwritesExistingNo()
+    var
+        PurchaseLine: Record "Purchase Line";
+        Job: Record Job;
+        SuggestedAcc: Code[20];
+        OtherAcc: Code[20];
+    begin
+        // [SCENARIO] An existing No. is replaced by the suggested account
+        EnsureNoTemplate();
+        SuggestedAcc := LibraryERM.CreateGLAccountWithPurchSetup();
+        OtherAcc := LibraryERM.CreateGLAccountWithPurchSetup();
+        CreateTemplateTask('T100', SuggestedAcc);
+        CreateJobWithTask(Job, 'T100');
+        CreateLine(PurchaseLine, PurchaseLine.Type::"G/L Account", OtherAcc);
+        // [WHEN]
+        EnterJobAndTask(PurchaseLine, Job."No.", 'T100');
+        // [THEN]
+        Assert.AreEqual(SuggestedAcc, PurchaseLine."No.", 'No. should be overwritten by the suggested account');
+    end;
+
+    [Test]
+    procedure SuggestionTriggeredByJobTaskNoWhenJobNoAlreadySet()
+    var
+        PurchaseLine: Record "Purchase Line";
+        Job: Record Job;
+        SuggestedAcc: Code[20];
+    begin
+        // [SCENARIO] Entering the task after the project triggers the suggestion
+        EnsureNoTemplate();
+        SuggestedAcc := LibraryERM.CreateGLAccountWithPurchSetup();
+        CreateTemplateTask('T100', SuggestedAcc);
+        CreateJobWithTask(Job, 'T100');
+        CreateLine(PurchaseLine, PurchaseLine.Type::"G/L Account", '');
+        // [GIVEN] Job No. already entered
+        PurchaseLine.Validate("Job No.", Job."No.");
+        // [WHEN] Job Task No. is validated afterwards
+        PurchaseLine.Validate("Job Task No.", 'T100');
+        // [THEN]
+        Assert.AreEqual(SuggestedAcc, PurchaseLine."No.", 'No. should be the suggested G/L account');
+    end;
+
+    [Test]
+    procedure SuggestionIsTaskSpecific()
+    var
+        PurchaseLine: Record "Purchase Line";
+        Job: Record Job;
+        Acc1: Code[20];
+        Acc2: Code[20];
+    begin
+        // [SCENARIO] The suggestion comes from the entered task
+        EnsureNoTemplate();
+        Acc1 := LibraryERM.CreateGLAccountWithPurchSetup();
+        Acc2 := LibraryERM.CreateGLAccountWithPurchSetup();
+        CreateTemplateTask('T100', Acc1);
+        CreateTemplateTask('T200', Acc2);
+        CreateJobWithTask(Job, 'T200');
+        CreateLine(PurchaseLine, PurchaseLine.Type::"G/L Account", '');
+        // [WHEN]
+        EnterJobAndTask(PurchaseLine, Job."No.", 'T200');
+        // [THEN]
+        Assert.AreEqual(Acc2, PurchaseLine."No.", 'No. should be the account of task T200');
+    end;
+
+    local procedure EnsureNoTemplate()
+    var
+        Job: Record Job;
+    begin
+        if Job.Get('TEMPLATE') then
+            Job.Delete(true);
+    end;
+
+    local procedure CreateTemplateTask(TaskNo: Code[20]; AccountNo: Code[20])
+    var
+        Job: Record Job;
+        JobTask: Record "Job Task";
+    begin
+        if not Job.Get('TEMPLATE') then begin
+            LibraryJob.CreateJob(Job);
+            Job.Rename('TEMPLATE');
+        end;
+        InsertTask(JobTask, 'TEMPLATE', TaskNo);
+        JobTask."Suggested G/L Account No." := AccountNo;
+        JobTask.Modify();
+    end;
+
+    local procedure CreateJobWithTask(var Job: Record Job; TaskNo: Code[20])
+    var
+        JobTask: Record "Job Task";
+    begin
+        LibraryJob.CreateJob(Job);
+        InsertTask(JobTask, Job."No.", TaskNo);
+    end;
+
+    local procedure InsertTask(var JobTask: Record "Job Task"; JobNo: Code[20]; TaskNo: Code[20])
+    begin
+        JobTask.Init();
+        JobTask."Job No." := JobNo;
+        JobTask."Job Task No." := TaskNo;
+        JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+        JobTask.Insert();
+    end;
+
+    local procedure CreateLine(var PurchaseLine: Record "Purchase Line"; LineType: Enum "Purchase Line Type"; No: Code[20])
+    var
+        PurchaseHeader: Record "Purchase Header";
+        Vendor: Record Vendor;
+    begin
+        LibraryPurchase.CreateVendor(Vendor);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Invoice, Vendor."No.");
+        PurchaseLine.Init();
+        PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+        PurchaseLine."Document No." := PurchaseHeader."No.";
+        PurchaseLine."Line No." := 10000;
+        PurchaseLine.Validate(Type, LineType);
+        PurchaseLine.Insert(true);
+        if No <> '' then
+            PurchaseLine.Validate("No.", No);
+    end;
+
+    local procedure EnterJobAndTask(var PurchaseLine: Record "Purchase Line"; JobNo: Code[20]; TaskNo: Code[20])
+    begin
+        PurchaseLine.Validate("Job No.", JobNo);
+        PurchaseLine.Validate("Job Task No.", TaskNo);
+    end;
+}

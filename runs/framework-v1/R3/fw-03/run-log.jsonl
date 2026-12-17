@@ -1,0 +1,24 @@
+{"step":"start","round":0,"verdict":"started","ts":"2026-11-10T21:14:29.3988321Z"}
+{"step":"analyse","round":1,"verdict":"done","ts":"2026-11-10T21:14:50.1395825Z"}
+{"ts":"2026-11-10T21:14:53.6875203Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:14:53.7283661Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-10T21:15:30.0205578Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:16:05.5907746Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:16:05.6324216Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-10T21:16:07.5437551Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"step":"stub","round":0,"verdict":"VALID_STUB","ts":"2026-11-10T21:16:10.6446533Z"}
+{"step":"red","round":1,"verdict":"VALID_RED","ts":"2026-11-10T21:16:10.6930157Z"}
+{"ts":"2026-11-10T21:16:10.8639076Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-10T21:16:10.8841741Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:16:25.3229727Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:17:00.2577354Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"step":"green","round":1,"verdict":"ALL_PASS","ts":"2026-11-10T21:17:03.0657889Z"}
+{"ts":"2026-11-10T21:17:03.2632067Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:17:03.6641224Z","step":"coverage","round":0,"verdict":"100%"}
+{"step":"coverage","round":0,"verdict":"measured","ts":"2026-11-10T21:17:03.6641224Z"}
+{"ts":"2026-11-10T21:17:03.6969726Z","step":"refactor-snapshot","round":0,"verdict":"1 files"}
+{"ts":"2026-11-10T21:17:21.0174960Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:17:51.6126142Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T21:17:51.6752420Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"step":"refactor","round":1,"verdict":"KEPT","ts":"2026-11-10T21:17:53.9938934Z"}
+{"ts":"2026-11-10T21:17:54.2179181Z","step":"refactor-diff","round":0,"verdict":"20 changed lines"}

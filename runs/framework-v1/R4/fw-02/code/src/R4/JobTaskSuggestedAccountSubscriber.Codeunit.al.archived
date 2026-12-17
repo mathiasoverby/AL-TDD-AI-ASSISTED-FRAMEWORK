@@ -1,0 +1,41 @@
+codeunit 50150 "Job Task Sugg. Account Subs."
+{
+    SingleInstance = true;
+
+    var
+        IsSuggesting: Boolean;
+        TemplateJobNoLbl: Label 'TEMPLATE', Locked = true;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        SuggestedAccountNo: Code[20];
+    begin
+        if IsSuggesting then
+            exit;
+        if not IsJobGLAccountLine(Rec) then
+            exit;
+        SuggestedAccountNo := GetTemplateSuggestedAccountNo(Rec."Job Task No.");
+        if (SuggestedAccountNo = '') or (Rec."No." = SuggestedAccountNo) then
+            exit;
+
+        IsSuggesting := true;
+        Rec.Validate("No.", SuggestedAccountNo);
+        IsSuggesting := false;
+    end;
+
+    local procedure IsJobGLAccountLine(PurchaseLine: Record "Purchase Line"): Boolean
+    begin
+        exit((PurchaseLine.Type = PurchaseLine.Type::"G/L Account") and
+             (PurchaseLine."Job No." <> '') and
+             (PurchaseLine."Job Task No." <> ''));
+    end;
+
+    local procedure GetTemplateSuggestedAccountNo(JobTaskNo: Code[20]): Code[20]
+    var
+        TemplateTask: Record "Job Task";
+    begin
+        if TemplateTask.Get(TemplateJobNoLbl, JobTaskNo) then
+            exit(TemplateTask."Suggested G/L Account No.");
+    end;
+}

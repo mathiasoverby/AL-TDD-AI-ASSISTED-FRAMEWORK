@@ -1,0 +1,28 @@
+﻿{
+    "requirement":  "R5",
+    "objects":  [
+                    "50172",
+                    "50170",
+                    "50171"
+                ],
+    "codeLines":  1,
+    "coveredLines":  1,
+    "percent":  100,
+    "perObject":  [
+                      {
+                          "objectId":  "50172",
+                          "codeLines":  1,
+                          "coveredLines":  1
+                      },
+                      {
+                          "objectId":  "50170",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      },
+                      {
+                          "objectId":  "50171",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      }
+                  ]
+}

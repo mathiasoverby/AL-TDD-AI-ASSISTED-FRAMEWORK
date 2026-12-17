@@ -1,0 +1,20 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  4,
+    "passed":  4,
+    "failed":  0,
+    "passedTests":  [
+                        "Job Task Sugg. Account Test:SuggestedAccountIsSetOnEmptyLine",
+                        "Job Task Sugg. Account Test:SuggestedAccountOverwritesExistingNo",
+                        "Job Task Sugg. Account Test:SuggestionTriggeredByJobTaskNoWhenJobNoAlreadySet",
+                        "Job Task Sugg. Account Test:SuggestionIsTaskSpecific"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

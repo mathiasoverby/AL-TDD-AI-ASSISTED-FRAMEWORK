@@ -1,0 +1,43 @@
+codeunit 50150 "Suggested Account Subscriber"
+{
+    SingleInstance = true;
+
+    var
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+        IsSuggesting: Boolean;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateJobTask: Record "Job Task";
+        JobNo: Code[20];
+        JobTaskNo: Code[20];
+    begin
+        if not TryGetTemplateJobTask(Rec, TemplateJobTask) then
+            exit;
+
+        JobNo := Rec."Job No.";
+        JobTaskNo := Rec."Job Task No.";
+
+        IsSuggesting := true;
+        Rec.Validate("No.", TemplateJobTask."Suggested G/L Account No.");
+        IsSuggesting := false;
+
+        // Validating "No." must not change the job context of the line.
+        Rec."Job No." := JobNo;
+        Rec."Job Task No." := JobTaskNo;
+    end;
+
+    local procedure TryGetTemplateJobTask(PurchaseLine: Record "Purchase Line"; var TemplateJobTask: Record "Job Task"): Boolean
+    begin
+        if IsSuggesting then
+            exit(false);
+        if (PurchaseLine."Job No." = '') or (PurchaseLine."Job Task No." = '') then
+            exit(false);
+        if PurchaseLine.Type <> PurchaseLine.Type::"G/L Account" then
+            exit(false);
+        if not TemplateJobTask.Get(TemplateJobNoTok, PurchaseLine."Job Task No.") then
+            exit(false);
+        exit(TemplateJobTask."Suggested G/L Account No." <> '');
+    end;
+}

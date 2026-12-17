@@ -1,0 +1,222 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50202 "R2 Vehicle Lookup Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+
+    [Test]
+    procedure ChangingBrandClearsModelAndVariant()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] Changing Brand clears Model and Variant
+        // [GIVEN] vehicle with B1/M1/V1 and another brand B2
+        CreateBrand('B2', 'Brand Two');
+        CreateFullVehicle(Vehicle, 'R2-S3');
+        // [WHEN] Brand is validated to B2
+        Vehicle.Validate("Brand Code", 'B2');
+        // [THEN] Model and Variant are cleared
+        Assert.AreEqual('B2', Vehicle."Brand Code", 'Brand Code');
+        Assert.AreEqual('', Vehicle."Model Code", 'Model Code should be cleared');
+        Assert.AreEqual('', Vehicle."Variant Code", 'Variant Code should be cleared');
+    end;
+
+    [Test]
+    procedure ChangingModelClearsVariantOnly()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] Changing Model clears Variant but keeps Brand
+        // [GIVEN] vehicle with B1/M1/V1 and a second model M3 under B1
+        CreateFullVehicle(Vehicle, 'R2-S4');
+        CreateModel('B1', 'M3');
+        // [WHEN] Model is validated to M3
+        Vehicle.Validate("Model Code", 'M3');
+        // [THEN] Variant is cleared, Brand unchanged
+        Assert.AreEqual('M3', Vehicle."Model Code", 'Model Code');
+        Assert.AreEqual('', Vehicle."Variant Code", 'Variant Code should be cleared');
+        Assert.AreEqual('B1', Vehicle."Brand Code", 'Brand Code should remain');
+    end;
+
+    [Test]
+    procedure BlankingBrandClearsModelAndVariant()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] Blanking Brand clears Model and Variant
+        // [GIVEN] vehicle with B1/M1/V1
+        CreateFullVehicle(Vehicle, 'R2-S6');
+        // [WHEN] Brand is validated to blank
+        Vehicle.Validate("Brand Code", '');
+        // [THEN] Model and Variant are cleared
+        Assert.AreEqual('', Vehicle."Brand Code", 'Brand Code');
+        Assert.AreEqual('', Vehicle."Model Code", 'Model Code should be cleared');
+        Assert.AreEqual('', Vehicle."Variant Code", 'Variant Code should be cleared');
+    end;
+
+    [Test]
+    procedure ModelOfOtherBrandIsRejected()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] A model of another brand is rejected
+        // [GIVEN] model M2 of B2 and a vehicle with Brand B1
+        CreateBrand('B1', 'Brand One');
+        CreateBrand('B2', 'Brand Two');
+        CreateModel('B2', 'M2');
+        Vehicle.Init();
+        Vehicle."No." := 'R2-S8';
+        Vehicle.Validate("Brand Code", 'B1');
+        // [WHEN] validating Model M2
+        asserterror Vehicle.Validate("Model Code", 'M2');
+        // [THEN] the documented error is raised
+        Assert.ExpectedError('Model M2 does not belong to brand B1.');
+    end;
+
+    [Test]
+    procedure VariantOfOtherModelIsRejected()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] A variant of another model is rejected
+        // [GIVEN] vehicle B1/M1 and variant V2 of B1/M-OTHER
+        CreateBrand('B1', 'Brand One');
+        CreateModel('B1', 'M1');
+        CreateModel('B1', 'M-OTHER');
+        CreateVariant('B1', 'M-OTHER', 'V2');
+        Vehicle.Init();
+        Vehicle."No." := 'R2-S11';
+        Vehicle.Validate("Brand Code", 'B1');
+        Vehicle.Validate("Model Code", 'M1');
+        // [WHEN] validating Variant V2
+        asserterror Vehicle.Validate("Variant Code", 'V2');
+        // [THEN] the documented error is raised
+        Assert.ExpectedError('Variant V2 does not belong to model M1.');
+    end;
+
+    [Test]
+    procedure VariantOfSameModelCodeUnderOtherBrandIsRejected()
+    var
+        Vehicle: Record Vehicle;
+    begin
+        CleanData();
+        // [SCENARIO] The variant check includes the brand
+        // [GIVEN] vehicle B1/M1 and variant V2 of B2/M1
+        CreateBrand('B1', 'Brand One');
+        CreateBrand('B2', 'Brand Two');
+        CreateModel('B1', 'M1');
+        CreateModel('B2', 'M1');
+        CreateVariant('B2', 'M1', 'V2');
+        Vehicle.Init();
+        Vehicle."No." := 'R2-S12';
+        Vehicle.Validate("Brand Code", 'B1');
+        Vehicle.Validate("Model Code", 'M1');
+        // [WHEN] validating Variant V2
+        asserterror Vehicle.Validate("Variant Code", 'V2');
+        // [THEN] the documented error is raised
+        Assert.ExpectedError('Variant V2 does not belong to model M1.');
+    end;
+
+    [Test]
+    procedure BrandNameDuplicateInOtherCasingIsRejected()
+    var
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        CleanData();
+        // [SCENARIO] Brand names are unique case-insensitively
+        // [GIVEN] brand VW named Volkswagen
+        CreateBrand('VW', 'Volkswagen');
+        // [WHEN] inserting VW2 named VOLKSWAGEN
+        VehicleBrand.Init();
+        VehicleBrand.Code := 'VW2';
+        VehicleBrand.Name := 'VOLKSWAGEN';
+        asserterror VehicleBrand.Insert(true);
+        // [THEN] the documented error is raised
+        Assert.ExpectedError('Brand VOLKSWAGEN already exists.');
+    end;
+
+    [Test]
+    procedure BrandWithSameNameSameCasingIsRejected()
+    var
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        CleanData();
+        // [SCENARIO] A duplicate name with identical casing is rejected
+        // [GIVEN] brand VW named Volkswagen
+        CreateBrand('VW', 'Volkswagen');
+        // [WHEN] inserting VW2 with the same name
+        VehicleBrand.Init();
+        VehicleBrand.Code := 'VW2';
+        VehicleBrand.Name := 'Volkswagen';
+        asserterror VehicleBrand.Insert(true);
+        // [THEN] the documented error is raised
+        Assert.ExpectedError('Brand Volkswagen already exists.');
+    end;
+
+    local procedure CleanData()
+    var
+        Vehicle: Record Vehicle;
+        VehicleVariant: Record "Vehicle Variant";
+        VehicleModel: Record "Vehicle Model";
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        Vehicle.DeleteAll(false);
+        VehicleVariant.DeleteAll(false);
+        VehicleModel.DeleteAll(false);
+        VehicleBrand.DeleteAll(false);
+    end;
+
+    local procedure CreateBrand(BrandCode: Code[20]; BrandName: Text[50])
+    var
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        VehicleBrand.Init();
+        VehicleBrand.Code := BrandCode;
+        VehicleBrand.Name := BrandName;
+        VehicleBrand.Insert(true);
+    end;
+
+    local procedure CreateModel(BrandCode: Code[20]; ModelCode: Code[20])
+    var
+        VehicleModel: Record "Vehicle Model";
+    begin
+        VehicleModel.Init();
+        VehicleModel."Brand Code" := BrandCode;
+        VehicleModel.Code := ModelCode;
+        VehicleModel.Name := ModelCode;
+        VehicleModel.Insert(true);
+    end;
+
+    local procedure CreateVariant(BrandCode: Code[20]; ModelCode: Code[20]; VariantCode: Code[20])
+    var
+        VehicleVariant: Record "Vehicle Variant";
+    begin
+        VehicleVariant.Init();
+        VehicleVariant."Brand Code" := BrandCode;
+        VehicleVariant."Model Code" := ModelCode;
+        VehicleVariant.Code := VariantCode;
+        VehicleVariant.Name := VariantCode;
+        VehicleVariant.Insert(true);
+    end;
+
+    local procedure CreateFullVehicle(var Vehicle: Record Vehicle; VehicleNo: Code[20])
+    begin
+        CreateBrand('B1', 'Brand One');
+        CreateModel('B1', 'M1');
+        CreateVariant('B1', 'M1', 'V1');
+        Vehicle.Init();
+        Vehicle."No." := VehicleNo;
+        Vehicle.Validate("Brand Code", 'B1');
+        Vehicle.Validate("Model Code", 'M1');
+        Vehicle.Validate("Variant Code", 'V1');
+    end;
+}

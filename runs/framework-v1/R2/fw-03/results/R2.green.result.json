@@ -1,0 +1,36 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  18,
+    "passed":  17,
+    "failed":  1,
+    "passedTests":  [
+                        "Vehicle Lookups Test:BrandModelVariantValidatedInOrderAreStored",
+                        "Vehicle Lookups Test:SameModelCodeUnderTwoBrandsIsNotAConflict",
+                        "Vehicle Lookups Test:ChangingBrandClearsModelAndVariant",
+                        "Vehicle Lookups Test:ChangingModelClearsVariantOnly",
+                        "Vehicle Lookups Test:ChangingVariantKeepsBrandAndModel",
+                        "Vehicle Lookups Test:ClearingBrandClearsModelAndVariant",
+                        "Vehicle Lookups Test:ModelOfOtherBrandIsRejected",
+                        "Vehicle Lookups Test:ModelWithEmptyBrandIsRejected",
+                        "Vehicle Lookups Test:NonExistentModelIsRejected",
+                        "Vehicle Lookups Test:VariantOfOtherModelIsRejected",
+                        "Vehicle Lookups Test:VariantOfOtherBrandIsRejected",
+                        "Vehicle Lookups Test:NonExistentVariantIsRejected",
+                        "Vehicle Lookups Test:VariantWithEmptyModelIsRejected",
+                        "Vehicle Lookups Test:SameVariantCodeUnderTwoModelsIsAccepted",
+                        "Vehicle Lookups Test:BrandNameDuplicateInLowercaseIsRejected",
+                        "Vehicle Lookups Test:BrandWithDistinctNameIsInserted",
+                        "Vehicle Lookups Test:ModifyingBrandWithoutNameChangeIsAccepted"
+                    ],
+    "failures":  [
+                     {
+                         "name":  "Vehicle Lookups Test:BrandNameDuplicateInOtherCasingIsRejected",
+                         "message":  "Assert.RecordCount failed. Expected number of Vehicle Brand entries: 1. Actual: 0.\"Library Assert\"(CodeUnit 130002).RecordCount line 6 - Library Assert by Microsoft version 28.0.46665.49718 \"Vehicle Lookups Test\"(CodeUnit 50202).BrandNameDuplicateInOtherCasingIsRejected line 15 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

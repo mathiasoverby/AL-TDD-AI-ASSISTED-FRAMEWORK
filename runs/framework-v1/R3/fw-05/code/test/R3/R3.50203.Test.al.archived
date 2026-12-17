@@ -1,0 +1,169 @@
+codeunit 50203 "R3 Qualification Style Tests"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        QualificationStyle: Codeunit "Qualification Style";
+
+    [Test]
+    procedure DateInsidePeriodIsStandard()
+    begin
+        // [SCENARIO] Date inside a closed period gives Standard
+        AddQualification('R3E01', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E01', 'QA', DMY2Date(30, 6, 2025)), 'Inside period');
+    end;
+
+    [Test]
+    procedure DateEqualsFromDateIsStandard()
+    begin
+        AddQualification('R3E02', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E02', 'QA', DMY2Date(1, 1, 2025)), 'On From Date');
+    end;
+
+    [Test]
+    procedure DateEqualsToDateIsStandard()
+    begin
+        AddQualification('R3E03', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E03', 'QA', DMY2Date(31, 12, 2025)), 'On To Date');
+    end;
+
+    [Test]
+    procedure DayAfterToDateIsAttention()
+    begin
+        AddQualification('R3E04', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E04', 'QA', DMY2Date(1, 1, 2026)), 'Day after To Date');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateIsAttention()
+    begin
+        AddQualification('R3E05', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E05', 'QA', DMY2Date(31, 12, 2024)), 'Day before From Date');
+    end;
+
+    [Test]
+    procedure OpenEndedFarFutureIsStandard()
+    begin
+        AddQualification('R3E06', 'QA', 1, DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E06', 'QA', DMY2Date(31, 12, 2099)), 'Open-ended far future');
+    end;
+
+    [Test]
+    procedure OpenEndedOnFromDateIsStandard()
+    begin
+        AddQualification('R3E07', 'QA', 1, DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E07', 'QA', DMY2Date(1, 1, 2025)), 'Open-ended on From Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDayBeforeFromDateIsAttention()
+    begin
+        AddQualification('R3E08', 'QA', 1, DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E08', 'QA', DMY2Date(31, 12, 2024)), 'Open-ended day before From Date');
+    end;
+
+    [Test]
+    procedure OneDayPeriodOnTheDayIsStandard()
+    begin
+        AddQualification('R3E09', 'QA', 1, DMY2Date(15, 6, 2025), DMY2Date(15, 6, 2025));
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E09', 'QA', DMY2Date(15, 6, 2025)), 'One-day period');
+    end;
+
+    [Test]
+    procedure OneDayPeriodNeighbourDaysAreAttention()
+    begin
+        AddQualification('R3E10', 'QA', 1, DMY2Date(15, 6, 2025), DMY2Date(15, 6, 2025));
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E10', 'QA', DMY2Date(14, 6, 2025)), 'Day before');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E10', 'QA', DMY2Date(16, 6, 2025)), 'Day after');
+    end;
+
+    [Test]
+    procedure NoRecordsIsUnfavorable()
+    begin
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E11', 'QA', DMY2Date(30, 6, 2025)), 'No records');
+    end;
+
+    [Test]
+    procedure OnlyOtherCodeIsUnfavorable()
+    begin
+        AddQualification('R3E12', 'QB', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E12', 'QA', DMY2Date(30, 6, 2025)), 'Other code only');
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordIsIgnored()
+    begin
+        AddQualification('R3E13A', 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E13B', 'QA', DMY2Date(30, 6, 2025)), 'Other employee');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInFirstIsStandard()
+    begin
+        AddTwoPeriods('R3E14');
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E14', 'QA', DMY2Date(15, 2, 2025)), 'In P1');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInSecondIsStandard()
+    begin
+        AddTwoPeriods('R3E15');
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E15', 'QA', DMY2Date(15, 8, 2025)), 'In P2');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapIsAttention()
+    begin
+        AddTwoPeriods('R3E16');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E16', 'QA', DMY2Date(15, 5, 2025)), 'In gap');
+    end;
+
+    [Test]
+    procedure TwoPeriodsGapEdgesAreAttention()
+    begin
+        AddTwoPeriods('R3E17');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E17', 'QA', DMY2Date(1, 4, 2025)), 'P1 To Date + 1');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E17', 'QA', DMY2Date(30, 6, 2025)), 'P2 From Date - 1');
+    end;
+
+    [Test]
+    procedure TwoPeriodsOutsideBothAreAttention()
+    begin
+        AddTwoPeriods('R3E18');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E18', 'QA', DMY2Date(31, 12, 2024)), 'Before P1');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E18', 'QA', DMY2Date(1, 10, 2025)), 'After P2');
+    end;
+
+    [Test]
+    procedure ExpiredPlusOpenEndedValidOnlyInOpenEndedIsStandard()
+    begin
+        // Open-ended record inserted first (lower line no.), expired one after, so record order does not matter
+        AddQualification('R3E19', 'QA', 1, DMY2Date(1, 1, 2025), 0D);
+        AddQualification('R3E19', 'QA', 2, DMY2Date(1, 1, 2020), DMY2Date(31, 12, 2020));
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E19', 'QA', DMY2Date(30, 6, 2025)), 'Open-ended valid');
+
+        AddQualification('R3E19B', 'QA', 1, DMY2Date(1, 1, 2020), DMY2Date(31, 12, 2020));
+        AddQualification('R3E19B', 'QA', 2, DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E19B', 'QA', DMY2Date(30, 6, 2025)), 'Open-ended valid, reversed order');
+    end;
+
+    local procedure AddTwoPeriods(EmployeeNo: Code[20])
+    begin
+        AddQualification(EmployeeNo, 'QA', 1, DMY2Date(1, 1, 2025), DMY2Date(31, 3, 2025));
+        AddQualification(EmployeeNo, 'QA', 2, DMY2Date(1, 7, 2025), DMY2Date(30, 9, 2025));
+    end;
+
+    local procedure AddQualification(EmployeeNo: Code[20]; QualificationCode: Code[10]; LineNo: Integer; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := LineNo;
+        EmployeeQualification."Qualification Code" := QualificationCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert(false);
+    end;
+}

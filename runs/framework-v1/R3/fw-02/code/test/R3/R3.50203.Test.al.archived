@@ -1,0 +1,184 @@
+using System.TestLibraries.Utilities;
+
+codeunit 50203 "Qualification Style Test"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        NextLineNo: Integer;
+
+    [Test]
+    procedure DateInsideClosedPeriodIsStandard()
+    begin
+        // [SCENARIO] A date inside a closed period gives Standard
+        AddQualification('R3EMP1', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', GetStyle('R3EMP1', 'R3Q1', DMY2Date(30, 6, 2025)), 'Style inside period');
+    end;
+
+    [Test]
+    procedure DateInsideOpenEndedPeriodIsStandard()
+    begin
+        // [SCENARIO] Open-ended record is valid on a far-future date
+        AddQualification('R3EMP2', 'R3Q1', DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Standard', GetStyle('R3EMP2', 'R3Q1', DMY2Date(30, 6, 2030)), 'Style open-ended');
+    end;
+
+    [Test]
+    procedure DateEqualToFromDateIsStandard()
+    begin
+        // [SCENARIO] From Date itself is valid
+        AddQualification('R3EMP3', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', GetStyle('R3EMP3', 'R3Q1', DMY2Date(1, 1, 2025)), 'Style on From Date');
+    end;
+
+    [Test]
+    procedure DateEqualToToDateIsStandard()
+    begin
+        // [SCENARIO] To Date itself is valid
+        AddQualification('R3EMP4', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', GetStyle('R3EMP4', 'R3Q1', DMY2Date(31, 12, 2025)), 'Style on To Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDateEqualToFromDateIsStandard()
+    begin
+        // [SCENARIO] Open-ended record on From Date
+        AddQualification('R3EMP5', 'R3Q1', DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Standard', GetStyle('R3EMP5', 'R3Q1', DMY2Date(1, 1, 2025)), 'Style open-ended on From Date');
+    end;
+
+    [Test]
+    procedure DayAfterToDateIsAttention()
+    begin
+        // [SCENARIO] Day after To Date gives Attention
+        AddQualification('R3EMP6', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Attention', GetStyle('R3EMP6', 'R3Q1', DMY2Date(1, 1, 2026)), 'Style day after To Date');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateIsAttention()
+    begin
+        // [SCENARIO] Day before From Date gives Attention
+        AddQualification('R3EMP7', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Attention', GetStyle('R3EMP7', 'R3Q1', DMY2Date(31, 12, 2024)), 'Style day before From Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDayBeforeFromDateIsAttention()
+    begin
+        // [SCENARIO] Open-ended record, day before From Date
+        AddQualification('R3EMP8', 'R3Q1', DMY2Date(1, 1, 2025), 0D);
+        Assert.AreEqual('Attention', GetStyle('R3EMP8', 'R3Q1', DMY2Date(31, 12, 2024)), 'Style open-ended before From');
+    end;
+
+    [Test]
+    procedure EmployeeWithoutRecordsIsUnfavorable()
+    begin
+        // [SCENARIO] No records at all gives Unfavorable
+        Assert.AreEqual('Unfavorable', GetStyle('R3EMP9', 'R3Q1', DMY2Date(30, 6, 2025)), 'Style without records');
+    end;
+
+    [Test]
+    procedure OnlyOtherQualificationCodeIsUnfavorable()
+    begin
+        // [SCENARIO] Record for another code only gives Unfavorable
+        AddQualification('R3EMP10', 'R3Q2', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Unfavorable', GetStyle('R3EMP10', 'R3Q1', DMY2Date(30, 6, 2025)), 'Style other code only');
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordDoesNotCountIsUnfavorable()
+    begin
+        // [SCENARIO] Another employee's valid record is ignored
+        AddQualification('R3EMP11A', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Unfavorable', GetStyle('R3EMP11B', 'R3Q1', DMY2Date(30, 6, 2025)), 'Style employee isolation');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInLaterIsStandard()
+    begin
+        // [SCENARIO] Date in the later of two periods
+        AddTwoPeriods('R3EMP12');
+        Assert.AreEqual('Standard', GetStyle('R3EMP12', 'R3Q1', DMY2Date(30, 6, 2026)), 'Style in P2');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInEarlierIsStandard()
+    begin
+        // [SCENARIO] Date in the earlier of two periods
+        AddTwoPeriods('R3EMP13');
+        Assert.AreEqual('Standard', GetStyle('R3EMP13', 'R3Q1', DMY2Date(30, 6, 2024)), 'Style in P1');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapIsAttention()
+    begin
+        // [SCENARIO] Date between two periods
+        AddTwoPeriods('R3EMP14');
+        Assert.AreEqual('Attention', GetStyle('R3EMP14', 'R3Q1', DMY2Date(30, 6, 2025)), 'Style in gap');
+    end;
+
+    [Test]
+    procedure TwoPeriodsGapEdgesAreAttention()
+    begin
+        // [SCENARIO] Day after P1 and day before P2
+        AddTwoPeriods('R3EMP15');
+        Assert.AreEqual('Attention', GetStyle('R3EMP15', 'R3Q1', DMY2Date(1, 1, 2025)), 'Style day after P1');
+        Assert.AreEqual('Attention', GetStyle('R3EMP15', 'R3Q1', DMY2Date(31, 12, 2025)), 'Style day before P2');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateAfterLastIsAttention()
+    begin
+        // [SCENARIO] Date after the last period
+        AddTwoPeriods('R3EMP16');
+        Assert.AreEqual('Attention', GetStyle('R3EMP16', 'R3Q1', DMY2Date(1, 1, 2027)), 'Style after last period');
+    end;
+
+    [Test]
+    procedure OverlappingPeriodsCoveredByLaterOnlyIsStandard()
+    begin
+        // [SCENARIO] Earlier record is not decisive when only the later one covers the date
+        AddQualification('R3EMP17', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(30, 6, 2025));
+        AddQualification('R3EMP17', 'R3Q1', DMY2Date(1, 3, 2025), DMY2Date(31, 12, 2025));
+        Assert.AreEqual('Standard', GetStyle('R3EMP17', 'R3Q1', DMY2Date(1, 9, 2025)), 'Style covered by later only');
+    end;
+
+    [Test]
+    procedure ExpiredRecordForAskedCodeWithValidOtherCodeIsAttention()
+    begin
+        // [SCENARIO] Valid record for code A does not make expired code B valid
+        AddQualification('R3EMP18', 'R3Q1', DMY2Date(1, 1, 2025), DMY2Date(31, 12, 2025));
+        AddQualification('R3EMP18', 'R3Q2', DMY2Date(1, 1, 2024), DMY2Date(31, 12, 2024));
+        Assert.AreEqual('Attention', GetStyle('R3EMP18', 'R3Q2', DMY2Date(30, 6, 2025)), 'Style code isolation');
+    end;
+
+    local procedure AddTwoPeriods(EmployeeNo: Code[20])
+    begin
+        AddQualification(EmployeeNo, 'R3Q1', DMY2Date(1, 1, 2024), DMY2Date(31, 12, 2024));
+        AddQualification(EmployeeNo, 'R3Q1', DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+    end;
+
+    local procedure AddQualification(EmployeeNo: Code[20]; QualificationCode: Code[10]; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+        NextLineNo += 10000;
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := NextLineNo;
+        EmployeeQualification."Qualification Code" := QualificationCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert(false);
+    end;
+
+    local procedure GetStyle(EmployeeNo: Code[20]; QualificationCode: Code[10]; OnDate: Date): Text
+    var
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        exit(QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, OnDate));
+    end;
+}

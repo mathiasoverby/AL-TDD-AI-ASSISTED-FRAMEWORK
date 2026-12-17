@@ -1,0 +1,28 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  12,
+    "passed":  12,
+    "failed":  0,
+    "passedTests":  [
+                        "R1 Job Card Department Test:SetDepartmentCreatesDefaultDimension",
+                        "R1 Job Card Department Test:SetDepartmentCreatesNoOtherDefaultDimension",
+                        "R1 Job Card Department Test:ChangeDepartmentReplacesValue",
+                        "R1 Job Card Department Test:ChangeDepartmentRemovesOldValue",
+                        "R1 Job Card Department Test:ClearDepartmentRemovesDefaultDimension",
+                        "R1 Job Card Department Test:ClearDepartmentKeepsOtherDimensions",
+                        "R1 Job Card Department Test:OpenCardShowsExistingDepartment",
+                        "R1 Job Card Department Test:OpenCardWithoutDepartmentShowsEmpty",
+                        "R1 Job Card Department Test:SetSameDepartmentKeepsSingleDimension",
+                        "R1 Job Card Department Test:SetDepartmentOnlyAffectsThatJob",
+                        "R1 Job Card Department Test:SetUnknownDepartmentIsRejected",
+                        "R1 Job Card Department Test:SetMaxLengthDepartmentCode"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

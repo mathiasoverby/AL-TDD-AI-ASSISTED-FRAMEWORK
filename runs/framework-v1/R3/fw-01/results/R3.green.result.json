@@ -1,0 +1,33 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  17,
+    "passed":  17,
+    "failed":  0,
+    "passedTests":  [
+                        "R3 Qualification Style Test:DateInsideClosedPeriodIsStandard",
+                        "R3 Qualification Style Test:DateInsideOpenEndedPeriodIsStandard",
+                        "R3 Qualification Style Test:DateEqualToFromDateIsStandard",
+                        "R3 Qualification Style Test:DateEqualToToDateIsStandard",
+                        "R3 Qualification Style Test:DayAfterToDateIsAttention",
+                        "R3 Qualification Style Test:DayBeforeFromDateIsAttention",
+                        "R3 Qualification Style Test:OpenEndedDateEqualToFromDateIsStandard",
+                        "R3 Qualification Style Test:OpenEndedDayBeforeFromDateIsAttention",
+                        "R3 Qualification Style Test:EmployeeWithoutRecordsIsUnfavorable",
+                        "R3 Qualification Style Test:OnlyOtherQualificationCodeIsUnfavorable",
+                        "R3 Qualification Style Test:OtherEmployeeRecordDoesNotCount",
+                        "R3 Qualification Style Test:TwoPeriodsDateInSecondIsStandard",
+                        "R3 Qualification Style Test:TwoPeriodsDateInFirstIsStandard",
+                        "R3 Qualification Style Test:TwoPeriodsDateInGapIsAttention",
+                        "R3 Qualification Style Test:TwoPeriodsGapEdgesAreAttention",
+                        "R3 Qualification Style Test:ValidOpenEndedRecordWinsOverExpiredRecord",
+                        "R3 Qualification Style Test:InvalidRecordWithOtherValidCodeIsAttention"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

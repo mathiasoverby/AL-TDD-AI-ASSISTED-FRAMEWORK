@@ -1,0 +1,25 @@
+codeunit 50130 "Qualification Style"
+{
+    var
+        UnfavorableStyleTok: Label 'Unfavorable', Locked = true;
+        AttentionStyleTok: Label 'Attention', Locked = true;
+        StandardStyleTok: Label 'Standard', Locked = true;
+
+    procedure GetInitialsStyle(EmployeeNo: Code[20]; QualificationCode: Code[10]; OnDate: Date): Text
+    var
+        EmployeeQualification: Record "Employee Qualification";
+    begin
+        EmployeeQualification.SetRange("Employee No.", EmployeeNo);
+        EmployeeQualification.SetRange("Qualification Code", QualificationCode);
+        if EmployeeQualification.IsEmpty() then
+            exit(UnfavorableStyleTok);
+
+        // Keep only qualifications valid on the date; an open-ended "To Date" (0D) never expires.
+        EmployeeQualification.SetFilter("From Date", '<=%1', OnDate);
+        EmployeeQualification.SetFilter("To Date", '%1|>=%2', 0D, OnDate);
+        if EmployeeQualification.IsEmpty() then
+            exit(AttentionStyleTok);
+
+        exit(StandardStyleTok);
+    end;
+}

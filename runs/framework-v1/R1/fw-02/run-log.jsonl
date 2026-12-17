@@ -1,0 +1,32 @@
+﻿{"ts":"2026-11-10T20:25:41.4592955Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:25:41.5005661Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"step":"analyse","round":1,"verdict":"DONE","ts":"2026-11-10T20:25:41.5089276Z"}
+{"ts":"2026-11-10T20:26:23.2080310Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:26:50.0834444Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T20:26:50.1133563Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T20:26:53.1789073Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T20:26:57.0436944Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"step":"stub-freeze","round":0,"verdict":"VALID_STUB","ts":"2026-11-10T20:27:03.2776560Z"}
+{"step":"red-test-writer","round":1,"verdict":"written","ts":"2026-11-10T20:27:03.3401469Z"}
+{"step":"red-classify","round":1,"verdict":"PASSED_UNEXPECTEDLY","ts":"2026-11-10T20:27:03.3411526Z"}
+{"ts":"2026-11-10T20:27:27.1779776Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:27:57.0312262Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T20:27:57.0652391Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"step":"red-classify","round":2,"verdict":"VALID_RED","ts":"2026-11-10T20:27:57.0714275Z"}
+{"ts":"2026-11-10T20:28:00.8183370Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-10T20:28:00.8506668Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"step":"freeze-tests","round":0,"verdict":"FROZEN","ts":"2026-11-10T20:28:00.8506668Z"}
+{"step":"unfreeze-stub","round":0,"verdict":"DONE","ts":"2026-11-10T20:28:00.8506668Z"}
+{"ts":"2026-11-10T20:28:23.7029560Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:28:53.1588567Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T20:28:56.7815566Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:28:57.1759998Z","step":"coverage","round":0,"verdict":"96%"}
+{"step":"green","round":1,"verdict":"ALL_PASS","ts":"2026-11-10T20:28:57.1902230Z"}
+{"ts":"2026-11-10T20:29:00.2965288Z","step":"refactor-snapshot","round":0,"verdict":"1 files"}
+{"step":"coverage","round":0,"verdict":"MEASURED","ts":"2026-11-10T20:29:00.3278005Z"}
+{"step":"refactor-snapshot","round":0,"verdict":"DONE","ts":"2026-11-10T20:29:00.3278005Z"}
+{"ts":"2026-11-10T20:29:18.5488001Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:29:47.9505883Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T20:29:48.0181548Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"step":"refactor","round":1,"verdict":"KEPT","ts":"2026-11-10T20:29:48.0181548Z"}
+{"ts":"2026-11-10T20:29:48.1109056Z","step":"refactor-diff","round":0,"verdict":"30 changed lines"}

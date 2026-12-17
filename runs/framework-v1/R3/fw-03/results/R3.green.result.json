@@ -1,0 +1,36 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  20,
+    "passed":  20,
+    "failed":  0,
+    "passedTests":  [
+                        "R3 Qualification Style Tests:DateInsideClosedPeriodIsStandard",
+                        "R3 Qualification Style Tests:DateInsideOpenEndedPeriodIsStandard",
+                        "R3 Qualification Style Tests:DateEqualToFromDateIsStandard",
+                        "R3 Qualification Style Tests:DateEqualToToDateIsStandard",
+                        "R3 Qualification Style Tests:OpenEndedDateEqualToFromDateIsStandard",
+                        "R3 Qualification Style Tests:DayAfterToDateIsAttention",
+                        "R3 Qualification Style Tests:DayBeforeFromDateIsAttention",
+                        "R3 Qualification Style Tests:OpenEndedDayBeforeFromDateIsAttention",
+                        "R3 Qualification Style Tests:EmployeeWithoutRecordsIsUnfavorable",
+                        "R3 Qualification Style Tests:OtherQualificationCodeOnlyIsUnfavorable",
+                        "R3 Qualification Style Tests:OtherEmployeeRecordDoesNotCountIsUnfavorable",
+                        "R3 Qualification Style Tests:TwoPeriodsDateInFirstIsStandard",
+                        "R3 Qualification Style Tests:TwoPeriodsDateInSecondIsStandard",
+                        "R3 Qualification Style Tests:TwoPeriodsDateInGapIsAttention",
+                        "R3 Qualification Style Tests:TwoPeriodsGapEdgesAreAttention",
+                        "R3 Qualification Style Tests:ClosedThenOpenEndedPeriodDateAfterSecondFromIsStandard",
+                        "R3 Qualification Style Tests:RecordOrderDoesNotMatter",
+                        "R3 Qualification Style Tests:DateAfterAllClosedPeriodsIsAttentionNotUnfavorable",
+                        "R3 Qualification Style Tests:SingleDayPeriodIsStandardOnlyThatDay",
+                        "R3 Qualification Style Tests:CodeWithoutRecordIsUnfavorableEvenIfOtherCodeValid"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

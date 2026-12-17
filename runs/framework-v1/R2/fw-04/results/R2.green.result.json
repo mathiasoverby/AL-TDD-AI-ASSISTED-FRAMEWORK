@@ -1,0 +1,27 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  9,
+    "passed":  8,
+    "failed":  1,
+    "passedTests":  [
+                        "Vehicle Lookup Tests:ChangingBrandClearsModelAndVariant",
+                        "Vehicle Lookup Tests:ChangingModelClearsVariantOnly",
+                        "Vehicle Lookup Tests:BlankingBrandClearsModelAndVariant",
+                        "Vehicle Lookup Tests:ModelOfOtherBrandIsRejected",
+                        "Vehicle Lookup Tests:VariantOfOtherModelIsRejected",
+                        "Vehicle Lookup Tests:VariantOfSameModelCodeUnderOtherBrandIsRejected",
+                        "Vehicle Lookup Tests:BrandWithNameInLowerCaseIsRejected",
+                        "Vehicle Lookup Tests:BrandWithSameNameExactlyIsRejected"
+                    ],
+    "failures":  [
+                     {
+                         "name":  "Vehicle Lookup Tests:BrandWithNameInUpperCaseIsRejected",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1\u003e (Integer). Actual:\u003c0\u003e (Integer). Only the original brand should exist.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Vehicle Lookup Tests\"(CodeUnit 50202).BrandWithNameInUpperCaseIsRejected line 19 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

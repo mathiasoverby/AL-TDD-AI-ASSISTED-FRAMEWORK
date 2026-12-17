@@ -1,0 +1,23 @@
+﻿{"ts":"2026-11-10T20:43:59.8213989Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:43:59.8743946Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-10T20:44:50.8512689Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:45:21.2349324Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T20:45:21.2670309Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T20:45:23.4061154Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T20:45:52.4874355Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:46:26.2983072Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T20:46:26.3310741Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-10T20:46:29.6298509Z","step":"freeze","round":0,"verdict":"OK:4files"}
+{"ts":"2026-11-10T20:46:29.6611160Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"step":"red","round":2,"verdict":"VALID_RED","ts":"2026-11-10T20:46:29.6804238Z"}
+{"ts":"2026-11-10T20:46:49.5496269Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:47:52.1330013Z","step":"run-tests.green","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T20:48:12.4787823Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:48:42.1606480Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T20:48:44.8990065Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:48:45.3060750Z","step":"coverage","round":0,"verdict":"76.9%"}
+{"ts":"2026-11-10T20:48:45.3484502Z","step":"refactor-snapshot","round":0,"verdict":"2 files"}
+{"ts":"2026-11-10T20:49:09.0930616Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:49:37.1944594Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T20:49:37.2578858Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:49:37.3700562Z","step":"refactor-diff","round":0,"verdict":"30 changed lines"}

@@ -1,0 +1,20 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  4,
+    "passed":  4,
+    "failed":  0,
+    "passedTests":  [
+                        "Suggested GL Account Tests:SuggestedAccountIsFilledOnEmptyNo",
+                        "Suggested GL Account Tests:SuggestedAccountOverwritesExistingNo",
+                        "Suggested GL Account Tests:ChangingTaskAfterProjectSetAppliesSuggestion",
+                        "Suggested GL Account Tests:SuggestionIsPerTask"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

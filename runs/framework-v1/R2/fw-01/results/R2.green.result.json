@@ -1,0 +1,24 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  8,
+    "passed":  8,
+    "failed":  0,
+    "passedTests":  [
+                        "R2 Vehicle Lookup Test:ChangingBrandClearsModelAndVariant",
+                        "R2 Vehicle Lookup Test:ChangingModelClearsVariantOnly",
+                        "R2 Vehicle Lookup Test:BlankingBrandClearsModelAndVariant",
+                        "R2 Vehicle Lookup Test:ModelOfOtherBrandIsRejected",
+                        "R2 Vehicle Lookup Test:VariantOfOtherModelIsRejected",
+                        "R2 Vehicle Lookup Test:VariantOfSameModelCodeUnderOtherBrandIsRejected",
+                        "R2 Vehicle Lookup Test:BrandNameDuplicateInOtherCasingIsRejected",
+                        "R2 Vehicle Lookup Test:BrandWithSameNameSameCasingIsRejected"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

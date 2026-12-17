@@ -1,0 +1,24 @@
+﻿{"ts":"2026-11-10T21:23:39.3508389Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:23:39.3933852Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-10T21:24:32.6373892Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:25:09.0927092Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:25:09.1088132Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T21:25:34.2293238Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:26:03.2163469Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:26:03.2550661Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-10T21:26:03.3836545Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-10T21:26:05.4223668Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-10T21:26:05.4479898Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:26:24.8935950Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:27:58.4088477Z","step":"run-tests.green","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:28:16.2933018Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:28:43.4864242Z","step":"run-tests.green","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:29:01.9569378Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:29:27.1496271Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T21:29:27.2130753Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:29:27.5812903Z","step":"coverage","round":0,"verdict":"100%"}
+{"ts":"2026-11-10T21:29:29.6608085Z","step":"refactor-snapshot","round":0,"verdict":"2 files"}
+{"ts":"2026-11-10T21:29:45.9749642Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:30:11.2322475Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T21:30:11.2886104Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:30:11.3834634Z","step":"refactor-diff","round":0,"verdict":"29 changed lines"}

@@ -1,0 +1,23 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  7,
+    "passed":  7,
+    "failed":  0,
+    "passedTests":  [
+                        "Suggested GL Account Tests:TemplateTaskSuggestsAccountOnEmptyLine",
+                        "Suggested GL Account Tests:TemplateTaskOverwritesExistingAccount",
+                        "Suggested GL Account Tests:SuggestionIsKeyedByTaskNo",
+                        "Suggested GL Account Tests:TaskMissingInTemplateKeepsAccount",
+                        "Suggested GL Account Tests:BlankSuggestionKeepsAccount",
+                        "Suggested GL Account Tests:NonGLLineIsNotChanged",
+                        "Suggested GL Account Tests:MissingTemplateJobKeepsAccount"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

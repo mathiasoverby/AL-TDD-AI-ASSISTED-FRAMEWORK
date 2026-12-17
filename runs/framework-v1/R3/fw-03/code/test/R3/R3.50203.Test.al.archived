@@ -1,0 +1,179 @@
+codeunit 50203 "R3 Qualification Style Tests"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        QualificationStyle: Codeunit "Qualification Style";
+
+    [Test]
+    procedure DateInsideClosedPeriodIsStandard()
+    begin
+        // [GIVEN] Record 2025 closed
+        AddQualification('R3E01', 'QA', 20250101D, 20251231D);
+        // [THEN] Mid-period date is Standard
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E01', 'QA', 20250615D), 'Assert.AreEqual failed: inside period');
+    end;
+
+    [Test]
+    procedure DateInsideOpenEndedPeriodIsStandard()
+    begin
+        AddQualification('R3E02', 'QA', 20250101D, 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E02', 'QA', 20300615D), 'Assert.AreEqual failed: open-ended');
+    end;
+
+    [Test]
+    procedure DateEqualToFromDateIsStandard()
+    begin
+        AddQualification('R3E03', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E03', 'QA', 20250101D), 'Assert.AreEqual failed: From Date');
+    end;
+
+    [Test]
+    procedure DateEqualToToDateIsStandard()
+    begin
+        AddQualification('R3E04', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E04', 'QA', 20251231D), 'Assert.AreEqual failed: To Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDateEqualToFromDateIsStandard()
+    begin
+        AddQualification('R3E05', 'QA', 20250101D, 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E05', 'QA', 20250101D), 'Assert.AreEqual failed: open-ended From Date');
+    end;
+
+    [Test]
+    procedure DayAfterToDateIsAttention()
+    begin
+        AddQualification('R3E06', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E06', 'QA', 20260101D), 'Assert.AreEqual failed: day after To Date');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateIsAttention()
+    begin
+        AddQualification('R3E07', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E07', 'QA', 20241231D), 'Assert.AreEqual failed: day before From Date');
+    end;
+
+    [Test]
+    procedure OpenEndedDayBeforeFromDateIsAttention()
+    begin
+        AddQualification('R3E08', 'QA', 20250101D, 0D);
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E08', 'QA', 20241231D), 'Assert.AreEqual failed: open-ended day before From');
+    end;
+
+    [Test]
+    procedure EmployeeWithoutRecordsIsUnfavorable()
+    begin
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E09', 'QA', 20250615D), 'Assert.AreEqual failed: no records');
+    end;
+
+    [Test]
+    procedure OtherQualificationCodeOnlyIsUnfavorable()
+    begin
+        AddQualification('R3E10', 'QB', 20250101D, 20251231D);
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E10', 'QA', 20250615D), 'Assert.AreEqual failed: other code');
+    end;
+
+    [Test]
+    procedure OtherEmployeeRecordDoesNotCountIsUnfavorable()
+    begin
+        AddQualification('R3E11B', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E11A', 'QA', 20250615D), 'Assert.AreEqual failed: employee isolation');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInFirstIsStandard()
+    begin
+        AddTwoPeriods('R3E12');
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E12', 'QA', 20240615D), 'Assert.AreEqual failed: first period');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInSecondIsStandard()
+    begin
+        AddTwoPeriods('R3E13');
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E13', 'QA', 20260615D), 'Assert.AreEqual failed: second period');
+    end;
+
+    [Test]
+    procedure TwoPeriodsDateInGapIsAttention()
+    begin
+        AddTwoPeriods('R3E14');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E14', 'QA', 20250615D), 'Assert.AreEqual failed: gap');
+    end;
+
+    [Test]
+    procedure TwoPeriodsGapEdgesAreAttention()
+    begin
+        AddTwoPeriods('R3E15');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E15', 'QA', 20250101D), 'Assert.AreEqual failed: P1 To Date + 1');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E15', 'QA', 20251231D), 'Assert.AreEqual failed: P2 From Date - 1');
+    end;
+
+    [Test]
+    procedure ClosedThenOpenEndedPeriodDateAfterSecondFromIsStandard()
+    begin
+        AddQualification('R3E16', 'QA', 20240101D, 20241231D);
+        AddQualification('R3E16', 'QA', 20260101D, 0D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E16', 'QA', 20300101D), 'Assert.AreEqual failed: open-ended second period');
+    end;
+
+    [Test]
+    procedure RecordOrderDoesNotMatter()
+    begin
+        AddQualification('R3E17', 'QA', 20260101D, 20261231D);
+        AddQualification('R3E17', 'QA', 20240101D, 20241231D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E17', 'QA', 20240615D), 'Assert.AreEqual failed: record order');
+    end;
+
+    [Test]
+    procedure DateAfterAllClosedPeriodsIsAttentionNotUnfavorable()
+    begin
+        AddQualification('R3E18', 'QA', 20240101D, 20241231D);
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E18', 'QA', 20270101D), 'Assert.AreEqual failed: after all periods');
+    end;
+
+    [Test]
+    procedure SingleDayPeriodIsStandardOnlyThatDay()
+    begin
+        AddQualification('R3E19', 'QA', 20250601D, 20250601D);
+        Assert.AreEqual('Standard', QualificationStyle.GetInitialsStyle('R3E19', 'QA', 20250601D), 'Assert.AreEqual failed: the day');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E19', 'QA', 20250531D), 'Assert.AreEqual failed: day before');
+        Assert.AreEqual('Attention', QualificationStyle.GetInitialsStyle('R3E19', 'QA', 20250602D), 'Assert.AreEqual failed: day after');
+    end;
+
+    [Test]
+    procedure CodeWithoutRecordIsUnfavorableEvenIfOtherCodeValid()
+    begin
+        AddQualification('R3E20', 'QA', 20250101D, 20251231D);
+        Assert.AreEqual('Unfavorable', QualificationStyle.GetInitialsStyle('R3E20', 'QB', 20250615D), 'Assert.AreEqual failed: code without record');
+    end;
+
+    local procedure AddTwoPeriods(EmployeeNo: Code[20])
+    begin
+        AddQualification(EmployeeNo, 'QA', 20240101D, 20241231D);
+        AddQualification(EmployeeNo, 'QA', 20260101D, 20261231D);
+    end;
+
+    local procedure AddQualification(EmployeeNo: Code[20]; QualificationCode: Code[10]; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+        LineNo: Integer;
+    begin
+        EmployeeQualification.SetRange("Employee No.", EmployeeNo);
+        if EmployeeQualification.FindLast() then
+            LineNo := EmployeeQualification."Line No.";
+        EmployeeQualification.Reset();
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := LineNo + 10000;
+        EmployeeQualification."Qualification Code" := QualificationCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert(false);
+    end;
+}

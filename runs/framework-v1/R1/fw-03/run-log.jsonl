@@ -1,0 +1,23 @@
+﻿{"ts":"2026-11-10T20:59:38.6479472Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T20:59:38.6787391Z","step":"check-stub","round":0,"verdict":"VALID_STUB"}
+{"ts":"2026-11-10T21:00:26.1923992Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:01:01.6086084Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:01:01.6528737Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T21:01:03.5804965Z","step":"classify-red","round":0,"verdict":"PASSED_UNEXPECTEDLY"}
+{"ts":"2026-11-10T21:01:30.4884270Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:02:09.8407132Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-10T21:02:09.8725690Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-10T21:02:13.2405917Z","step":"freeze","round":0,"verdict":"OK:4files"}
+{"ts":"2026-11-10T21:02:13.2662659Z","step":"unfreeze-stub","round":0,"verdict":"OK"}
+{"step":"analyse","round":1,"verdict":"OK","ts":"2026-11-10T21:02:13.2662659Z"}
+{"step":"red","round":2,"verdict":"VALID_RED","ts":"2026-11-10T21:02:13.2784151Z"}
+{"ts":"2026-11-10T21:02:34.2627607Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:03:20.7278767Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T21:03:23.3629729Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:03:23.8230713Z","step":"coverage","round":0,"verdict":"95.7%"}
+{"ts":"2026-11-10T21:03:23.8615686Z","step":"refactor-snapshot","round":0,"verdict":"1 files"}
+{"ts":"2026-11-10T21:03:39.9366977Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:04:24.7953295Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-10T21:04:24.8598085Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-10T21:04:24.9713816Z","step":"refactor-diff","round":0,"verdict":"21 changed lines"}
+{"step":"green","round":1,"verdict":"ALL_PASS","ts":"2026-11-10T21:04:24.9713816Z"}

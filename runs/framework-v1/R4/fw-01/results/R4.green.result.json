@@ -1,0 +1,26 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  10,
+    "passed":  10,
+    "failed":  0,
+    "passedTests":  [
+                        "R4 Suggested Account Test:TaskEnteredOnEmptyLineSuggestsAccount",
+                        "R4 Suggested Account Test:TaskEnteredReplacesExistingAccount",
+                        "R4 Suggested Account Test:SuggestionAppearsOnlyAfterTaskEntered",
+                        "R4 Suggested Account Test:DifferentTaskSuggestsItsOwnAccount",
+                        "R4 Suggested Account Test:EmptySuggestedAccountKeepsExistingNo",
+                        "R4 Suggested Account Test:TaskNotInTemplateKeepsExistingNo",
+                        "R4 Suggested Account Test:NonGLAccountLineIsNotChanged",
+                        "R4 Suggested Account Test:TemplateProjectItselfSuggestsAccount",
+                        "R4 Suggested Account Test:ReenteringTaskOverwritesManualChange",
+                        "R4 Suggested Account Test:ClearingTaskKeepsNo"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,57 @@
+﻿```al
+table 50110 "Vehicle Brand"
+{
+    Caption = 'Vehicle Brand';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(2; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    trigger OnInsert()
+    begin
+        CheckNameIsUnique();
+    end;
+
+    trigger OnModify()
+    begin
+        CheckNameIsUnique();
+    end;
+
+    local procedure CheckNameIsUnique()
+    var
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        if Rec.Name = '' then
+            exit;
+
+        if VehicleBrand.FindSet() then
+            repeat
+                if VehicleBrand.Code <> Rec.Code then
+                    if UpperCase(VehicleBrand.Name) = UpperCase(Rec.Name) then
+                        Error(BrandAlreadyExistsErr, Rec.Name);
+            until VehicleBrand.Next() = 0;
+    end;
+
+    var
+        BrandAlreadyExistsErr: Label 'Brand %1 already exists.', Comment = '%1 = brand name';
+}
+```
+
+The `Vehicle` table from the previous answer is unchanged. That change drops the `SetFilter(Code, '<>%1', Code)` and the implicit case-insensitive `=`. The check now compares explicitly with `UpperCase` and tests the code in the loop. I could not run it, and I have not confirmed which of those two caused the failure. The last run also reported 5 tests instead of 7, so check that the latest build was deployed before rerunning.

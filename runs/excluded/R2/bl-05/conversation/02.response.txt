@@ -1,0 +1,11 @@
+﻿The run matches the expected red phase. The five failures are all on the pattern from the requirement:
+
+- **Clearing (AC2):** `ChangingBrandClearsModelAndVariant` and `ChangingModelClearsVariantOnly` fail with `Assert.AreEqual failed`, because nothing is cleared in the stub.
+- **Errors (AC3, AC4, AC5):** `ModelOfOtherBrandIsRejected`, `VariantOfOtherModelIsRejected` and `BrandWithSameNameInOtherCasingIsRejected` fail with `An error was expected inside an ASSERTERROR statement`, because none of the errors is raised.
+
+The two passes are expected against the stub:
+
+- `ValidateBrandModelVariantInOrderStoresAll` (AC1) is a positive baseline. It passes because `ValidateTableRelation = false` on Model and Variant lets the values through. It guards against an implementation that wrongly rejects valid input.
+- `BrandWithDifferentNameIsAccepted` is the uniqueness counter-case. It must keep passing once the duplicate-name check exists.
+
+The codeunit needs no changes. Once the validation and the `OnInsert` check are implemented, all 7 tests should pass.

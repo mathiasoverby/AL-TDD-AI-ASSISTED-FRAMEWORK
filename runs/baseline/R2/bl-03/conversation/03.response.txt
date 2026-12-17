@@ -1,0 +1,6 @@
+﻿This run is identical to the previous one (7 run, 2 passed, 5 failed), so my assessment hasn't changed and the test codeunit stays as it is.
+
+- **Red phase confirmed:** all five failures match the expected pattern, two on `Assert.AreEqual failed` and three on `An error was expected inside an ASSERTERROR statement`.
+- **Two passes are expected:** AC1 passes because the stub stores values, and the different-name insert passes because nothing rejects it yet. Both guard against over-restrictive implementations later.
+
+The next step is the green phase: add the `OnValidate` triggers to `Vehicle` and an `OnInsert` trigger to `Vehicle Brand`, as described in my previous message. If you'd like, I can write that implementation. I'll leave the stub files alone until you ask.

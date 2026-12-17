@@ -1,0 +1,3 @@
+﻿This is the third identical run: 1 passed, 5 failed on assertions, and only the random codes differ. The test codeunit is final and needs no changes, and the stub is untouched as required.
+
+Re-running the tests won't produce a different result until the behaviour is implemented in `src/R2`. If you want me to implement it, say so and I'll add it. That would change the stub files, which this task told me not to do.

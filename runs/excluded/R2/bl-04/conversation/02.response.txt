@@ -1,0 +1,9 @@
+﻿The run matches the expected red phase, so the test codeunit needs no changes.
+
+- **Failing on assertions (5):** the three clearing and rejection behaviours and the duplicate-brand check all fail with `Assert.AreEqual failed` or `An error was expected inside an ASSERTERROR statement`. Both messages match the `expected_failure_pattern`, and none is a compile or setup error.
+- **Passing against the stub (2):** `BrandModelVariantValidatedInOrderAreStored` and `BrandWithDifferentNameIsAccepted` only cover behaviour the stub already has, so passing is expected. They guard against regressions once the validation logic is added.
+
+I haven't run the tests against an implementation, so the green phase is unchecked. Two assumptions in the error texts could matter then:
+
+- **Brand error:** `Brand VOLKSWAGEN already exists.` uses the name of the rejected brand, not its code.
+- **Model and variant errors:** the messages use codes (`M2`, `B1`, `V2`, `M1`). I set `Name` equal to `Code` in the test data, so an implementation that uses either field will still match.

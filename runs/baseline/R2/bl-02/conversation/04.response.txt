@@ -1,0 +1,3 @@
+﻿This is the third identical run: 7 tests, 2 passed and 5 failed on the expected assertions. Re-running will not change the result until the production code exists, and the test codeunit needs no further changes.
+
+The red phase is complete. The next step is the implementation in `src/R2/`: `OnValidate` triggers on `Vehicle` and an `OnInsert` duplicate-name check on `Vehicle Brand`. Tell me to proceed and I'll write it, or let me know if you'd like something else adjusted in the tests first.

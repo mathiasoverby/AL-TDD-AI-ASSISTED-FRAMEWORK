@@ -1,0 +1,134 @@
+﻿```al
+table 50110 "Vehicle Brand"
+{
+    Caption = 'Vehicle Brand';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(2; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    trigger OnInsert()
+    begin
+        CheckNameIsUnique();
+    end;
+
+    trigger OnModify()
+    begin
+        CheckNameIsUnique();
+    end;
+
+    local procedure CheckNameIsUnique()
+    var
+        VehicleBrand: Record "Vehicle Brand";
+    begin
+        if Name = '' then
+            exit;
+
+        VehicleBrand.SetFilter(Code, '<>%1', Code);
+        if VehicleBrand.FindSet() then
+            repeat
+                // Text comparison in AL is case-insensitive
+                if VehicleBrand.Name = Name then
+                    Error(BrandAlreadyExistsErr, Name);
+            until VehicleBrand.Next() = 0;
+    end;
+
+    var
+        BrandAlreadyExistsErr: Label 'Brand %1 already exists.', Comment = '%1 = brand name';
+}
+```
+
+```al
+table 50113 Vehicle
+{
+    Caption = 'Vehicle';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+        }
+        field(2; "Brand Code"; Code[20])
+        {
+            Caption = 'Brand Code';
+            TableRelation = "Vehicle Brand"."Code";
+
+            trigger OnValidate()
+            begin
+                if "Brand Code" <> xRec."Brand Code" then begin
+                    "Model Code" := '';
+                    "Variant Code" := '';
+                end;
+            end;
+        }
+        field(3; "Model Code"; Code[20])
+        {
+            Caption = 'Model Code';
+            TableRelation = "Vehicle Model"."Code";
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                VehicleModel: Record "Vehicle Model";
+            begin
+                if "Model Code" <> xRec."Model Code" then
+                    "Variant Code" := '';
+
+                if "Model Code" = '' then
+                    exit;
+
+                if not VehicleModel.Get("Brand Code", "Model Code") then
+                    Error(ModelNotOfBrandErr, "Model Code", "Brand Code");
+            end;
+        }
+        field(4; "Variant Code"; Code[20])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Vehicle Variant"."Code";
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                VehicleVariant: Record "Vehicle Variant";
+            begin
+                if "Variant Code" = '' then
+                    exit;
+
+                if not VehicleVariant.Get("Brand Code", "Model Code", "Variant Code") then
+                    Error(VariantNotOfModelErr, "Variant Code", "Model Code");
+            end;
+        }
+    }
+
+    keys
+    {
+        key(PK; "No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    var
+        ModelNotOfBrandErr: Label 'Model %1 does not belong to brand %2.', Comment = '%1 = model code, %2 = brand code';
+        VariantNotOfModelErr: Label 'Variant %1 does not belong to model %2.', Comment = '%1 = variant code, %2 = model code';
+}
+```

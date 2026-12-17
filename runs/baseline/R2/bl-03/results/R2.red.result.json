@@ -1,0 +1,37 @@
+﻿{
+    "phase":  "red",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  7,
+    "passed":  2,
+    "failed":  5,
+    "passedTests":  [
+                        "R2 Vehicle Lookup Tests:ValidateBrandModelVariant_InOrder_AllStored",
+                        "R2 Vehicle Lookup Tests:InsertBrand_DifferentName_Succeeds"
+                    ],
+    "failures":  [
+                     {
+                         "name":  "R2 Vehicle Lookup Tests:ChangeBrand_ClearsModelAndVariant",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c\u003e (Text). Actual:\u003cM1\u003e (Text). Model Code should be cleared when Brand changes..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R2 Vehicle Lookup Tests\"(CodeUnit 50202).ChangeBrand_ClearsModelAndVariant line 21 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R2 Vehicle Lookup Tests:ChangeModel_ClearsVariantOnly",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c\u003e (Text). Actual:\u003cV1\u003e (Text). Variant Code should be cleared when Model changes..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R2 Vehicle Lookup Tests\"(CodeUnit 50202).ChangeModel_ClearsVariantOnly line 22 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R2 Vehicle Lookup Tests:ValidateModel_BelongsToOtherBrand_RaisesError",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.ValidateModel_BelongsToOtherBrand_RaisesError()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"R2 Vehicle Lookup Tests\"(CodeUnit 50202).ValidateModel_BelongsToOtherBrand_RaisesError line 14 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R2 Vehicle Lookup Tests:ValidateVariant_BelongsToOtherModel_RaisesError",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.ValidateVariant_BelongsToOtherModel_RaisesError()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"R2 Vehicle Lookup Tests\"(CodeUnit 50202).ValidateVariant_BelongsToOtherModel_RaisesError line 16 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R2 Vehicle Lookup Tests:InsertBrand_SameNameOtherCasing_RaisesError",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.InsertBrand_SameNameOtherCasing_RaisesError()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"R2 Vehicle Lookup Tests\"(CodeUnit 50202).InsertBrand_SameNameOtherCasing_RaisesError line 12 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

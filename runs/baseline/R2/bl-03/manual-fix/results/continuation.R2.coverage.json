@@ -1,0 +1,46 @@
+﻿{
+    "requirement":  "R2",
+    "objects":  [
+                    "50113",
+                    "50110",
+                    "50114",
+                    "50115",
+                    "50111",
+                    "50112"
+                ],
+    "codeLines":  18,
+    "coveredLines":  17,
+    "percent":  94.4,
+    "perObject":  [
+                      {
+                          "objectId":  "50113",
+                          "codeLines":  11,
+                          "coveredLines":  11
+                      },
+                      {
+                          "objectId":  "50110",
+                          "codeLines":  7,
+                          "coveredLines":  6
+                      },
+                      {
+                          "objectId":  "50114",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      },
+                      {
+                          "objectId":  "50115",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      },
+                      {
+                          "objectId":  "50111",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      },
+                      {
+                          "objectId":  "50112",
+                          "codeLines":  0,
+                          "coveredLines":  0
+                      }
+                  ]
+}

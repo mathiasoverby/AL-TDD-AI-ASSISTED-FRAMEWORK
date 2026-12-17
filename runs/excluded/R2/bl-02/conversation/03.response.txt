@@ -1,0 +1,7 @@
+﻿Zero tests run means the runner didn't find the codeunit, so this isn't a test failure. I'll check what's actually in the project.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-02</parameter>
+</invoke>

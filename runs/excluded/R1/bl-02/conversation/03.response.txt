@@ -1,0 +1,10 @@
+﻿All four tests now fail on assertions against the stub, which is the expected red phase. The earlier setup errors are gone.
+
+| Test | Failure | Why it's the right one |
+|---|---|---|
+| Set Department (R1.1) | `Assert.RecordCount` expected 1, actual 0 | The stub never writes a default dimension. |
+| Change Department (R1.2) | `Assert.AreEqual` expected `ADM`, actual `SALES` | The stub doesn't update the existing default dimension. |
+| Clear Department (R1.3) | `Assert.TableIsEmpty` failed | The stub doesn't delete the default dimension. |
+| Open card (R1.4) | `AssertEquals` on Department expected `SALES`, actual `''` | The stub doesn't read the default dimension. |
+
+The earlier setup errors came from caching `IsInitialized` across tests. The test runner rolls back each test's data, so the `SALES` and `ADM` dimension values were gone by the second test. The version from my previous message runs the setup in every test, and no further change is needed. I haven't run the tests against an implementation, so the green phase is still unconfirmed.

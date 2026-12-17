@@ -1,0 +1,24 @@
+﻿{
+    "phase":  "red",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  2,
+    "passed":  0,
+    "failed":  2,
+    "passedTests":  [
+
+                    ],
+    "failures":  [
+                     {
+                         "name":  "R4 Job Task Sugg. Acct Test:SuggestedAccountSetFromProjectAndTask",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c6100\u003e (Text). Actual:\u003c\u003e (Text). No. should be the suggested G/L account from the template task..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Job Task Sugg. Acct Test\"(CodeUnit 50204).SuggestedAccountSetFromProjectAndTask line 17 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R4 Job Task Sugg. Acct Test:SuggestedAccountOverwritesExistingNo",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c6100\u003e (Text). Actual:\u003c7200\u003e (Text). No. should be replaced by the suggested G/L account..\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"R4 Job Task Sugg. Acct Test\"(CodeUnit 50204).SuggestedAccountOverwritesExistingNo line 18 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,14 @@
+﻿{
+    "requirement":  "R1",
+    "verdict":  "NOT_DISCOVERED",
+    "expected":  "(Assert\\.\\w+ failed|An error was expected inside an ASSERTERROR statement)",
+    "failures":  [
+
+                 ],
+    "unexpectedPasses":  [
+
+                         ],
+    "compileErrors":  [
+
+                      ]
+}

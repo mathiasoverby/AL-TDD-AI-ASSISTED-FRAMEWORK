@@ -1,0 +1,13 @@
+﻿{
+    "requirement":  "R1",
+    "runId":  "bl-01",
+    "condition":  "baseline",
+    "sessionId":  "158f78cc-6302-46e8-bce2-89f1baef5f46",
+    "finalState":  "ACCEPTED",
+    "start":  "2026-11-10T19:56:15.3893345Z",
+    "end":  "2026-11-10T19:57:59.4782279Z",
+    "seconds":  104,
+    "model":  "claude-sonnet-5-5",
+    "redRounds":  0,
+    "greenRounds":  0
+}

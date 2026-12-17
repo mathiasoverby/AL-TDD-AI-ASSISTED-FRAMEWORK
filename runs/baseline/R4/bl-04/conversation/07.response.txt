@@ -1,0 +1,13 @@
+﻿The failure is unchanged, and my earlier explanation may be wrong, so I'm correcting it. Counting lines in `SetupTemplateAndOtherJob`, line 19 is `LibraryJob.CreateJob(OtherJob)`, not the `T100` task insert I had assumed. The error comes from inside `Job` OnInsert, from `WIP Method - OnValidate`. It tries to create `TEMPLATE`/`T100` when the other job is created. That is the standard Job table, not my subscriber, which only reacts to `Purchase Line` > `Job Task No.` validation. Nothing in `src/R4` touches `Job` or `Job Task` inserts.
+
+Two things I can't tell from this output:
+
+- **Where the duplicate comes from:** I can't tell whether test 1's `TEMPLATE`/`T100` survives into test 2 or something else is creating it.
+- **Whether the file changed:** my last call to re-read the test file returned nothing, so I can't confirm whether it has changed since you accepted it.
+
+The quickest way to tell is to run `SuggestedAccountOverwritesExistingNo` on its own:
+
+- **Passes alone:** data is leaking between tests. Add `TestIsolation = Function;` to codeunit 50204, or make the `T100` task creation tolerate an existing record.
+- **Fails alone:** the problem is in how the test sets up `TEMPLATE` and the other job. Setting up the other job first, and renaming it to `TEMPLATE` only afterwards, would be the next thing to try.
+
+Either fix is in the test, which you told me not to modify, so I'm not touching it. Send me the result of the solo run, or say you want me to change the test, and I'll go from there.

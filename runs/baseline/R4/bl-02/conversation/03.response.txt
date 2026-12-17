@@ -1,0 +1,53 @@
+﻿```al
+tableextension 50150 "Job Task Suggested Account" extends "Job Task"
+{
+    fields
+    {
+        field(50150; "Suggested G/L Account No."; Code[20])
+        {
+            Caption = 'Suggested G/L Account No.';
+            DataClassification = CustomerContent;
+            TableRelation = "G/L Account";
+        }
+    }
+}
+
+codeunit 50150 "Job Task Suggested Acc. Mgt."
+{
+    var
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job Task No.", false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateTask: Record "Job Task";
+        JobNo: Code[20];
+        JobTaskNo: Code[20];
+    begin
+        if Rec.Type <> Rec.Type::"G/L Account" then
+            exit;
+        if (Rec."Job No." = '') or (Rec."Job Task No." = '') then
+            exit;
+        if not TemplateTask.Get(TemplateJobNoTok, Rec."Job Task No.") then
+            exit;
+        if TemplateTask."Suggested G/L Account No." = '' then
+            exit;
+
+        // Validating No. re-validates Job Task No. (Purchase Line UpdateJobFields), which raises this
+        // event again. The new No. is already assigned at that point, so this guard stops the recursion.
+        if Rec."No." = TemplateTask."Suggested G/L Account No." then
+            exit;
+
+        JobNo := Rec."Job No.";
+        JobTaskNo := Rec."Job Task No.";
+
+        Rec.Validate("No.", TemplateTask."Suggested G/L Account No.");
+
+        // Validating No. may reinitialize the line; keep the project and task just entered.
+        if Rec."Job No." <> JobNo then
+            Rec."Job No." := JobNo;
+        if Rec."Job Task No." <> JobTaskNo then
+            Rec."Job Task No." := JobTaskNo;
+    end;
+}
+```

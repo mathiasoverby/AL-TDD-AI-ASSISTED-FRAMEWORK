@@ -1,0 +1,1 @@
+﻿test\R4\R4.50204.Test.al(1): error AL0305: The length of the application object identifier 'R4 Job Task Suggested Acct Test' cannot exceed 30 characters.

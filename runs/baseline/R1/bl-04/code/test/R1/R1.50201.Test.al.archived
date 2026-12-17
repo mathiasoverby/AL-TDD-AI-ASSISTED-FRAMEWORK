@@ -1,0 +1,172 @@
+﻿codeunit 50201 "R1 Job Card Department Tests"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        Any: Codeunit Any;
+        IsInitialized: Boolean;
+        DepartmentDimCode: Code[20];
+
+    [Test]
+    procedure SetDepartmentOnProjectWithoutDepartment()
+    var
+        Job: Record Job;
+        DefaultDimension: Record "Default Dimension";
+        JobCard: TestPage "Job Card";
+    begin
+        // [GIVEN] A project without a department
+        Initialize();
+        CreateJob(Job);
+
+        // [WHEN] The user sets Department to SALES on the project card
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        JobCard.Department.SetValue('SALES');
+        JobCard.Close();
+
+        // [THEN] A default dimension exists with the Department dimension and value SALES
+        SetDepartmentFilters(DefaultDimension, Job."No.");
+        Assert.AreEqual(1, DefaultDimension.Count(), 'Expected one Department default dimension.');
+        DefaultDimension.FindFirst();
+        Assert.AreEqual('SALES', DefaultDimension."Dimension Value Code", 'Wrong Department value.');
+    end;
+
+    [Test]
+    procedure ChangeDepartmentKeepsSingleDefaultDimension()
+    var
+        Job: Record Job;
+        DefaultDimension: Record "Default Dimension";
+        JobCard: TestPage "Job Card";
+    begin
+        // [GIVEN] A project with department SALES
+        Initialize();
+        CreateJob(Job);
+        CreateDepartmentDefaultDimension(Job."No.", 'SALES');
+
+        // [WHEN] The user changes Department to ADM
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        JobCard.Department.SetValue('ADM');
+        JobCard.Close();
+
+        // [THEN] Exactly one Department default dimension exists, with value ADM
+        SetDepartmentFilters(DefaultDimension, Job."No.");
+        Assert.AreEqual(1, DefaultDimension.Count(), 'Expected exactly one Department default dimension.');
+        DefaultDimension.FindFirst();
+        Assert.AreEqual('ADM', DefaultDimension."Dimension Value Code", 'Wrong Department value.');
+    end;
+
+    [Test]
+    procedure ClearDepartmentRemovesDefaultDimension()
+    var
+        Job: Record Job;
+        DefaultDimension: Record "Default Dimension";
+        JobCard: TestPage "Job Card";
+    begin
+        // [GIVEN] A project with department SALES
+        Initialize();
+        CreateJob(Job);
+        CreateDepartmentDefaultDimension(Job."No.", 'SALES');
+
+        // [WHEN] The user clears Department
+        JobCard.OpenEdit();
+        JobCard.GoToRecord(Job);
+        JobCard.Department.SetValue('');
+        JobCard.Close();
+
+        // [THEN] The project has no Department default dimension
+        SetDepartmentFilters(DefaultDimension, Job."No.");
+        Assert.RecordIsEmpty(DefaultDimension);
+    end;
+
+    [Test]
+    procedure OpenCardShowsExistingDepartment()
+    var
+        Job: Record Job;
+        JobCard: TestPage "Job Card";
+    begin
+        // [GIVEN] A project whose default dimension Department is SALES
+        Initialize();
+        CreateJob(Job);
+        CreateDepartmentDefaultDimension(Job."No.", 'SALES');
+
+        // [WHEN] The project card is opened
+        JobCard.OpenView();
+        JobCard.GoToRecord(Job);
+
+        // [THEN] The Department field shows SALES
+        Assert.AreEqual('SALES', Format(JobCard.Department.Value()), 'Department field should show SALES.');
+        JobCard.Close();
+    end;
+
+    local procedure Initialize()
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Dimension: Record Dimension;
+    begin
+        if IsInitialized then
+            exit;
+
+        GeneralLedgerSetup.Get();
+        if GeneralLedgerSetup."Global Dimension 1 Code" = '' then begin
+            if not Dimension.Get('DEPARTMENT') then begin
+                Dimension.Init();
+                Dimension.Code := 'DEPARTMENT';
+                Dimension.Name := 'Department';
+                Dimension.Insert(true);
+            end;
+            GeneralLedgerSetup."Global Dimension 1 Code" := Dimension.Code;
+            GeneralLedgerSetup.Modify(true);
+        end;
+        DepartmentDimCode := GeneralLedgerSetup."Global Dimension 1 Code";
+
+        EnsureDimensionValue('SALES');
+        EnsureDimensionValue('ADM');
+
+        IsInitialized := true;
+        Commit();
+    end;
+
+    local procedure EnsureDimensionValue(ValueCode: Code[20])
+    var
+        DimensionValue: Record "Dimension Value";
+    begin
+        if DimensionValue.Get(DepartmentDimCode, ValueCode) then
+            exit;
+        DimensionValue.Init();
+        DimensionValue."Dimension Code" := DepartmentDimCode;
+        DimensionValue.Code := ValueCode;
+        DimensionValue.Name := ValueCode;
+        DimensionValue.Insert(true);
+    end;
+
+    local procedure CreateJob(var Job: Record Job)
+    begin
+        Job.Init();
+        Job."No." := CopyStr(Any.AlphanumericText(MaxStrLen(Job."No.")), 1, MaxStrLen(Job."No."));
+        Job.Insert(true);
+        Commit();
+    end;
+
+    local procedure CreateDepartmentDefaultDimension(JobNo: Code[20]; ValueCode: Code[20])
+    var
+        DefaultDimension: Record "Default Dimension";
+    begin
+        DefaultDimension.Init();
+        DefaultDimension."Table ID" := Database::Job;
+        DefaultDimension."No." := JobNo;
+        DefaultDimension."Dimension Code" := DepartmentDimCode;
+        DefaultDimension."Dimension Value Code" := ValueCode;
+        DefaultDimension.Insert(true);
+        Commit();
+    end;
+
+    local procedure SetDepartmentFilters(var DefaultDimension: Record "Default Dimension"; JobNo: Code[20])
+    begin
+        DefaultDimension.SetRange("Table ID", Database::Job);
+        DefaultDimension.SetRange("No.", JobNo);
+        DefaultDimension.SetRange("Dimension Code", DepartmentDimCode);
+    end;
+}
+

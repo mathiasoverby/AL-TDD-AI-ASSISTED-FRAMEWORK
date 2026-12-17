@@ -1,0 +1,34 @@
+﻿{
+    "requirement":  "R2",
+    "verdict":  "PASSED_UNEXPECTEDLY",
+    "expected":  "(Assert\\.\\w+ failed|An error was expected inside an ASSERTERROR statement)",
+    "failures":  [
+                     {
+                         "name":  "Vehicle Lookup Tests:ChangingBrandClearsModelAndVariant",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c\u003e (Text). Actual:\u003cM1\u003e (Text). Model Code should be cleared.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Vehicle Lookup Tests\"(CodeUnit 50202).ChangingBrandClearsModelAndVariant line 18 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Vehicle Lookup Tests:ChangingModelClearsVariantOnly",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c\u003e (Text). Actual:\u003cV1\u003e (Text). Variant Code should be cleared.\"Library Assert\"(CodeUnit 130002).AreEqual line 3 - Library Assert by Microsoft version 28.0.46665.49718 \"Vehicle Lookup Tests\"(CodeUnit 50202).ChangingModelClearsVariantOnly line 19 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Vehicle Lookup Tests:ModelOfAnotherBrandIsRejected",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.ModelOfAnotherBrandIsRejected()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"Vehicle Lookup Tests\"(CodeUnit 50202).ModelOfAnotherBrandIsRejected line 16 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Vehicle Lookup Tests:VariantOfAnotherModelIsRejected",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.VariantOfAnotherModelIsRejected()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"Vehicle Lookup Tests\"(CodeUnit 50202).VariantOfAnotherModelIsRejected line 18 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Vehicle Lookup Tests:BrandNameDifferingOnlyByCasingIsRejected",
+                         "message":  "Microsoft.Dynamics.Nav.Types.Exceptions.NavNCLAssertErrorException: An error was expected inside an ASSERTERROR statement.\\ at Microsoft.Dynamics.Nav.Runtime.NavMethodScope.AssertErrorAsync(Func`1 body)\\ at Microsoft.Dynamics.Nav.BusinessApplication.Codeunit50202.BrandNameDifferingOnlyByCasingIsRejected()\\ at Microsoft.Dynamics.Nav.Runtime.NavTestCodeunit.ExecuteTestMethodAsync(MethodInfo method, TestTransactionModel transactionModel, Boolean isAsync)\"Vehicle Lookup Tests\"(CodeUnit 50202).BrandNameDifferingOnlyByCasingIsRejected line 13 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "unexpectedPasses":  [
+                             "Vehicle Lookup Tests:BrandModelVariantValidatedInOrderAreStored",
+                             "Vehicle Lookup Tests:BrandWithDifferentNameIsAccepted"
+                         ],
+    "compileErrors":  [
+
+                      ]
+}

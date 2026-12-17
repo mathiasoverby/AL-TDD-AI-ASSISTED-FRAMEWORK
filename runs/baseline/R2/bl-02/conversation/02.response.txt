@@ -1,0 +1,13 @@
+﻿This is the expected red phase. The codeunit compiles against the stub, and the 5 failures match the `expected_failure_pattern`:
+
+- **Clearing (AC 2):** `ChangingBrandClearsModelAndVariant` and `ChangingModelClearsVariantOnly` fail on `Assert.AreEqual`, because nothing is cleared.
+- **Errors (AC 3, 4, 5):** `ModelOfOtherBrandIsRejected`, `VariantOfOtherModelIsRejected` and `BrandNameDifferingOnlyInCasingIsRejected` fail with "An error was expected inside an ASSERTERROR statement", because none of the errors is raised.
+
+The 2 passing tests are the positive controls: `BrandModelVariantValidatedInOrderAreStored` (AC 1) and `DistinctBrandNameIsAccepted`. They should already pass on the stub and must stay green after implementation. They guard against an implementation that rejects valid input.
+
+The implementation should:
+
+- **Vehicle `OnValidate`:** the Brand trigger clears Model and Variant, and the Model trigger clears Variant. The Model trigger checks that `Vehicle Model` exists for the brand and model pair, else raises `Model %1 does not belong to brand %2.`. The Variant trigger checks that `Vehicle Variant` exists for the brand, model and variant triple, else raises `Variant %1 does not belong to model %2.`.
+- **Brand `OnInsert`:** a case-insensitive name check against other brands, raising `Brand %1 already exists.` with the new brand's name. AL text comparison is case-insensitive by default, so a filter such as `SetRange(Name, Name)` would not be case-sensitive.
+
+I can write the production code next if you want.

@@ -1,0 +1,124 @@
+﻿```al
+codeunit 50204 "R4 Job Task Suggested Account"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        LibraryJob: Codeunit "Library - Job";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+        TaskNoTok: Label 'T100', Locked = true;
+        SuggestedAccountNoTok: Label '6100', Locked = true;
+        OtherAccountNoTok: Label '7200', Locked = true;
+
+    [Test]
+    procedure SuggestedAccountSetFromProjectAndTask()
+    var
+        PurchaseLine: Record "Purchase Line";
+        OtherJobNo: Code[20];
+    begin
+        // [GIVEN] Task T100 of project TEMPLATE with suggested G/L account 6100
+        OtherJobNo := SetupTemplateAndOtherJob();
+        // [GIVEN] A purchase invoice line of type G/L Account without No.
+        CreateInvoiceLine(PurchaseLine);
+
+        // [WHEN] Project and task are entered
+        EnterJobAndTask(PurchaseLine, OtherJobNo);
+
+        // [THEN] No. is the suggested G/L account
+        Assert.AreEqual(SuggestedAccountNoTok, PurchaseLine."No.", 'No. should be the suggested G/L account.');
+    end;
+
+    [Test]
+    procedure SuggestedAccountOverwritesExistingNo()
+    var
+        PurchaseLine: Record "Purchase Line";
+        OtherJobNo: Code[20];
+    begin
+        // [GIVEN] Task T100 of project TEMPLATE with suggested G/L account 6100
+        OtherJobNo := SetupTemplateAndOtherJob();
+        // [GIVEN] A purchase invoice line of type G/L Account with No. 7200
+        CreateInvoiceLine(PurchaseLine);
+        PurchaseLine.Validate("No.", EnsureGLAccount(OtherAccountNoTok));
+        PurchaseLine.Modify(true);
+        Assert.AreEqual(OtherAccountNoTok, PurchaseLine."No.", 'Precondition: No. should be 7200.');
+
+        // [WHEN] Project and task are entered
+        EnterJobAndTask(PurchaseLine, OtherJobNo);
+
+        // [THEN] No. is replaced by the suggested G/L account
+        Assert.AreEqual(SuggestedAccountNoTok, PurchaseLine."No.", 'No. should be replaced by the suggested G/L account.');
+    end;
+
+    local procedure SetupTemplateAndOtherJob(): Code[20]
+    var
+        TemplateJob: Record Job;
+        OtherJob: Record Job;
+        TemplateJobTask: Record "Job Task";
+        OtherJobTask: Record "Job Task";
+    begin
+        if not TemplateJob.Get(TemplateJobNoTok) then begin
+            LibraryJob.CreateJob(TemplateJob);
+            TemplateJob.Rename(TemplateJobNoTok);
+        end;
+
+        TemplateJobTask.Init();
+        TemplateJobTask."Job No." := TemplateJob."No.";
+        TemplateJobTask."Job Task No." := TaskNoTok;
+        TemplateJobTask."Job Task Type" := TemplateJobTask."Job Task Type"::Posting;
+        TemplateJobTask."Suggested G/L Account No." := EnsureGLAccount(SuggestedAccountNoTok);
+        TemplateJobTask.Insert(true);
+
+        LibraryJob.CreateJob(OtherJob);
+        OtherJobTask.Init();
+        OtherJobTask."Job No." := OtherJob."No.";
+        OtherJobTask."Job Task No." := TaskNoTok;
+        OtherJobTask."Job Task Type" := OtherJobTask."Job Task Type"::Posting;
+        OtherJobTask.Insert(true);
+
+        exit(OtherJob."No.");
+    end;
+
+    local procedure EnsureGLAccount(AccountNo: Code[20]): Code[20]
+    var
+        GLAccount: Record "G/L Account";
+    begin
+        if GLAccount.Get(AccountNo) then
+            exit(AccountNo);
+
+        GLAccount.Init();
+        GLAccount."No." := AccountNo;
+        GLAccount.Name := AccountNo;
+        GLAccount."Account Type" := GLAccount."Account Type"::Posting;
+        GLAccount."Direct Posting" := true;
+        GLAccount.Insert(true);
+        exit(AccountNo);
+    end;
+
+    local procedure CreateInvoiceLine(var PurchaseLine: Record "Purchase Line")
+    var
+        Vendor: Record Vendor;
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        LibraryPurchase.CreateVendor(Vendor);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Invoice, Vendor."No.");
+
+        PurchaseLine.Init();
+        PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+        PurchaseLine."Document No." := PurchaseHeader."No.";
+        PurchaseLine."Line No." := 10000;
+        PurchaseLine.Insert(true);
+        PurchaseLine.Validate(Type, PurchaseLine.Type::"G/L Account");
+        PurchaseLine.Modify(true);
+    end;
+
+    local procedure EnterJobAndTask(var PurchaseLine: Record "Purchase Line"; JobNo: Code[20])
+    begin
+        PurchaseLine.Validate("Job No.", JobNo);
+        PurchaseLine.Validate("Job Task No.", TaskNoTok);
+        PurchaseLine.Modify(true);
+        PurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
+    end;
+}
+```

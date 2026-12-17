@@ -1,0 +1,16 @@
+﻿This is the expected red phase, so the test codeunit needs no further change.
+
+- **Fail on the intended assertions (5):** the two clearing tests fail with `Assert.AreEqual failed` because nothing is cleared. The three error tests fail with `An error was expected inside an ASSERTERROR statement` because none of the errors is raised yet. Both messages match the `expected_failure_pattern`.
+- **Pass against the stub (2):**
+  - `BrandModelVariantInOrderAreStored` passes because the stub already stores the codes.
+  - `BrandWithDifferentNameIsAccepted` passes because it guards against an over-eager duplicate check.
+
+Both should stay green once the behaviour is implemented.
+
+The earlier cross-test failures are gone. They were caused by data persisting between tests, which `Initialize()` now handles.
+
+For the implementation phase, the tests expect:
+- `OnValidate` on `Brand Code` to clear `Model Code` and `Variant Code`.
+- `OnValidate` on `Model Code` to clear `Variant Code` and to raise `Model %1 does not belong to brand %2.` when no model with that code exists under the vehicle's brand.
+- `OnValidate` on `Variant Code` to raise `Variant %1 does not belong to model %2.` when no variant with that code exists under the vehicle's brand and model.
+- `OnInsert` on `Vehicle Brand` to reject a case-insensitive name match with `Brand %1 already exists.`, using the new name in the message.

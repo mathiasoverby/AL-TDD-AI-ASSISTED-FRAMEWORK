@@ -1,0 +1,21 @@
+﻿The remaining failure is in the test fixture, not in the production code. I haven't changed anything, because you told me not to touch the test.
+
+`SuggestedAccountFilledFromProjectAndTask` now passes. That shows the subscriber works, including the recursion guard. `SuggestedAccountOverwritesExistingNo` fails before it reaches any production logic. The stack shows the error at `CreateOtherJobWithTask` line 4, inside `Library - Job`.CreateJob, while `Job` OnInsert is running. The error says the Project Task `TEMPLATE`/`T100` already exists. That row is created by `SetupTemplateTask`, and my subscriber never inserts job or task records, so it can't be the cause.
+
+The most likely cause is state leaking from the first test. The command-line test runner doesn't seem to roll back between tests, so `TEMPLATE` and its `T100` task are still there when the second test starts. I can't confirm from the trace why the freshly created job collides with the template's task. It may be a number-series or `Rename` side effect of how `SetupTemplateTask` builds the template.
+
+Making the setup idempotent should fix it. In `SetupTemplateTask`, reuse the existing `TEMPLATE` job and task, and only set the suggested account:
+
+```al
+if not JobTask.Get(TemplateJob."No.", TaskNoTok) then begin
+    JobTask.Init();
+    JobTask."Job No." := TemplateJob."No.";
+    JobTask."Job Task No." := TaskNoTok;
+    JobTask."Job Task Type" := JobTask."Job Task Type"::Posting;
+    JobTask.Insert(true);
+end;
+JobTask."Suggested G/L Account No." := SuggestedAccountNoTok;
+JobTask.Modify(true);
+```
+
+I haven't verified that this resolves the collision inside `CreateJob`. If you approve a test change, I'll apply it. If it still fails after that, I'll need the job number that `CreateJob` generates in the second test.

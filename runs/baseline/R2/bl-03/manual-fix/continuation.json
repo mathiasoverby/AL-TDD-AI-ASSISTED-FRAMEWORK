@@ -1,0 +1,15 @@
+﻿{
+    "requirement":  "R2",
+    "runId":  "bl-03",
+    "validRedAfterManualFix":  true,
+    "greenAttempts":  1,
+    "greenPass":  true,
+    "testsUnchanged":  true,
+    "extraTokens":  {
+                        "uncachedInput":  4,
+                        "cacheWrite":  219,
+                        "cacheRead":  22064,
+                        "output":  2529,
+                        "usd":  0.0306
+                    }
+}

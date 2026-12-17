@@ -1,0 +1,13 @@
+﻿This is the expected red phase. All five failures match the `expected_failure_pattern`:
+
+- **`ChangingBrandClearsModelAndVariant`** and **`ChangingModelClearsVariantOnly`** fail with `Assert.AreEqual failed`, because nothing is cleared in the stub.
+- **`ModelOfOtherBrandRaisesError`**, **`VariantOfOtherModelRaisesError`** and **`BrandWithSameNameInOtherCasingRaisesError`** fail with `An error was expected inside an ASSERTERROR statement`, because none of the errors is raised.
+
+`ValidateBrandModelVariantInOrderStoresAll` passes against the stub. That is correct, since criterion 1 only asks for the three values to be stored without error, and the stub's field assignments and table relations already do that. It acts as a regression guard once the validation logic goes in.
+
+No changes to the test codeunit are needed. The implementation should:
+
+- Clear `Model Code` and `Variant Code` in the `Brand Code` OnValidate.
+- Clear `Variant Code` in the `Model Code` OnValidate.
+- Raise `Model %1 does not belong to brand %2.` and `Variant %1 does not belong to model %2.` in those same triggers.
+- Raise `Brand %1 already exists.` from a case-insensitive `Name` check in the Brand's `OnInsert`.

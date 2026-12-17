@@ -1,0 +1,18 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  2,
+    "passed":  2,
+    "failed":  0,
+    "passedTests":  [
+                        "R4 Job Task Sugg Acct Test:SuggestedAccountIsAppliedFromProjectAndTask",
+                        "R4 Job Task Sugg Acct Test:SuggestedAccountOverwritesExistingNo"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

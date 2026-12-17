@@ -1,0 +1,14 @@
+﻿This is the expected red phase, so I'm leaving the codeunit unchanged.
+
+- **Failures:** All 5 failures match the `expected_failure_pattern`.
+  - Criterion 2 fails on `Assert.AreEqual` because Model and Variant are not cleared.
+  - Criteria 3, 4 and 5 fail with "An error was expected inside an ASSERTERROR statement" because none of the errors is raised.
+- **The one pass:** `ValidateBrandModelVariantInOrderStoresAll` (criterion 1) passes against the stub. The stub has no validation logic, so storing the three values already works. The test guards against regressions: it will catch an implementation that rejects valid combinations.
+
+Once the validation is implemented, all six tests should pass:
+- Brand `OnValidate` clears Model and Variant.
+- Model `OnValidate` checks the brand and clears Variant.
+- Variant `OnValidate` checks brand and model.
+- Brand `OnInsert` runs a case-insensitive name check.
+
+The error texts are assumptions from the requirement, and the tests assert them exactly. Each test calls `Initialize` to clear the four tables, because `TestIsolation` is not available on `Subtype = Test`. Run it only in a sandbox company.

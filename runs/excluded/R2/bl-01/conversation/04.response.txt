@@ -1,0 +1,9 @@
+﻿Zero tests ran, which is different from the earlier run, where the same codeunit executed. I'll check the project first.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.al</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/*.json</parameter>
+</invoke>

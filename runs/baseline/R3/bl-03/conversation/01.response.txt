@@ -1,0 +1,258 @@
+﻿```al
+codeunit 50203 "Qualification Style Tests"
+{
+    Subtype = Test;
+
+    var
+        Assert: Codeunit "Library Assert";
+        Any: Codeunit Any;
+        StyleStandardTxt: Label 'Standard', Locked = true;
+        StyleAttentionTxt: Label 'Attention', Locked = true;
+        StyleUnfavorableTxt: Label 'Unfavorable', Locked = true;
+
+    [Test]
+    procedure ValidRecordOnDateGivesStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        // [GIVEN] A qualification valid from 2026-01-01 to 2026-12-31
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        // [WHEN] / [THEN] A date inside the period gives Standard
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 6, 2026)), 'Date inside the period should be Standard');
+    end;
+
+    [Test]
+    procedure DateEqualToFromDateGivesStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026)), 'Date equal to From Date should be Standard');
+    end;
+
+    [Test]
+    procedure DateEqualToToDateGivesStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(31, 12, 2026)), 'Date equal to To Date should be Standard');
+    end;
+
+    [Test]
+    procedure DayAfterToDateGivesAttention()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2027)), 'Day after To Date should be Attention');
+    end;
+
+    [Test]
+    procedure DayBeforeFromDateGivesAttention()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(31, 12, 2025)), 'Day before From Date should be Attention');
+    end;
+
+    [Test]
+    procedure EmptyToDateIsOpenEnded()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), 0D);
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026)), 'Open-ended record should be Standard on From Date');
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(31, 12, 2099)), 'Open-ended record should be Standard far in the future');
+    end;
+
+    [Test]
+    procedure EmptyToDateBeforeFromDateGivesAttention()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), 0D);
+
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(31, 12, 2025)), 'Open-ended record should be Attention before From Date');
+    end;
+
+    [Test]
+    procedure NoRecordForCodeGivesUnfavorable()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+
+        Assert.AreEqual(StyleUnfavorableTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 6, 2026)), 'No record should be Unfavorable');
+    end;
+
+    [Test]
+    procedure RecordForOtherCodeGivesUnfavorable()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        OtherCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := 'QUALA';
+        OtherCode := 'QUALB';
+        AddEmployeeQualification(EmployeeNo, OtherCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleUnfavorableTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 6, 2026)), 'A record for another code must not count');
+    end;
+
+    [Test]
+    procedure RecordForOtherEmployeeGivesUnfavorable()
+    var
+        EmployeeNo: Code[20];
+        OtherEmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        OtherEmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddEmployeeQualification(OtherEmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(31, 12, 2026));
+
+        Assert.AreEqual(StyleUnfavorableTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 6, 2026)), 'A record for another employee must not count');
+    end;
+
+    [Test]
+    procedure MultiplePeriodsDateInFirstPeriodGivesStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddTwoPeriods(EmployeeNo, QualificationCode);
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 3, 2025)), 'Date in first period should be Standard');
+    end;
+
+    [Test]
+    procedure MultiplePeriodsDateInSecondPeriodGivesStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddTwoPeriods(EmployeeNo, QualificationCode);
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 3, 2026)), 'Date in second period should be Standard');
+    end;
+
+    [Test]
+    procedure MultiplePeriodsDateBetweenPeriodsGivesAttention()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddTwoPeriods(EmployeeNo, QualificationCode);
+
+        // [THEN] Gap runs from 2025-07-01 to 2025-12-31
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(1, 7, 2025)), 'Day after first period should be Attention');
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(15, 9, 2025)), 'Date in the gap should be Attention');
+        Assert.AreEqual(StyleAttentionTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(31, 12, 2025)), 'Day before second period should be Attention');
+    end;
+
+    [Test]
+    procedure MultiplePeriodsBoundariesGiveStandard()
+    var
+        EmployeeNo: Code[20];
+        QualificationCode: Code[10];
+        QualificationStyle: Codeunit "Qualification Style";
+    begin
+        EmployeeNo := CreateEmployee();
+        QualificationCode := CreateQualificationCode();
+        AddTwoPeriods(EmployeeNo, QualificationCode);
+
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(30, 6, 2025)), 'To Date of first period should be Standard');
+        Assert.AreEqual(StyleStandardTxt, QualificationStyle.GetInitialsStyle(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026)), 'From Date of second period should be Standard');
+    end;
+
+    local procedure AddTwoPeriods(EmployeeNo: Code[20]; QualificationCode: Code[10])
+    begin
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2025), DMY2Date(30, 6, 2025));
+        AddEmployeeQualification(EmployeeNo, QualificationCode, DMY2Date(1, 1, 2026), DMY2Date(30, 6, 2026));
+    end;
+
+    local procedure CreateEmployee(): Code[20]
+    var
+        Employee: Record Employee;
+    begin
+        Employee.Init();
+        Employee."No." := CopyStr(Any.AlphanumericText(MaxStrLen(Employee."No.")), 1, MaxStrLen(Employee."No."));
+        Employee.Insert(false);
+        exit(Employee."No.");
+    end;
+
+    local procedure CreateQualificationCode(): Code[10]
+    begin
+        exit(CopyStr(Any.AlphanumericText(10), 1, 10));
+    end;
+
+    local procedure AddEmployeeQualification(EmployeeNo: Code[20]; QualificationCode: Code[10]; FromDate: Date; ToDate: Date)
+    var
+        EmployeeQualification: Record "Employee Qualification";
+        LineNo: Integer;
+    begin
+        EmployeeQualification.SetRange("Employee No.", EmployeeNo);
+        if EmployeeQualification.FindLast() then
+            LineNo := EmployeeQualification."Line No.";
+
+        EmployeeQualification.Init();
+        EmployeeQualification."Employee No." := EmployeeNo;
+        EmployeeQualification."Line No." := LineNo + 10000;
+        EmployeeQualification."Qualification Code" := QualificationCode;
+        EmployeeQualification."From Date" := FromDate;
+        EmployeeQualification."To Date" := ToDate;
+        EmployeeQualification.Insert(false);
+    end;
+}
+```

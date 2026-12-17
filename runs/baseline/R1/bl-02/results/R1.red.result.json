@@ -1,0 +1,32 @@
+﻿{
+    "phase":  "red",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  4,
+    "passed":  0,
+    "failed":  4,
+    "passedTests":  [
+
+                    ],
+    "failures":  [
+                     {
+                         "name":  "Job Card Department Tests:SetDepartmentOnProjectWithoutDepartment",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c1\u003e (Integer). Actual:\u003c0\u003e (Integer). Assert.AreEqual failed: expected one Department default dimension..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"Job Card Department Tests\"(CodeUnit 50201).SetDepartmentOnProjectWithoutDepartment line 19 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Tests:ChangeDepartmentReplacesExistingValue",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cADM\u003e (Text). Actual:\u003cSALES\u003e (Text). Assert.AreEqual failed: Department was not changed to ADM..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"Job Card Department Tests\"(CodeUnit 50201).ChangeDepartmentReplacesExistingValue line 23 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Tests:ClearDepartmentRemovesDefaultDimension",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c0\u003e (Integer). Actual:\u003c1\u003e (Integer). Assert.AreEqual failed: Department default dimension should be removed..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"Job Card Department Tests\"(CodeUnit 50201).ClearDepartmentRemovesDefaultDimension line 20 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "Job Card Department Tests:OpenCardShowsDepartmentFromDefaultDimension",
+                         "message":  "Assert.AreEqual failed. Expected:\u003cSALES\u003e (Text). Actual:\u003c\u003e (Text). Assert.AreEqual failed: Department field does not show SALES..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"Job Card Department Tests\"(CodeUnit 50201).OpenCardShowsDepartmentFromDefaultDimension line 17 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

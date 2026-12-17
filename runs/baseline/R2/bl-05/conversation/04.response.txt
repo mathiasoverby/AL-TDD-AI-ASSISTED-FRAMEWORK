@@ -1,0 +1,6 @@
+﻿This is the same result as the previous run, so nothing has changed: 5 failures and 2 passes, all in the expected red state.
+
+- **Failing on assertions:** the two clearing tests report `Assert.AreEqual failed` (Model stays `M1`, Variant stays `V1`). The three rejection tests report `An error was expected inside an ASSERTERROR statement`. Both messages match the expected failure pattern.
+- **Passing against the stub:** `BrandModelVariantValidatedInOrderAreStored` and `BrandWithDifferentNameIsAccepted`. They cover behaviour the stub already allows, and serve as regression guards once validation is implemented.
+
+The codeunit is final for the red phase. The next step is the green phase, adding the validation logic in `src/R2`. That means clearing Model and Variant in the Brand and Model `OnValidate` triggers, the two ownership checks, and the case-insensitive name check in the Brand `OnInsert`. I can write that if you want.

@@ -1,0 +1,20 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  4,
+    "passed":  4,
+    "failed":  0,
+    "passedTests":  [
+                        "R1 Job Card Department Tests:SetDepartmentCreatesDefaultDimension",
+                        "R1 Job Card Department Tests:ChangeDepartmentReplacesDefaultDimension",
+                        "R1 Job Card Department Tests:ClearDepartmentRemovesDefaultDimension",
+                        "R1 Job Card Department Tests:OpenCardShowsDepartmentFromDefaultDimension"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

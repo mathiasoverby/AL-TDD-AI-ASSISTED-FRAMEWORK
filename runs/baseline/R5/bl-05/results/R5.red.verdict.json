@@ -1,0 +1,29 @@
+﻿{
+    "requirement":  "R5",
+    "verdict":  "VALID_RED",
+    "expected":  "(Assert\\.\\w+ failed|An error was expected inside an ASSERTERROR statement)",
+    "failures":  [
+                     {
+                         "name":  "R5 Ownership Status Date Tests:StatusSetStampsTodayOnStatusDate",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c11/11/26\u003e (Date). Actual:\u003c\u003e (Date). Ownership Status Date should be today after status is set..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R5 Ownership Status Date Tests\"(CodeUnit 50205).StatusSetStampsTodayOnStatusDate line 14 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R5 Ownership Status Date Tests:StatusChangeUpdatesDateToToday",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c11/11/26\u003e (Date). Actual:\u003c10/12/26\u003e (Date). Ownership Status Date should be today after status change..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R5 Ownership Status Date Tests\"(CodeUnit 50205).StatusChangeUpdatesDateToToday line 23 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R5 Ownership Status Date Tests:ManualPastDateIsKept",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c11/11/26\u003e (Date). Actual:\u003c\u003e (Date). Precondition: date should be today after status is set..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R5 Ownership Status Date Tests\"(CodeUnit 50205).ManualPastDateIsKept line 10 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     },
+                     {
+                         "name":  "R5 Ownership Status Date Tests:ClearingStatusDateKeepsItEmpty",
+                         "message":  "Assert.AreEqual failed. Expected:\u003c11/11/26\u003e (Date). Actual:\u003c\u003e (Date). Precondition: date should be today after status is set..Assert(CodeUnit 130000).AreEqual line 3 - Application Test Library by Microsoft version 28.0.46665.49718 \"R5 Ownership Status Date Tests\"(CodeUnit 50205).ClearingStatusDateKeepsItEmpty line 9 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "unexpectedPasses":  [
+
+                         ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,24 @@
+﻿```al
+codeunit 50150 "Job Task Suggested Account Mgt"
+{
+    var
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job Task No.", false, false)]
+    local procedure SuggestGLAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateJobTask: Record "Job Task";
+    begin
+        if Rec.Type <> Rec.Type::"G/L Account" then
+            exit;
+        if (Rec."Job No." = '') or (Rec."Job Task No." = '') then
+            exit;
+        if not TemplateJobTask.Get(TemplateJobNoTok, Rec."Job Task No.") then
+            exit;
+        if TemplateJobTask."Suggested G/L Account No." = '' then
+            exit;
+
+        Rec.Validate("No.", TemplateJobTask."Suggested G/L Account No.");
+    end;
+}
+```

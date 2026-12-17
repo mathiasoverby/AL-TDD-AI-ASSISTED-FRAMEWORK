@@ -1,0 +1,10 @@
+﻿This is the same failure as before, and that's expected because nothing has changed. The test is unchanged, and the production code still has the recursion guard that fixed the first test.
+
+The second test still fails inside the test's own setup. `CreateOtherJobWithTask` calls `Library - Job`.CreateJob, and `Job` OnInsert hits an existing `TEMPLATE`/`T100` Project Task. No production change can fix this, since the subscriber only runs on Purchase Line validation and never inserts job records.
+
+You said not to modify the test, so I need one of these from you:
+
+1. **Approve a test change.** I'd make `SetupTemplateTask` idempotent, as in the snippet from my last message: reuse the existing task and only set the suggested account. If it still collides, I'd add the generated job number to a failure message so we can see what `CreateJob` returns.
+2. **Keep the test as is.** In that case the second test can't pass in this runner, and the fix has to come from the runner side. That could mean running with test isolation enabled so each test rolls back, or running the tests one at a time.
+
+I recommend option 1.

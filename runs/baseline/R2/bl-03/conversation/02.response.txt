@@ -1,0 +1,8 @@
+﻿The red phase looks right: all five failures match the expected pattern, and the two passes are expected.
+
+- **Failing on assertions (5):** `ChangeBrand_ClearsModelAndVariant` and `ChangeModel_ClearsVariantOnly` fail with `Assert.AreEqual failed` because nothing is cleared. The three negative tests (wrong brand for a model, wrong model for a variant, duplicate brand name in other casing) fail with `An error was expected inside an ASSERTERROR statement` because none of the errors is raised. That is the failure the requirement describes.
+- **Passing against the stub (2):**
+  - `ValidateBrandModelVariant_InOrder_AllStored` (AC1) passes because the stub already stores validated values without error. A test for "stored without error" cannot fail against a stub that does nothing, so it acts as a regression guard once validation is added.
+  - `InsertBrand_DifferentName_Succeeds` is a negative control for the uniqueness check. It makes sure the implementation doesn't reject every second brand.
+
+I'm leaving the test codeunit unchanged. When you implement it, `Vehicle` needs `OnValidate` triggers on `Brand Code`, `Model Code` and `Variant Code`. `Model Code` and `Variant Code` must look up the model and variant under the current brand/model, which is needed because their table relations have `ValidateTableRelation = false`. `Vehicle Brand` needs an `OnInsert` trigger that does a case-insensitive name check, which can use a `SetFilter` on `Name` with `'@'` plus the name. The error texts must match the tests exactly: `Model %1 does not belong to brand %2.`, `Variant %1 does not belong to model %2.` and `Brand %1 already exists.`.

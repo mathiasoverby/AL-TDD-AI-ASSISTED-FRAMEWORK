@@ -1,0 +1,7 @@
+﻿That message was the same output as before, and my file checks returned nothing, so I'll try one directory listing.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04</parameter>
+</invoke>

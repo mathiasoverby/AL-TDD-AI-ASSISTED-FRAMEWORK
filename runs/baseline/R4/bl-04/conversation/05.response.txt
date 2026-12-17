@@ -1,0 +1,10 @@
+﻿The production code is fine. The one failure is in the test's setup, so I haven't changed anything.
+
+- **Passing:** `SuggestedAccountSetFromProjectAndTask` passes, so the subscriber does what the requirement asks.
+- **Failing:** `SuggestedAccountOverwritesExistingNo` fails with "Project Task already exists TEMPLATE/T100". My subscriber only runs on `Purchase Line` validation, so it isn't involved.
+- **Cause (my inference, not confirmed):** the data from the first test is still there when the second one starts. `SetupTemplateAndOtherJob` then inserts `TEMPLATE`/`T100` again, which hits the duplicate. The stack trace shows `Library - Job`.`CreateJob`, but that frame is probably misleading. This presumably also means the test never ran cleanly in isolation: with the stub it would have hit the same duplicate instead of failing on the assertion.
+- **Fix (test side):** the test needs to either:
+  - set `TestIsolation = Function;` on codeunit 50204, so each test rolls back, or
+  - make the setup idempotent: only insert the `T100` task if `TemplateJobTask.Get(...)` fails, and set the suggested account on the existing task.
+
+I can't fix this from production code without a hack, such as pre-deleting data in a subscriber. Once the test is adjusted, I expect both tests to pass with the current subscriber. Tell me if you want me to make that test change.

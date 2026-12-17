@@ -1,0 +1,11 @@
+﻿{"ts":"2026-11-11T08:30:25.7222079Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-11T08:30:51.1391206Z","step":"run-tests.red","round":0,"verdict":"FAILURES"}
+{"ts":"2026-11-11T08:30:51.5258113Z","step":"classify-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-11T08:30:51.5624240Z","step":"manual-red","round":0,"verdict":"VALID_RED"}
+{"ts":"2026-11-11T08:30:52.0587193Z","step":"freeze","round":0,"verdict":"OK:5files"}
+{"ts":"2026-11-11T08:31:11.7108055Z","step":"model-turn","round":0,"verdict":"turn05"}
+{"ts":"2026-11-11T08:31:16.6345246Z","step":"compile","round":0,"verdict":"OK"}
+{"ts":"2026-11-11T08:31:42.1718925Z","step":"run-tests.green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-11T08:31:42.2015276Z","step":"manual-green","round":0,"verdict":"ALL_PASS"}
+{"ts":"2026-11-11T08:31:42.5691718Z","step":"verify-frozen","round":0,"verdict":"OK"}
+{"ts":"2026-11-11T08:31:43.2860617Z","step":"coverage","round":0,"verdict":"76.2%"}

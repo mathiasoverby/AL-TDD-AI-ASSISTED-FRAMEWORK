@@ -1,0 +1,7 @@
+﻿This is the expected red phase, so the test codeunit needs no further changes.
+
+- **Assertion failures:** all 5 failures match the expected failure pattern. Two are `Assert.AreEqual failed`: Model and Variant are not cleared. Three are `An error was expected inside an ASSERTERROR statement`: the model, variant and brand-casing errors are not raised.
+- **Positive cases:** the 2 passing tests are the positive cases (ordered validation stores all three codes, and a differently named brand is accepted). They pass on the stub by design and act as regression guards once the validation is implemented.
+- **Setup errors:** the earlier `Vehicle Brand already exists` setup errors are gone. Without `TestIsolation`, data persisted between tests, so each test now starts from empty tables via `Initialize()`.
+
+Once the validation is implemented, all 7 tests should pass.

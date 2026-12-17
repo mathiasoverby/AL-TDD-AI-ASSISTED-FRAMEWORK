@@ -1,0 +1,33 @@
+﻿The recursion is in the subscriber. `Validate("No.")` on the purchase line calls `UpdateJobFields`, which validates `Job Task No.` again and re-fires the subscriber. I added a stateless guard: the subscriber exits when `No.` already equals the suggested account. A stateful flag could stay set after an error. I also dropped the restore of the job fields, since `UpdateJobFields` reapplies them anyway.
+
+```al
+// src/R4/PurchLineSuggestAccount.Codeunit.al
+codeunit 50151 "Purch Line Suggest Account"
+{
+    var
+        TemplateJobNoTok: Label 'TEMPLATE', Locked = true;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Job Task No.', false, false)]
+    local procedure SuggestAccountOnValidateJobTaskNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        TemplateJobTask: Record "Job Task";
+    begin
+        if Rec.Type <> Rec.Type::"G/L Account" then
+            exit;
+        if (Rec."Job No." = '') or (Rec."Job Task No." = '') then
+            exit;
+        if not TemplateJobTask.Get(TemplateJobNoTok, Rec."Job Task No.") then
+            exit;
+        if TemplateJobTask."Suggested G/L Account No." = '' then
+            exit;
+
+        // Validating No. re-validates Job Task No., which re-enters this subscriber
+        if Rec."No." = TemplateJobTask."Suggested G/L Account No." then
+            exit;
+
+        Rec.Validate("No.", TemplateJobTask."Suggested G/L Account No.");
+    end;
+}
+```
+
+The `tableextension 50150` stays unchanged. I haven't rebuilt or rerun the tests.

@@ -1,0 +1,21 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  5,
+    "passed":  5,
+    "failed":  0,
+    "passedTests":  [
+                        "R2 Vehicle Lookup Tests:ChangingBrandClearsModelAndVariant",
+                        "R2 Vehicle Lookup Tests:ChangingModelClearsVariantOnly",
+                        "R2 Vehicle Lookup Tests:ModelOfOtherBrandRaisesError",
+                        "R2 Vehicle Lookup Tests:VariantOfOtherModelRaisesError",
+                        "R2 Vehicle Lookup Tests:BrandWithSameNameInOtherCasingRaisesError"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,1 @@
+Harness defect in run-baseline.ps1 (found 2026-11-11): an answer without AL code deleted the previous test file during RED, giving 'Tests run: 0'. Redone with the fixed script. Original outcome kept here for transparency.

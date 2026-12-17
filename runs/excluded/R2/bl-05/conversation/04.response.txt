@@ -1,0 +1,8 @@
+﻿That is the same output again, and I haven't seen results from my file search yet, so I'll retry it.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.al</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-05</parameter>
+</invoke>
+bsp

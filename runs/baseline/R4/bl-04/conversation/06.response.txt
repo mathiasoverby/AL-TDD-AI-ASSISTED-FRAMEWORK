@@ -1,0 +1,13 @@
+﻿The failure output is identical to the last run, so I'll check whether the test file has changed since then.
+
+
+<invoke name="Read">
+<parameter name="file_path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R4-bl-04\test\R4\R4.50204.Test.al</parameter>
+<parameter name="limit">80</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">src/R4/*.al</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R4-bl-04</parameter>
+</invoke>
+<budget:token_budget>1000000</budget:token_budget>
+</budget:token_budget>

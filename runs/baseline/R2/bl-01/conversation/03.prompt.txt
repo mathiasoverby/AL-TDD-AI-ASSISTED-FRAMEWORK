@@ -1,0 +1,1 @@
+﻿test\R2\R2.50202.Test.al(4): error AL0223: The Property 'TestIsolation' can only be used if the property 'Subtype' is set to 'TestRunner'

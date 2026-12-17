@@ -1,0 +1,8 @@
+﻿This is the expected red phase. The 5 failures all match the expected failure pattern:
+
+- **Clearing (2 tests):** `Assert.AreEqual failed`, because the stub clears nothing. Model stays `M1` and Variant stays `V1`.
+- **Rejections (3 tests):** `An error was expected inside an ASSERTERROR statement`, because the stub raises none of the three errors (model/brand, variant/model, duplicate brand name).
+
+The two passing tests are expected. The in-order storage test and the different-name brand insert describe behaviour the stub already allows. They guard against regressions once validation is implemented.
+
+The earlier `Brand B1 already exists` failure is gone, so the `Initialize()` cleanup works. The codeunit needs no further changes.

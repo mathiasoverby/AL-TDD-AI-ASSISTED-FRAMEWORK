@@ -1,0 +1,72 @@
+﻿table 50113 Vehicle
+{
+    Caption = 'Vehicle';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+        }
+        field(2; "Brand Code"; Code[20])
+        {
+            Caption = 'Brand Code';
+            TableRelation = "Vehicle Brand"."Code";
+
+            trigger OnValidate()
+            begin
+                if "Brand Code" <> xRec."Brand Code" then begin
+                    "Model Code" := '';
+                    "Variant Code" := '';
+                end;
+            end;
+        }
+        field(3; "Model Code"; Code[20])
+        {
+            Caption = 'Model Code';
+            TableRelation = "Vehicle Model"."Code";
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                VehicleModel: Record "Vehicle Model";
+            begin
+                if "Model Code" <> '' then
+                    if not VehicleModel.Get("Brand Code", "Model Code") then
+                        Error(ModelNotInBrandErr, "Model Code", "Brand Code");
+
+                if "Model Code" <> xRec."Model Code" then
+                    "Variant Code" := '';
+            end;
+        }
+        field(4; "Variant Code"; Code[20])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Vehicle Variant"."Code";
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                VehicleVariant: Record "Vehicle Variant";
+            begin
+                if "Variant Code" <> '' then
+                    if not VehicleVariant.Get("Brand Code", "Model Code", "Variant Code") then
+                        Error(VariantNotInModelErr, "Variant Code", "Model Code");
+            end;
+        }
+    }
+
+    keys
+    {
+        key(PK; "No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    var
+        ModelNotInBrandErr: Label 'Model %1 does not belong to brand %2.', Comment = '%1 = model code, %2 = brand code';
+        VariantNotInModelErr: Label 'Variant %1 does not belong to model %2.', Comment = '%1 = variant code, %2 = model code';
+}
+

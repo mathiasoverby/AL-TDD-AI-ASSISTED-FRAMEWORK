@@ -1,0 +1,9 @@
+﻿Zero tests means the runner found nothing to execute, which is a different problem from the earlier failures. I'll check what is on disk.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.al</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/*.app</parameter>
+</invoke>

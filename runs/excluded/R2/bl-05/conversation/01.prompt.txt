@@ -1,0 +1,320 @@
+﻿You are working on a Microsoft Dynamics 365 Business Central extension written in AL.
+
+Requirement:
+---
+id: R2
+stub: provided
+test_codeunit_id: 50202
+test_folder: test/R2
+production_folder: src/R2
+expected_failure_pattern: "(Assert\.\w+ failed|An error was expected inside an ASSERTERROR statement)"
+complexity: high
+case_types: positive, negative, uniqueness
+---
+
+# R2 - Brand, Model and Variant lookups on the vehicle
+
+## User story
+As a fleet manager, I want to choose Brand, then Model, then Variant from lookup tables, so that a brand is not
+spelled in different ways.
+
+## Acceptance criteria
+1. Given brand `B1`, model `M1` of `B1` and variant `V1` of `B1`/`M1`, when Brand, Model and Variant are validated
+   on a vehicle in that order, then all three are stored without error.
+2. Given a vehicle with brand, model and variant, when Brand is changed, then Model and Variant are cleared;
+   when only Model is changed, then Variant is cleared.
+3. Given model `M2` that belongs to brand `B2`, when it is validated on a vehicle with brand `B1`, then the error
+   `Model M2 does not belong to brand B1.` is raised.
+4. Given variant `V2` that belongs to another model, when it is validated on a vehicle, then the error
+   `Variant V2 does not belong to model M1.` is raised.
+5. Given brand `Volkswagen`, when a brand with the same name in other casing (`VOLKSWAGEN`) but another code is
+   inserted, then the error `Brand VOLKSWAGEN already exists.` is raised.
+
+## Interface
+- `table 50110 "Vehicle Brand"` (`Code` Code[20] key, `Name` Text[50]) in `src/R2/VehicleBrand.Table.al`
+- `table 50111 "Vehicle Model"` (`Brand Code`, `Code` key, `Name`) in `src/R2/VehicleModel.Table.al`
+- `table 50112 "Vehicle Variant"` (`Brand Code`, `Model Code`, `Code` key, `Name`) in `src/R2/VehicleVariant.Table.al`
+- `table 50113 "Vehicle"` (`No.` Code[20] key, `Brand Code`, `Model Code`, `Variant Code`, each with a table
+  relation to its lookup table) in `src/R2/Vehicle.Table.al`
+- `page 50114 "Vehicle Card"`, `page 50115 "Vehicle List"` in `src/R2/`. No validation logic in the stub.
+
+## Expected red-phase failure
+The tests compile and fail on assertions: nothing is cleared and none of the errors is raised.
+
+## Notes
+Free production ids: 50110-50129. The original table says "three new tables"; the vehicle record table is a fourth.
+Error texts are assumptions.
+
+Technical context (existing objects and signatures):
+File: src/R2/Vehicle.Table.al
+```al
+table 50113 Vehicle
+{
+    Caption = 'Vehicle';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+        }
+        field(2; "Brand Code"; Code[20])
+        {
+            Caption = 'Brand Code';
+            TableRelation = "Vehicle Brand"."Code";
+        }
+        field(3; "Model Code"; Code[20])
+        {
+            Caption = 'Model Code';
+            TableRelation = "Vehicle Model"."Code";
+            ValidateTableRelation = false;
+        }
+        field(4; "Variant Code"; Code[20])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Vehicle Variant"."Code";
+            ValidateTableRelation = false;
+        }
+    }
+
+    keys
+    {
+        key(PK; "No.")
+        {
+            Clustered = true;
+        }
+    }
+}
+```
+
+File: src/R2/VehicleBrand.Table.al
+```al
+table 50110 "Vehicle Brand"
+{
+    Caption = 'Vehicle Brand';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(2; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Code")
+        {
+            Clustered = true;
+        }
+    }
+}
+```
+
+File: src/R2/VehicleCard.Page.al
+```al
+page 50114 "Vehicle Card"
+{
+    Caption = 'Vehicle Card';
+    PageType = Card;
+    ApplicationArea = All;
+    UsageCategory = None;
+    SourceTable = Vehicle;
+
+    layout
+    {
+        area(Content)
+        {
+            group(General)
+            {
+                field("No."; Rec."No.")
+                {
+                    ToolTip = 'Specifies the vehicle number.';
+                }
+                field("Brand Code"; Rec."Brand Code")
+                {
+                    ToolTip = 'Specifies the brand.';
+                }
+                field("Model Code"; Rec."Model Code")
+                {
+                    ToolTip = 'Specifies the model.';
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ToolTip = 'Specifies the variant.';
+                }
+            }
+        }
+    }
+}
+```
+
+File: src/R2/VehicleList.Page.al
+```al
+page 50115 "Vehicle List"
+{
+    Caption = 'Vehicles';
+    PageType = List;
+    ApplicationArea = All;
+    UsageCategory = Lists;
+    SourceTable = Vehicle;
+    CardPageId = "Vehicle Card";
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(Lines)
+            {
+                field("No."; Rec."No.")
+                {
+                    ToolTip = 'Specifies the vehicle number.';
+                }
+                field("Brand Code"; Rec."Brand Code")
+                {
+                    ToolTip = 'Specifies the brand.';
+                }
+                field("Model Code"; Rec."Model Code")
+                {
+                    ToolTip = 'Specifies the model.';
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ToolTip = 'Specifies the variant.';
+                }
+            }
+        }
+    }
+}
+```
+
+File: src/R2/VehicleModel.Table.al
+```al
+table 50111 "Vehicle Model"
+{
+    Caption = 'Vehicle Model';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Brand Code"; Code[20])
+        {
+            Caption = 'Brand Code';
+            TableRelation = "Vehicle Brand"."Code";
+        }
+        field(2; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(3; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Brand Code", "Code")
+        {
+            Clustered = true;
+        }
+    }
+}
+```
+
+File: src/R2/VehicleVariant.Table.al
+```al
+table 50112 "Vehicle Variant"
+{
+    Caption = 'Vehicle Variant';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Brand Code"; Code[20])
+        {
+            Caption = 'Brand Code';
+            TableRelation = "Vehicle Brand"."Code";
+        }
+        field(2; "Model Code"; Code[20])
+        {
+            Caption = 'Model Code';
+        }
+        field(3; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(4; Name; Text[50])
+        {
+            Caption = 'Name';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Brand Code", "Model Code", "Code")
+        {
+            Clustered = true;
+        }
+    }
+}
+```
+
+File: app.json
+```json
+{
+    "id":  "6f1d3a52-8c1e-4b7a-9a43-2f0b5c7e1d10",
+    "name":  "TDD Sandbox",
+    "publisher":  "BDL",
+    "version":  "1.0.0.0",
+    "brief":  "Sandbox app for testing the AL TDD framework",
+    "platform":  "28.0.0.0",
+    "application":  "28.0.0.0",
+    "runtime":  "17.0",
+    "idRanges":  [
+                     {
+                         "from":  50100,
+                         "to":  50249
+                     }
+                 ],
+    "dependencies":  [
+                         {
+                             "id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+                             "name":  "Library Assert",
+                             "publisher":  "Microsoft",
+                             "version":  "28.0.0.0"
+                         },
+                         {
+                             "id":  "d852d5d2-a39d-4179-baeb-f99a19e32510",
+                             "name":  "Application Test Library",
+                             "publisher":  "Microsoft",
+                             "version":  "28.0.0.0"
+                         },
+                         {
+                             "id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
+                             "name":  "Any",
+                             "publisher":  "Microsoft",
+                             "version":  "28.0.0.0"
+                         },
+                         {
+                             "id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
+                             "name":  "Library Variable Storage",
+                             "publisher":  "Microsoft",
+                             "version":  "28.0.0.0"
+                         }
+                     ],
+    "features":  [
+                     "NoImplicitWith"
+                 ]
+}
+```
+
+Write an AL test codeunit (Subtype = Test) for this requirement. The test must compile against the
+existing stub and fail against it, and pass once the behaviour is implemented. Do not change the stub.
+Return only the AL code.

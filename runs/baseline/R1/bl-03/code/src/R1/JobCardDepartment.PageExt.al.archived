@@ -1,0 +1,81 @@
+﻿pageextension 50100 "Job Card Department" extends "Job Card"
+{
+    layout
+    {
+        addlast(General)
+        {
+            field(Department; Department)
+            {
+                ApplicationArea = All;
+                Caption = 'Department';
+                ToolTip = 'Specifies the department of the project.';
+
+                trigger OnValidate()
+                begin
+                    SaveDepartment();
+                end;
+            }
+        }
+    }
+
+    var
+        Department: Code[20];
+
+    trigger OnAfterGetRecord()
+    begin
+        LoadDepartment();
+    end;
+
+    local procedure GetDepartmentDimensionCode(): Code[20]
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        GeneralLedgerSetup.Get();
+        exit(GeneralLedgerSetup."Global Dimension 1 Code");
+    end;
+
+    local procedure LoadDepartment()
+    var
+        DefaultDimension: Record "Default Dimension";
+        DepartmentDimensionCode: Code[20];
+    begin
+        Department := '';
+        DepartmentDimensionCode := GetDepartmentDimensionCode();
+        if DepartmentDimensionCode = '' then
+            exit;
+
+        if DefaultDimension.Get(Database::Job, Rec."No.", DepartmentDimensionCode) then
+            Department := DefaultDimension."Dimension Value Code";
+    end;
+
+    local procedure SaveDepartment()
+    var
+        DefaultDimension: Record "Default Dimension";
+        DepartmentDimensionCode: Code[20];
+    begin
+        DepartmentDimensionCode := GetDepartmentDimensionCode();
+        if DepartmentDimensionCode = '' then
+            exit;
+
+        if DefaultDimension.Get(Database::Job, Rec."No.", DepartmentDimensionCode) then begin
+            if Department = '' then
+                DefaultDimension.Delete(true)
+            else begin
+                DefaultDimension.Validate("Dimension Value Code", Department);
+                DefaultDimension.Modify(true);
+            end;
+            exit;
+        end;
+
+        if Department = '' then
+            exit;
+
+        DefaultDimension.Init();
+        DefaultDimension.Validate("Table ID", Database::Job);
+        DefaultDimension.Validate("No.", Rec."No.");
+        DefaultDimension.Validate("Dimension Code", DepartmentDimensionCode);
+        DefaultDimension.Validate("Dimension Value Code", Department);
+        DefaultDimension.Insert(true);
+    end;
+}
+

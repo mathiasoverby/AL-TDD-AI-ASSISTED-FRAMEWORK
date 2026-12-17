@@ -1,0 +1,7 @@
+﻿
+<invoke name="Glob">
+<parameter name="pattern">**/*.al</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">**/app.json</parameter>
+</invoke>

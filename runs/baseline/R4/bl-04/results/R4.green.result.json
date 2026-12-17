@@ -1,0 +1,20 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  2,
+    "passed":  1,
+    "failed":  1,
+    "passedTests":  [
+                        "R4 Job Task Suggested Account:SuggestedAccountSetFromProjectAndTask"
+                    ],
+    "failures":  [
+                     {
+                         "name":  "R4 Job Task Suggested Account:SuggestedAccountOverwritesExistingNo",
+                         "message":  "The record in table Project Task already exists. Identification fields and values: Project No.=\u0027TEMPLATE\u0027,Project Task No.=\u0027T100\u0027Job(Table 167).\"WIP Method - OnValidate\"(Trigger) line 17 - Base Application by Microsoft version 28.0.46665.49718 Job(Table 167).OnInsert(Trigger) line 12 - Base Application by Microsoft version 28.0.46665.49718 \"Library - Job\"(CodeUnit 131920).CreateJob line 14 - Application Test Library by Microsoft version 28.0.46665.49718 \"Library - Job\"(CodeUnit 131920).CreateJob line 2 - Application Test Library by Microsoft version 28.0.46665.49718 \"R4 Job Task Suggested Account\"(CodeUnit 50204).SetupTemplateAndOtherJob line 19 - TDD Sandbox by BDL version 1.0.0.0 \"R4 Job Task Suggested Account\"(CodeUnit 50204).SuggestedAccountOverwritesExistingNo line 6 - TDD Sandbox by BDL version 1.0.0.0 \"Test Runner - Mgt\"(CodeUnit 130454).RunTests line 26 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Runner - Isol. Codeunit\"(CodeUnit 130450).OnRun(Trigger) line 4 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunTests line 2 - Test Runner by Microsoft version 28.0.46665.49718 \"Test Suite Mgt.\"(CodeUnit 130456).RunSelectedTests line 35 - Test Runner by Microsoft version 28.0.46665.49718 \"Command Line Test Tool\"(Page 130455).\"RunSelectedTests - OnAction\"(Trigger) line 7 - Test Runner by Microsoft version 28.0.46665.49718"
+                     }
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

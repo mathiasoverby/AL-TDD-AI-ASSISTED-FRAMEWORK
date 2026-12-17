@@ -1,0 +1,26 @@
+﻿Zero tests run usually means the codeunit wasn't in the published app, or the runner's filter didn't match it. I only gave you the code in chat and never wrote it to disk, so I'll check what's in the project.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.al</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">test/**/*</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04\app.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/.vscode/*</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.app</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R2-bl-04</parameter>
+</invoke>

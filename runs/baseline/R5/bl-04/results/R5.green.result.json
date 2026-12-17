@@ -1,0 +1,20 @@
+﻿{
+    "phase":  "green",
+    "compiled":  true,
+    "discovered":  true,
+    "total":  4,
+    "passed":  4,
+    "failed":  0,
+    "passedTests":  [
+                        "R5 Ownership Status Date Tests:StatusSetStampsDateWithToday",
+                        "R5 Ownership Status Date Tests:StatusChangeRestampsDateWithToday",
+                        "R5 Ownership Status Date Tests:ManualDateOverrideIsKept",
+                        "R5 Ownership Status Date Tests:ClearingDateKeepsItEmptyAndStatusUnchanged"
+                    ],
+    "failures":  [
+
+                 ],
+    "compileErrors":  [
+
+                      ]
+}

@@ -1,0 +1,19 @@
+﻿This is the expected red phase. Five tests fail with the patterns from the requirement, and nothing fails on compilation or setup.
+
+| Test | Failure | Reason |
+|---|---|---|
+| `ChangingBrandClearsModelAndVariant` | `Assert.AreEqual failed` | Model isn't cleared |
+| `ChangingModelClearsOnlyVariant` | `Assert.AreEqual failed` | Variant isn't cleared |
+| `ModelOfOtherBrandIsRejected` | `An error was expected inside an ASSERTERROR statement` | No ownership check on Model |
+| `VariantOfOtherModelIsRejected` | `An error was expected inside an ASSERTERROR statement` | No ownership check on Variant |
+| `BrandNameDifferingOnlyInCasingIsRejected` | `An error was expected inside an ASSERTERROR statement` | No duplicate-name check |
+
+`BrandModelVariantValidatedInOrderAreStored` (AC1) passes against the stub. The stub already stores the three codes, and `ValidateTableRelation = false` on Model and Variant means nothing blocks them. That test guards against regressions: the validation logic must not reject valid input. It can't fail in the red phase.
+
+The green phase needs:
+- `OnValidate` on `"Brand Code"` that clears Model and Variant.
+- `OnValidate` on `"Model Code"` that checks the model belongs to the brand and clears Variant.
+- `OnValidate` on `"Variant Code"` that checks the variant belongs to the brand and model.
+- `OnInsert` on `"Vehicle Brand"` with a case-insensitive name check.
+
+I haven't changed the stub or the test file.

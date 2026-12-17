@@ -1,0 +1,13 @@
+﻿{
+    "requirement":  "R4",
+    "runId":  "bl-02",
+    "condition":  "baseline",
+    "sessionId":  "bc542d05-3ed6-48ed-aa40-2657ba070517",
+    "finalState":  "GREEN_NOT_REACHED",
+    "start":  "2026-11-10T20:49:44.4471603Z",
+    "end":  "2026-11-10T20:54:19.4410258Z",
+    "seconds":  275,
+    "model":  "claude-sonnet-5-5",
+    "redRounds":  0,
+    "greenRounds":  3
+}

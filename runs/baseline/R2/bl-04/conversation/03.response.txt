@@ -1,0 +1,10 @@
+﻿The run is identical to the previous one: the same 6 tests, with 1 passing and 5 failing on assertions. The only difference is the random codes from `Any`. This is still the expected red phase, so the test codeunit needs no changes.
+
+The failures match the `expected_failure_pattern`:
+
+- **`ChangingBrandClearsModelAndVariant`** and **`ChangingModelClearsVariantOnly`** fail with `Assert.AreEqual failed`, because the stub clears nothing.
+- **`ModelOfOtherBrandRaisesError`**, **`VariantOfOtherModelRaisesError`** and **`BrandWithSameNameInOtherCasingRaisesError`** fail with `An error was expected inside an ASSERTERROR statement`, because the stub raises none of the errors.
+
+`ValidateBrandModelVariantInOrderStoresAll` passes against the stub, as in the previous run. It guards criterion 1 once the validation logic is added.
+
+The next step is to implement the behaviour in `src/R2` and re-run. All 6 tests should then pass.

@@ -1,0 +1,2 @@
+﻿The test is accepted. Now write the production code that replaces the stub so the test passes.
+Do not modify the test. Return only the AL code for the production object.

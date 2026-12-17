@@ -1,0 +1,7 @@
+﻿Zero tests ran, so I'll check what's actually in the project before guessing.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+<parameter name="path">C:\Users\MathiasKladovOverbyB\AppData\Local\Temp\tdd-baseline\R4-bl-04</parameter>
+</invoke>

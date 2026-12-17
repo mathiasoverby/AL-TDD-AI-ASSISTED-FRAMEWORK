@@ -1,0 +1,12 @@
+﻿Zero tests means the runner didn't find the codeunit at all, so I'll check what's in the project first.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+</invoke>
+
+<invoke name="Grep">
+<parameter name="pattern">codeunit 50201|Subtype = Test</parameter>
+<parameter name="output_mode">content</parameter>
+<parameter name="-n">true</parameter>
+</invoke>
